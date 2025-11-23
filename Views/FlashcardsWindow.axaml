@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AlgebraRevisionApp.Views.FlashcardsWindow"
+        Width="1000" Height="600"
+        Title="Flashcards">
+
+    <Grid Background="White" ShowGridLines="False">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- <TextBlock Grid.ColumnSpan="2" Text="number" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 20, 0, 0" FontSize="16"></TextBlock> -->
+
+                <Button Grid.Column="0" Content="← Home" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 0" Background="#f4690b" Foreground="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="HomeButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
+                
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.ColumnSpan="2" x:Name="Flashcard" Cursor="Hand" PointerPressed="OnCardClicked" Background="#fff" BorderBrush="#ffffff" BorderThickness="2" BoxShadow="0 0 20 5 LightGray" CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, 10" Width="550" Height="350">
+            <!-- <Border.RenderTransform>
+                <RotateTransform Angle="0" CenterX="250" CenterY="150"/>
+            </Border.RenderTransform> --> 
+            
+            <Grid>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" x:Name="FrontText" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20, 20, 20, 20" TextWrapping="Wrap"/>
+                    
+                    <Border Grid.Row="1" x:Name="TapToFlip" Background="#f4690b"  CornerRadius="0, 0, 10, 10">
+                        <TextBlock Text="Tap to reveal the answer" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#ffffff"/>
+                    </Border>
+                </Grid>
+                
+                <Image x:Name="BackImage" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20, 20, 20, 20" IsVisible="False"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+            <TextBlock Text="How did you find this flashcard?" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 10"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0, 40, 0, 0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="8*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" x:Name="easy" HorizontalAlignment="Right" Width="60" Height="60" Margin="0, 0, 20, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="EasyButtonClick" CornerRadius="40" FontSize="12" FontWeight="SemiBold" BorderBrush="Green" BorderThickness="3" Background="#ffffff" Foreground="#000000">
+                    <Image Source="avares://AppForMathsRevision/Assets/ThumbsUp.png" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="1" Content="Moderate" x:Name="moderate" HorizontalAlignment="Center" Width="60" Height="60" Margin="0, 0, 0, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="ModerateButtonClick" CornerRadius="40" FontSize="12" FontWeight="SemiBold" BorderBrush="Orange" BorderThickness="3" Background="#ffffff" Foreground="#000000">
+                    <Image Source="avares://AppForMathsRevision/Assets/ThumbsNeutral.png" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+                <Button Grid.Column="2" Content="Difficult" x:Name="difficult" HorizontalAlignment="Left" Width="60" Height="60" Margin="20, 0, 0, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="DifficultButtonClick" CornerRadius="40" FontSize="12" FontWeight="SemiBold" BorderBrush="Red" BorderThickness="3" Background="#ffffff" Foreground="#000000">
+                    <Image Source="avares://AppForMathsRevision/Assets/ThumbsDown.png" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+
+            </Grid>
+
+            <!-- <TextBlock Text="correct or not self assessment" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 0" FontSize="22" FontWeight="Bold"></TextBlock> -->
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Grid.Column="1">
+            <Button Content="Next" x:Name="next" HorizontalAlignment="Right" Width="100" Height="50" Margin="0, 0, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="NextButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
+        </StackPanel>
+
+    </Grid>
+
+</Window>

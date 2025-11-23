@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AlgebraRevisionApp.Views.MultipleChoiceBase"
+        Width="1000" Height="600"
+        Title="Linear Equation Multiple Choice">
+
+    <Grid Background="White" ShowGridLines="False">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="← Back to Algebra" HorizontalAlignment="Left" Width="160" Height="50" Margin="20, 20, 20, 20" Background="#f4690b" Foreground="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="HomeButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
+
+                <TextBlock Grid.ColumnSpan="2" x:Name="questionNum" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 20, 0, 0" FontSize="16"></TextBlock>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.ColumnSpan="2" Grid.Row="1" Margin="20">
+            <TextBlock Grid.ColumnSpan="2" x:Name="question" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, 0" FontSize="22" FontWeight="Bold"></TextBlock>
+        </StackPanel>
+
+        <StackPanel Grid.Column="0" Grid.Row="2" Margin="20">
+            
+            <Button x:Name="choice1" HorizontalAlignment="Left" Width="225" Height="100" Margin="225, 20, 0, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice1Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+
+            <Button x:Name="choice3" HorizontalAlignment="Left" Width="225" Height="100" Margin="225, 20, 0, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice3Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Grid.Row="2" Margin="20">
+            
+            <Button x:Name="choice2" HorizontalAlignment="Right" Width="225" Height="100" Margin="0, 20, 225, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice2Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+
+            <Button x:Name="choice4" HorizontalAlignment="Right" Width="225" Height="100" Margin="0, 20, 225, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice4Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+
+        </StackPanel>
+
+        <Border Grid.Row="3" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.ColumnSpan="2" x:Name="feedback" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, 50" FontSize="18" FontWeight="SemiBold"></TextBlock>
+
+                <Button Grid.Column="1" Content="Check" x:Name="check" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="CheckButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
+
+                <Button Grid.Column="1" Content="Next" x:Name="next" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="NextButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular" IsVisible="False"></Button>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>

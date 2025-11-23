@@ -1,0 +1,177 @@
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Avalonia.Animation;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Metadata;
+using Fractions;
+using Tmds.DBus.Protocol;
+using AlgebraRevisionApp.Views;
+
+
+namespace AlgebraRevisionApp.Views;
+
+// LinearEq page which opens up when the user clicks on the algebra section on the homescreen window
+
+public partial class MultipleChoiceBase : Window
+{
+    string optionSelected;
+
+    // variable to store the question number
+    public static int questionNumberVar = 1;
+
+    public static int numberOfCorrect;
+
+    // stores the name of the topic the user has decided to take a quiz for 
+    public static string topic;
+
+    Question QuestionType;
+
+    public MultipleChoiceBase(Question questionType)
+    {
+        InitializeComponent();
+
+        QuestionType = questionType;
+
+        //Console.WriteLine($"Value of QuestionCount: {NumOfQuestionsWindow.QuestionCount}");
+        //Console.WriteLine($"Value of questionNumberVar: {questionNumberVar}");
+
+        var questionNum = this.FindControl<TextBlock>("questionNum");
+        questionNum.Text = Convert.ToString(questionNumberVar);
+
+        // fills the space text block space created with a question correctly formatted
+
+        var questionBlock = this.FindControl<TextBlock>("question");
+        questionBlock.Text = QuestionType.GenerateQuestion();
+
+        // shuffles the array of answer options  
+
+        string[] options = QuestionType.ShuffleOptions(QuestionType.AnswerOptions());
+
+        // inputs each answer option generated into separate buttons
+
+        var choice1 = this.FindControl<Button>("choice1");
+        choice1.Content = options[0];
+
+        var choice2 = this.FindControl<Button>("choice2");
+        choice2.Content = options[1];
+
+        var choice3 = this.FindControl<Button>("choice3");
+        choice3.Content = options[2];
+
+        var choice4 = this.FindControl<Button>("choice4");
+        choice4.Content = options[3];
+    }
+
+    // sets the background colour of the button based on which button is clicked
+    // inputs the contents of the button selected into a variable to allow checking of the answer
+
+    private void HomeButtonClick(object? sender, RoutedEventArgs e)
+    {
+        var window = new AlgebraHomeScreen();
+        window.Show();
+        this.Close();
+
+        //questionNumberVar = 1;
+    }
+    
+    private void CheckButtonClick(object? sender, RoutedEventArgs e)
+    {
+        if (feedback.Text == null)
+        {
+            choice1.IsEnabled = false;
+            choice2.IsEnabled = false;
+            choice3.IsEnabled = false;
+            choice4.IsEnabled = false;
+
+            if (optionSelected == QuestionType.correctOption)
+            {
+                feedback.Text = "Well done!";
+                feedback.Foreground = Brushes.ForestGreen;
+                numberOfCorrect++;
+                
+            }
+            else
+            {
+                feedback.Text = $"The correct answer is {QuestionType.correctOption}";
+                feedback.Foreground = Brushes.IndianRed;
+            }
+            check.IsVisible = false;
+            next.IsVisible = true;
+        }
+    }
+
+    private void NextButtonClick(object? sender, RoutedEventArgs e)
+    {
+        questionNumberVar++;
+
+        if (questionNumberVar <= NumOfQuestionsWindow.QuestionCount)
+        {
+            if (QuestionType is LinearEquation)
+            {
+                topic = "Linear Equation";
+                var window = new LinearEqMultipleChoice();
+                window.Show();
+                this.Close();
+                check.IsVisible = true;
+                next.IsVisible = false;
+            }
+            else if (QuestionType is QuadraticEquation)
+            {
+                topic = "Quadratic Equation";
+                var window = new QuadraticEqMultipleChoice();
+                window.Show();
+                this.Close();
+                check.IsVisible = true;
+                next.IsVisible = false;
+            }
+        }
+        else
+        {
+            var window = new QuizCompletionBase();
+            window.Show();
+            this.Close();
+
+            //Console.WriteLine($"Value of QuestionCount: {NumOfQuestionsWindow.QuestionCount}");
+            //Console.WriteLine($"Value of questionNumberVar: {questionNumberVar}");
+        }
+    }
+
+    private void SelectedButton(Button selected)
+    {
+        choice1.Background = choice2.Background = choice3.Background = choice4.Background = new SolidColorBrush(Color.Parse("#fbceb0"));
+        choice1.Foreground = choice2.Foreground = choice3.Foreground = choice4.Foreground = Brushes.Black;
+
+        selected.Background = new SolidColorBrush(Color.Parse("#f4690b"));
+        selected.Foreground = Brushes.White;
+    }
+
+    private void Choice1Click(object? sender, RoutedEventArgs e)
+    {
+        SelectedButton(choice1);
+
+        optionSelected = (string)choice1.Content;
+    }
+
+    private void Choice2Click(object? sender, RoutedEventArgs e)
+    {
+        SelectedButton(choice2);
+
+        optionSelected = (string)choice2.Content;
+    }
+
+    private void Choice3Click(object? sender, RoutedEventArgs e)
+    {
+        SelectedButton(choice3);
+
+        optionSelected = (string)choice3.Content;
+    }
+
+    private void Choice4Click(object? sender, RoutedEventArgs e)
+    {
+        SelectedButton(choice4);
+
+        optionSelected = (string)choice4.Content;
+    }
+}

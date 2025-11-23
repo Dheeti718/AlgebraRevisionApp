@@ -1,0 +1,20 @@
+using System;
+using System.Security.Cryptography.X509Certificates;
+using Avalonia.Animation;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Metadata;
+using Tmds.DBus.Protocol;
+
+namespace AppForMathsRevision.Views;
+
+// LinearEq page which opens up when the user clicks on the linear equation button on the algebra homescreen window
+// inherits from the MultipleChoiceBase class
+public partial class LinearEqMultipleChoice : MultipleChoiceBase
+{
+    public LinearEqMultipleChoice() : base(new LinearEquation())
+    {
+        
+    }
+}

@@ -64,13 +64,13 @@ namespace AlgebraRevisionApp.Database
         {
             // string path = System.IO.Path.Combine(
             // Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            // "appformathsrevision.db"
+            // "algebrarevisionapp.db"
             // );
 
             // using var connection = new SqliteConnection(ConnectionString);
             // connection.Open();
 
-            // string path = "./appformathsrevision.db"; // relative to project folder
+            // string path = "./algebrarevisionapp.db"; // relative to project folder
             // using var connection = new SqliteConnection($"Data Source={path}");
             // connection.Open();
 

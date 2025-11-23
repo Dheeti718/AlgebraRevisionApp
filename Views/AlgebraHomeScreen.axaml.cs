@@ -4,6 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Microsoft.Data.Sqlite;
 using AlgebraRevisionApp.Views;
+using Views;
+using AppForMathsRevision.Views;
 
 namespace AlgebraRevisionApp.Views;
 
@@ -22,7 +24,7 @@ public partial class AlgebraHomeScreen : Window
 
         MultipleChoiceBase.numberOfCorrect = 0;
 
-        string path = "./appformathsrevision.db";
+        string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
 

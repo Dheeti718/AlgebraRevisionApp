@@ -2,6 +2,7 @@ using System;
 using System.Reflection.Metadata.Ecma335;
 using System.Security.Cryptography.X509Certificates;
 using Avalonia.Metadata;
+using Fractions;
 
 namespace AlgebraRevisionApp
 {

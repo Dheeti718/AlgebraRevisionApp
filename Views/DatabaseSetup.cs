@@ -1,12 +1,13 @@
 using Microsoft.Data.Sqlite;
 using System;
+using System.IO;
 
 class DatabaseSetup
 {
     public static void Initialize()
     {
         // path to the database store in bin/Debug/net9.0
-        string path = "./appformathsrevision.db";
+        string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
         {
@@ -73,6 +74,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
         }
+
         Console.WriteLine("Database ready");
     }
 }

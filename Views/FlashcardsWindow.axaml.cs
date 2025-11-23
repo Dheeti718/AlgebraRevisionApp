@@ -45,7 +45,7 @@ public partial class FlashcardsWindow : Window
         difficultDb = 0;
         idOfTopElement++;
 
-        string path = "./appformathsrevision.db";
+        string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
 
@@ -112,7 +112,7 @@ public partial class FlashcardsWindow : Window
         InitializeComponent();
 
         // establishes connection to the database
-        string path = "./appformathsrevision.db";
+        string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
 
@@ -136,7 +136,7 @@ public partial class FlashcardsWindow : Window
     // moves to the next flashcard when clicked 
     private void NextButtonClick(object? sender, RoutedEventArgs e)
     {
-        string path = "./appformathsrevision.db";
+        string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
         

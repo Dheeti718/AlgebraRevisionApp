@@ -8,6 +8,8 @@ using Avalonia.Metadata;
 using Fractions;
 using Tmds.DBus.Protocol;
 using AlgebraRevisionApp.Views;
+using Views;
+using AppForMathsRevision.Views;
 
 
 namespace AlgebraRevisionApp.Views;

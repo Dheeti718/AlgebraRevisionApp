@@ -49,7 +49,7 @@ public partial class MainWindow : Window
             else
             {
                 // establishes connection to the database
-                string path = "./appformathsrevision.db";
+                string path = "./algebrarevisionapp.db";
 
                 using var connection = new SqliteConnection($"Data Source={path}");
 

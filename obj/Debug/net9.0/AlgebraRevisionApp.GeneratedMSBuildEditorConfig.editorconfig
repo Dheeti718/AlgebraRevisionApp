@@ -46,3 +46,12 @@ build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [/Users/dheetilahori/AlgebraRevisionApp/Views/MultipleChoiceBase.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/dheetilahori/AlgebraRevisionApp/Views/NumOfQuestionsWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/dheetilahori/AlgebraRevisionApp/Views/QuizCompletionBase.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/dheetilahori/AlgebraRevisionApp/Views/RegisterWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Microsoft.Data.Sqlite;
 using AlgebraRevisionApp.Views;
+using Views;
 
 namespace AlgebraRevisionApp.Views;
 
@@ -109,7 +110,7 @@ public partial class HomeScreenWindow : Window
         var dontKnowNum = this.FindControl<TextBlock>("DontKnowNum");
         var flashcardsProgressBar = this.FindControl<ProgressBar>("FlashcardsProgressBar");
 
-        string path = "./appformathsrevision.db";
+        string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
 

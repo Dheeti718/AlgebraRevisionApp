@@ -1,5 +1,7 @@
 using System;
 using System.Security.Cryptography.X509Certificates;
+using AlgebraRevisionApp;
+using AlgebraRevisionApp.Views;
 using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Interactivity;

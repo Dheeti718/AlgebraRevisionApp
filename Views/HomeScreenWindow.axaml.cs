@@ -6,6 +6,8 @@ using Avalonia.Interactivity;
 using Microsoft.Data.Sqlite;
 using AlgebraRevisionApp.Views;
 using Views;
+using AlgebraRevisionApp.ViewModels;
+using LiveChartsCore;
 
 namespace AlgebraRevisionApp.Views;
 
@@ -97,6 +99,8 @@ public partial class HomeScreenWindow : Window
     {
         InitializeComponent();
 
+        DataContext = new ChartViewModel();
+
         NumOfQuestionsWindow.QuestionCount = 0;
 
         MultipleChoiceBase.questionNumberVar = 1;
@@ -127,7 +131,7 @@ public partial class HomeScreenWindow : Window
         command.Parameters.Clear();
 
         // adds the Id of each flashcard from the Flashcard table into a list
-        command.CommandText = "SELECT COUNT(*) FROM Flashcards";
+        command.CommandText = "SELECT COUNT(*) FROM Flashcard";
         long count = Convert.ToInt64(command.ExecuteScalar());
 
         command.Parameters.Clear();
@@ -136,8 +140,8 @@ public partial class HomeScreenWindow : Window
         {
             command.Parameters.Clear();
 
-            // pushes id of flashcards onto the list
-            command.CommandText = "SELECT Id FROM Flashcards WHERE Id = $Id";
+            // pushes id of flashcard onto the list
+            command.CommandText = "SELECT Id FROM Flashcard WHERE Id = $Id";
             command.Parameters.AddWithValue("$Id", i + 1);
             object? result = command.ExecuteScalar();
             listOfFlashcardsId.Add(Convert.ToInt32(result));

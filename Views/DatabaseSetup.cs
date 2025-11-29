@@ -31,9 +31,9 @@ class DatabaseSetup
             // creates a new table with 3 fields to store flashcards if it doesn't already exist 
             command.CommandText =
             @"
-                CREATE TABLE IF NOT EXISTS Flashcards (
+                CREATE TABLE IF NOT EXISTS Flashcard (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    FlashcardQuestion TEXT,
+                    FlashcardQuestion TEXT UNIQUE,
                     FlashcardAnswer TEXT
                 );
             ";
@@ -51,7 +51,7 @@ class DatabaseSetup
                     Difficult INTEGER,
                     ProgressScore FLOAT,
                     FOREIGN KEY (UserId) REFERENCES Users(Id),
-                    FOREIGN KEY (FlashcardId) REFERENCES Flashcards(Id),
+                    FOREIGN KEY (FlashcardId) REFERENCES Flashcard(Id),
                     PRIMARY KEY (UserId, FlashcardId)
                 );
             ";
@@ -73,6 +73,51 @@ class DatabaseSetup
                 );
             ";
             command.ExecuteNonQuery();
+
+            // inserts the flashcard questions and flashcard answers into the Flashcard table
+            command.CommandText =
+            @"
+                INSERT OR IGNORE INTO Flashcard (FlashcardQuestion, FlashcardAnswer)
+                VALUES 
+                    ('Equation of the area of a circle', 'Formulas/AreaOfCircle.png'),
+                    ('Equation of the area of a parallelogram', 'Formulas/AreaOfParallelogram.png'),
+                    ('Equation of the area of a right-angle triangle', 'Formulas/AreaOfRightAngleTriangle.png'),
+                    ('Equation of the area of a sector', 'Formulas/AreaOfSector.png'),
+                    ('Equation of the area of a semi-circle', 'Formulas/AreaOfSemiCircle.png'),
+                    ('Equation of the area of a trapezium', 'Formulas/AreaOfTrapezium.png'),
+                    ('Equation of the area of a triangle', 'Formulas/AreaOfTriangle.png'),
+                    ('Equation of the circumference of a circle', 'Formulas/CircumferenceOfCircle.png'),
+                    ('Equation for compound interest', 'Formulas/CompoundInterest.png'),
+                    ('Cos(x)', 'Formulas/Cos.png'),
+                    ('Cosine rule for finding an angle', 'Formulas/CosineRuleForAngle.png'),
+                    ('Cosine rule for finding a length', 'Formulas/CosineRuleForLength.png'),
+                    ('Equation for density', 'Formulas/Density.png'),
+                    ('Equation for depreciation', 'Formulas/Depreciation.png'),
+                    ('Equation to find the exterior angle of a regular polygon', 'Formulas/ExteriorAngleOfRegularPolygon.png'),
+                    ('Equation for frequency density', 'Formulas/FrequencyDensity.png'),
+                    ('Equation for inverse proportionality', 'Formulas/InverseProportionality.png'),
+                    ('Equation for percentage change', 'Formulas/PercentageChange.png'),
+                    ('Equation to calculate the percentage of an amount', 'Formulas/PercentageOfAnAmount.png'),
+                    ('Equation for the perimeter of a sector', 'Formulas/PerimeterOfSector.png'),
+                    ('Equation for the perimeter of a semi-circle', 'Formulas/PerimeterOfSemiCircle.png'),
+                    ('Equation for pressure', 'Formulas/Pressure.png'),
+                    ('Probability “and” rule', 'Formulas/ProbabilityAndRule.png'),
+                    ('Probability “or” rule', 'Formulas/ProbabilityOrRule.png'),
+                    ('Equation for proportionality', 'Formulas/Proportionality.png'),
+                    ('Pythagoras theorem', 'Formulas/PythagorasTheorem.png'),
+                    ('Quadratic equation', 'Formulas/QuadraticEquation.png'),
+                    ('Sin(x)', 'Formulas/Sin.png'),
+                    ('Sine rule', 'Formulas/SineRule.png'),
+                    ('Equation for speed', 'Formulas/Speed.png'),
+                    ('Equation for sum of interior angles in a polygon', 'Formulas/SumOfInteriorAnglesOfRegularPolygon.png'),
+                    ('Tan(x)', 'Formulas/Tan.png'),
+                    ('Equation for the volume of a cuboid', 'Formulas/VolumeOfCuboid.png'),
+                    ('Equation for the volume of a cylinder', 'Formulas/VolumeOfCylinder.png'),
+                    ('Equation for the volume of a prism', 'Formulas/VolumeOfPrism.png'),
+                    ('Equation for the volume of a pyramid', 'Formulas/VolumeOfPyramid.png')
+            ";
+            command.ExecuteNonQuery();
+
         }
 
         Console.WriteLine("Database ready");

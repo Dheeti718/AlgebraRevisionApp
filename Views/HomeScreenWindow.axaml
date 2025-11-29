@@ -6,7 +6,6 @@
         xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
         Width="1000" Height="600"
         Title="Home Screen">
-
         
     <Grid Background="White" ShowGridLines="False">
 
@@ -172,10 +171,10 @@
 
         </Grid>
 
-        <Grid Grid.Row="1" Grid.RowSpan="4" Grid.Column="1">
+        <Grid Grid.Row="1" Grid.RowSpan="4" Grid.Column="1" Margin="30, 0, 30, 60">
             <lvc:CartesianChart
                 Series="{Binding Series}"
-                Title="{Binding Series}">
+                Title="{Binding Title}">
             </lvc:CartesianChart>
         </Grid>
 

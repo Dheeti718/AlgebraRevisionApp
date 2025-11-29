@@ -490,66 +490,53 @@
           }
         }
       },
-      "LiveChartsCore/2.0.0-beta.700": {
+      "LiveChartsCore/2.0.0-rc6.1": {
         "type": "package",
         "compile": {
-          "lib/net6.0/LiveChartsCore.dll": {
+          "lib/net8.0/LiveChartsCore.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net6.0/LiveChartsCore.dll": {
+          "lib/net8.0/LiveChartsCore.dll": {
             "related": ".xml"
           }
         }
       },
-      "LiveChartsCore.SkiaSharpView/2.0.0-beta.700": {
+      "LiveChartsCore.SkiaSharpView/2.0.0-rc6.1": {
         "type": "package",
         "dependencies": {
-          "LiveChartsCore": "2.0.0-beta.700",
-          "SkiaSharp": "2.88.3",
-          "SkiaSharp.HarfBuzz": "2.88.3"
+          "LiveChartsCore": "2.0.0-rc6.1",
+          "SkiaSharp": "2.88.9",
+          "SkiaSharp.HarfBuzz": "2.88.9"
         },
         "compile": {
-          "lib/net6.0/LiveChartsCore.SkiaSharpView.dll": {
+          "lib/net8.0/LiveChartsCore.SkiaSharpView.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net6.0/LiveChartsCore.SkiaSharpView.dll": {
+          "lib/net8.0/LiveChartsCore.SkiaSharpView.dll": {
             "related": ".xml"
           }
         }
       },
-      "LiveChartsCore.SkiaSharpView.Avalonia/2.0.0-beta.700": {
+      "LiveChartsCore.SkiaSharpView.Avalonia/2.0.0-rc6.1": {
         "type": "package",
         "dependencies": {
-          "Avalonia": "0.10.0",
-          "Avalonia.Desktop": "0.10.0",
-          "LiveChartsCore.SkiaSharpView": "2.0.0-beta.700"
+          "Avalonia": "11.0.0",
+          "Avalonia.Skia": "11.0.0",
+          "LiveChartsCore.SkiaSharpView": "2.0.0-rc6.1"
         },
         "compile": {
-          "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.Avalonia.dll": {
+          "lib/net8.0/LiveChartsCore.SkiaSharpView.Avalonia.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.Avalonia.dll": {
+          "lib/net8.0/LiveChartsCore.SkiaSharpView.Avalonia.dll": {
             "related": ".xml"
           }
-        }
-      },
-      "Microcharts/0.9.5.9": {
-        "type": "package",
-        "dependencies": {
-          "SkiaSharp": "2.80.2",
-          "System.ValueTuple": "4.5.0"
-        },
-        "compile": {
-          "lib/netstandard2.0/Microcharts.dll": {}
-        },
-        "runtime": {
-          "lib/netstandard2.0/Microcharts.dll": {}
         }
       },
       "MicroCom.Runtime/0.11.0": {
@@ -1294,11 +1281,11 @@
           }
         }
       },
-      "SkiaSharp.HarfBuzz/2.88.3": {
+      "SkiaSharp.HarfBuzz/2.88.9": {
         "type": "package",
         "dependencies": {
-          "HarfBuzzSharp": "2.8.2.3",
-          "SkiaSharp": "2.88.3"
+          "HarfBuzzSharp": "7.3.0.3",
+          "SkiaSharp": "2.88.9"
         },
         "compile": {
           "lib/net6.0/SkiaSharp.HarfBuzz.dll": {
@@ -1759,15 +1746,6 @@
         },
         "build": {
           "buildTransitive/net6.0/_._": {}
-        }
-      },
-      "System.ValueTuple/4.5.0": {
-        "type": "package",
-        "compile": {
-          "ref/netcoreapp2.0/_._": {}
-        },
-        "runtime": {
-          "lib/netcoreapp2.0/_._": {}
         }
       },
       "Tmds.DBus.Protocol/0.21.2": {
@@ -2438,90 +2416,84 @@
         "logo.png"
       ]
     },
-    "LiveChartsCore/2.0.0-beta.700": {
-      "sha512": "4Nr+6vjY+Fkc94vEwGkhZYmyxUDshIC1BAXd0dh7uMWP5Zjnv3BgDAYfjsNVH4+njXrNkyQ3ERIf8o1MC7y2DA==",
+    "LiveChartsCore/2.0.0-rc6.1": {
+      "sha512": "yaeFXCpH7AspjMKzXNdfr1Ikg06Dm+a4XRW/8wBtHAa/TEVJLY8yBsG6pNpjrPk+FpRaSImlNYw7pv298W1XPw==",
       "type": "package",
-      "path": "livechartscore/2.0.0-beta.700",
+      "path": "livechartscore/2.0.0-rc6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "icon.png",
-        "lib/net6.0-android31.0/LiveChartsCore.dll",
-        "lib/net6.0-android31.0/LiveChartsCore.xml",
-        "lib/net6.0-ios16.0/LiveChartsCore.dll",
-        "lib/net6.0-ios16.0/LiveChartsCore.xml",
-        "lib/net6.0-maccatalyst15.4/LiveChartsCore.dll",
-        "lib/net6.0-maccatalyst15.4/LiveChartsCore.xml",
-        "lib/net6.0/LiveChartsCore.dll",
-        "lib/net6.0/LiveChartsCore.xml",
-        "lib/netcoreapp2.0/LiveChartsCore.dll",
-        "lib/netcoreapp2.0/LiveChartsCore.xml",
+        "lib/net462/LiveChartsCore.dll",
+        "lib/net462/LiveChartsCore.xml",
+        "lib/net6.0-windows10.0.19041/LiveChartsCore.dll",
+        "lib/net6.0-windows10.0.19041/LiveChartsCore.xml",
+        "lib/net8.0-android34.0/LiveChartsCore.dll",
+        "lib/net8.0-android34.0/LiveChartsCore.xml",
+        "lib/net8.0-ios18.0/LiveChartsCore.dll",
+        "lib/net8.0-ios18.0/LiveChartsCore.xml",
+        "lib/net8.0-maccatalyst18.0/LiveChartsCore.dll",
+        "lib/net8.0-maccatalyst18.0/LiveChartsCore.xml",
+        "lib/net8.0-windows10.0.19041/LiveChartsCore.dll",
+        "lib/net8.0-windows10.0.19041/LiveChartsCore.xml",
+        "lib/net8.0/LiveChartsCore.dll",
+        "lib/net8.0/LiveChartsCore.xml",
         "lib/netstandard2.0/LiveChartsCore.dll",
         "lib/netstandard2.0/LiveChartsCore.xml",
-        "livechartscore.2.0.0-beta.700.nupkg.sha512",
+        "lib/netstandard2.1/LiveChartsCore.dll",
+        "lib/netstandard2.1/LiveChartsCore.xml",
+        "livechartscore.2.0.0-rc6.1.nupkg.sha512",
         "livechartscore.nuspec"
       ]
     },
-    "LiveChartsCore.SkiaSharpView/2.0.0-beta.700": {
-      "sha512": "yY5j3J8vILng4a2U7skTb7/TnYy6z0J10CB9bS2ScEsXUNA0nvvNR6Jx+ph9iTbqZZbgliiwwZw6lKdmoT3cYg==",
+    "LiveChartsCore.SkiaSharpView/2.0.0-rc6.1": {
+      "sha512": "FU+0uIxL3xR631+4aN296L+M3f6qWrIEUJr8+SSmcGVVa27iB0+ko55IRInZGdYlmaR+8mRTPAXObXT6/1EMDQ==",
       "type": "package",
-      "path": "livechartscore.skiasharpview/2.0.0-beta.700",
+      "path": "livechartscore.skiasharpview/2.0.0-rc6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "icon.png",
-        "lib/net6.0-android31.0/LiveChartsCore.SkiaSharpView.dll",
-        "lib/net6.0-android31.0/LiveChartsCore.SkiaSharpView.xml",
-        "lib/net6.0-ios16.0/LiveChartsCore.SkiaSharpView.dll",
-        "lib/net6.0-ios16.0/LiveChartsCore.SkiaSharpView.xml",
-        "lib/net6.0-maccatalyst15.4/LiveChartsCore.SkiaSharpView.dll",
-        "lib/net6.0-maccatalyst15.4/LiveChartsCore.SkiaSharpView.xml",
-        "lib/net6.0/LiveChartsCore.SkiaSharpView.dll",
-        "lib/net6.0/LiveChartsCore.SkiaSharpView.xml",
-        "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.dll",
-        "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net462/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net462/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net8.0-android34.0/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net8.0-android34.0/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net8.0-ios18.0/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net8.0-ios18.0/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net8.0-maccatalyst18.0/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net8.0-maccatalyst18.0/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net8.0-windows10.0.19041/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net8.0-windows10.0.19041/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net8.0-windows10.0.20348/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net8.0-windows10.0.20348/LiveChartsCore.SkiaSharpView.xml",
+        "lib/net8.0/LiveChartsCore.SkiaSharpView.dll",
+        "lib/net8.0/LiveChartsCore.SkiaSharpView.xml",
         "lib/netstandard2.0/LiveChartsCore.SkiaSharpView.dll",
         "lib/netstandard2.0/LiveChartsCore.SkiaSharpView.xml",
-        "livechartscore.skiasharpview.2.0.0-beta.700.nupkg.sha512",
+        "lib/netstandard2.1/LiveChartsCore.SkiaSharpView.dll",
+        "lib/netstandard2.1/LiveChartsCore.SkiaSharpView.xml",
+        "livechartscore.skiasharpview.2.0.0-rc6.1.nupkg.sha512",
         "livechartscore.skiasharpview.nuspec"
       ]
     },
-    "LiveChartsCore.SkiaSharpView.Avalonia/2.0.0-beta.700": {
-      "sha512": "ST+OquiA0iWN02p/JESJBQ7q5ZoZKiSEIcLQ0oXIQ9hgmjslPcZEucCH1n9R/PnMXkmrBgciAlXeSMUMjV5U7w==",
+    "LiveChartsCore.SkiaSharpView.Avalonia/2.0.0-rc6.1": {
+      "sha512": "r5KIlmOWKCYznnNsED3G5V1kRaq4dVxxcfvMfgt9YKsjyDPD1ARVSJJimARQ2C6Zlavk9JqZohrAm4sQA4T4Lg==",
       "type": "package",
-      "path": "livechartscore.skiasharpview.avalonia/2.0.0-beta.700",
+      "path": "livechartscore.skiasharpview.avalonia/2.0.0-rc6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "icon.png",
-        "lib/net462/LiveChartsCore.SkiaSharpView.Avalonia.dll",
-        "lib/net462/LiveChartsCore.SkiaSharpView.Avalonia.xml",
-        "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.Avalonia.dll",
-        "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.Avalonia.xml",
+        "lib/net6.0/LiveChartsCore.SkiaSharpView.Avalonia.dll",
+        "lib/net6.0/LiveChartsCore.SkiaSharpView.Avalonia.xml",
+        "lib/net8.0/LiveChartsCore.SkiaSharpView.Avalonia.dll",
+        "lib/net8.0/LiveChartsCore.SkiaSharpView.Avalonia.xml",
         "lib/netstandard2.0/LiveChartsCore.SkiaSharpView.Avalonia.dll",
         "lib/netstandard2.0/LiveChartsCore.SkiaSharpView.Avalonia.xml",
-        "livechartscore.skiasharpview.avalonia.2.0.0-beta.700.nupkg.sha512",
+        "lib/netstandard2.1/LiveChartsCore.SkiaSharpView.Avalonia.dll",
+        "lib/netstandard2.1/LiveChartsCore.SkiaSharpView.Avalonia.xml",
+        "livechartscore.skiasharpview.avalonia.2.0.0-rc6.1.nupkg.sha512",
         "livechartscore.skiasharpview.avalonia.nuspec"
-      ]
-    },
-    "Microcharts/0.9.5.9": {
-      "sha512": "oiaPjsC+l211tRXw17bxT7D1uPHLZG4wZq7w9h9w7LFX76s4ppLN9UGVkUQJ2vBammdFH0JXtbvEUVtbOq85UQ==",
-      "type": "package",
-      "path": "microcharts/0.9.5.9",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "lib/MonoAndroid10/Microcharts.Droid.dll",
-        "lib/MonoAndroid10/Microcharts.dll",
-        "lib/netstandard2.0/Microcharts.dll",
-        "lib/uap10.0/Microcharts.Uwp.dll",
-        "lib/uap10.0/Microcharts.dll",
-        "lib/xamarinios1.0/Microcharts.dll",
-        "lib/xamarinios1.0/Microcharts.iOS.dll",
-        "lib/xamarinmac2.0/Microcharts.dll",
-        "lib/xamarinmac2.0/Microcharts.macOS.dll",
-        "microcharts.0.9.5.9.nupkg.sha512",
-        "microcharts.nuspec"
       ]
     },
     "MicroCom.Runtime/0.11.0": {
@@ -4119,10 +4091,10 @@
         "skiasharp.nuspec"
       ]
     },
-    "SkiaSharp.HarfBuzz/2.88.3": {
-      "sha512": "hH6v4ltTb34eqn5tx1qLSAN7O+ppZCV5DnZw0FR7RwxXYqCeQYbBNgsaPyrZ1nkvtCDD1pH79taeO6SvqG+IAg==",
+    "SkiaSharp.HarfBuzz/2.88.9": {
+      "sha512": "5lyjX04CSWTKFYMSNN6SMupV2qzYDr8W/u8S3ZEkr+Sg3kOi0YE06EOqG0tzn/YPBID89xam4L3rz3hUUKOGEQ==",
       "type": "package",
-      "path": "skiasharp.harfbuzz/2.88.3",
+      "path": "skiasharp.harfbuzz/2.88.9",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -4130,9 +4102,6 @@
         "lib/net462/SkiaSharp.HarfBuzz.dll",
         "lib/net462/SkiaSharp.HarfBuzz.pdb",
         "lib/net462/SkiaSharp.HarfBuzz.xml",
-        "lib/net5.0/SkiaSharp.HarfBuzz.dll",
-        "lib/net5.0/SkiaSharp.HarfBuzz.pdb",
-        "lib/net5.0/SkiaSharp.HarfBuzz.xml",
         "lib/net6.0/SkiaSharp.HarfBuzz.dll",
         "lib/net6.0/SkiaSharp.HarfBuzz.pdb",
         "lib/net6.0/SkiaSharp.HarfBuzz.xml",
@@ -4148,7 +4117,7 @@
         "lib/netstandard2.1/SkiaSharp.HarfBuzz.dll",
         "lib/netstandard2.1/SkiaSharp.HarfBuzz.pdb",
         "lib/netstandard2.1/SkiaSharp.HarfBuzz.xml",
-        "skiasharp.harfbuzz.2.88.3.nupkg.sha512",
+        "skiasharp.harfbuzz.2.88.9.nupkg.sha512",
         "skiasharp.harfbuzz.nuspec"
       ]
     },
@@ -4759,50 +4728,6 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "System.ValueTuple/4.5.0": {
-      "sha512": "okurQJO6NRE/apDIP23ajJ0hpiNmJ+f0BwOlB/cSqTLQlw5upkf+5+96+iG2Jw40G1fCVCyPz/FhIABUjMR+RQ==",
-      "type": "package",
-      "path": "system.valuetuple/4.5.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "LICENSE.TXT",
-        "THIRD-PARTY-NOTICES.TXT",
-        "lib/MonoAndroid10/_._",
-        "lib/MonoTouch10/_._",
-        "lib/net461/System.ValueTuple.dll",
-        "lib/net461/System.ValueTuple.xml",
-        "lib/net47/System.ValueTuple.dll",
-        "lib/net47/System.ValueTuple.xml",
-        "lib/netcoreapp2.0/_._",
-        "lib/netstandard1.0/System.ValueTuple.dll",
-        "lib/netstandard1.0/System.ValueTuple.xml",
-        "lib/netstandard2.0/_._",
-        "lib/portable-net40+sl4+win8+wp8/System.ValueTuple.dll",
-        "lib/portable-net40+sl4+win8+wp8/System.ValueTuple.xml",
-        "lib/uap10.0.16299/_._",
-        "lib/xamarinios10/_._",
-        "lib/xamarinmac20/_._",
-        "lib/xamarintvos10/_._",
-        "lib/xamarinwatchos10/_._",
-        "ref/MonoAndroid10/_._",
-        "ref/MonoTouch10/_._",
-        "ref/net461/System.ValueTuple.dll",
-        "ref/net47/System.ValueTuple.dll",
-        "ref/netcoreapp2.0/_._",
-        "ref/netstandard2.0/_._",
-        "ref/portable-net40+sl4+win8+wp8/System.ValueTuple.dll",
-        "ref/uap10.0.16299/_._",
-        "ref/xamarinios10/_._",
-        "ref/xamarinmac20/_._",
-        "ref/xamarintvos10/_._",
-        "ref/xamarinwatchos10/_._",
-        "system.valuetuple.4.5.0.nupkg.sha512",
-        "system.valuetuple.nuspec",
-        "useSharedDesignerContext.txt",
-        "version.txt"
-      ]
-    },
     "Tmds.DBus.Protocol/0.21.2": {
       "sha512": "ScSMrUrrw8px4kK1Glh0fZv/HQUlg1078bNXNPfRPKQ3WbRzV9HpsydYEOgSoMK5LWICMf2bMwIFH0pGjxjcMA==",
       "type": "package",
@@ -4828,8 +4753,7 @@
       "Avalonia.Themes.Fluent >= 11.3.2",
       "CommunityToolkit.Mvvm >= 8.2.1",
       "Fractions >= 8.3.2",
-      "LiveChartsCore.SkiaSharpView.Avalonia >= 2.0.0-beta.700",
-      "Microcharts >= 0.9.5.9",
+      "LiveChartsCore.SkiaSharpView.Avalonia >= 2.0.0-rc6.1",
       "Microsoft.Data.Sqlite >= 9.0.10",
       "Microsoft.EntityFrameworkCore.Sqlite >= 9.0.10",
       "Microsoft.EntityFrameworkCore.Tools >= 9.0.10"
@@ -4908,11 +4832,7 @@
           },
           "LiveChartsCore.SkiaSharpView.Avalonia": {
             "target": "Package",
-            "version": "[2.0.0-beta.700, )"
-          },
-          "Microcharts": {
-            "target": "Package",
-            "version": "[0.9.5.9, )"
+            "version": "[2.0.0-rc6.1, )"
           },
           "Microsoft.Data.Sqlite": {
             "target": "Package",

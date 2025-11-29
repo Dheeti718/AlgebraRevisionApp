@@ -78,15 +78,15 @@ public partial class FlashcardsWindow : Window
 
         command.Parameters.Clear();
 
-        // retrieves the flashcard question from the Flashcards table based on the first Id on the stack
-        command.CommandText = "SELECT FlashcardQuestion FROM Flashcards WHERE Id = $idOfTopElement";
+        // retrieves the flashcard question from the Flashcard table based on the first Id on the stack
+        command.CommandText = "SELECT FlashcardQuestion FROM Flashcard WHERE Id = $idOfTopElement";
         command.Parameters.AddWithValue("$idOfTopElement", idOfTopElement);
         FrontText.Text = command.ExecuteScalar()?.ToString() ?? "No question found";
 
         command.Parameters.Clear();
         
-        // retrieves the flashcard answer from the Flashcards table based on the first Id on the stack
-        command.CommandText = "SELECT FlashcardAnswer FROM Flashcards WHERE Id = $idOfTopElement";
+        // retrieves the flashcard answer from the Flashcard table based on the first Id on the stack
+        command.CommandText = "SELECT FlashcardAnswer FROM Flashcard WHERE Id = $idOfTopElement";
         command.Parameters.AddWithValue("$idOfTopElement", idOfTopElement);
         string relativeImagePath = (string)command.ExecuteScalar();
         string projectRoot = AppDomain.CurrentDomain.BaseDirectory;

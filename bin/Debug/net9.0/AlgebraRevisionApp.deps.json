@@ -15,6 +15,8 @@
           "Avalonia.Themes.Fluent": "11.3.2",
           "CommunityToolkit.Mvvm": "8.2.1",
           "Fractions": "8.3.2",
+          "LiveChartsCore.SkiaSharpView.Avalonia": "2.0.0-beta.700",
+          "Microcharts": "0.9.5.9",
           "Microsoft.Data.Sqlite": "9.0.10",
           "Microsoft.EntityFrameworkCore.Sqlite": "9.0.10",
           "Microsoft.EntityFrameworkCore.Tools": "9.0.10"
@@ -374,6 +376,52 @@
           "lib/net6.0/Humanizer.dll": {
             "assemblyVersion": "2.14.0.0",
             "fileVersion": "2.14.1.48190"
+          }
+        }
+      },
+      "LiveChartsCore/2.0.0-beta.700": {
+        "runtime": {
+          "lib/net6.0/LiveChartsCore.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.0.0"
+          }
+        }
+      },
+      "LiveChartsCore.SkiaSharpView/2.0.0-beta.700": {
+        "dependencies": {
+          "LiveChartsCore": "2.0.0-beta.700",
+          "SkiaSharp": "2.88.9",
+          "SkiaSharp.HarfBuzz": "2.88.3"
+        },
+        "runtime": {
+          "lib/net6.0/LiveChartsCore.SkiaSharpView.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.0.0"
+          }
+        }
+      },
+      "LiveChartsCore.SkiaSharpView.Avalonia/2.0.0-beta.700": {
+        "dependencies": {
+          "Avalonia": "11.3.2",
+          "Avalonia.Desktop": "11.3.2",
+          "LiveChartsCore.SkiaSharpView": "2.0.0-beta.700"
+        },
+        "runtime": {
+          "lib/netcoreapp2.0/LiveChartsCore.SkiaSharpView.Avalonia.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.0.0"
+          }
+        }
+      },
+      "Microcharts/0.9.5.9": {
+        "dependencies": {
+          "SkiaSharp": "2.88.9",
+          "System.ValueTuple": "4.5.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microcharts.dll": {
+            "assemblyVersion": "0.9.5.1",
+            "fileVersion": "0.9.5.1"
           }
         }
       },
@@ -925,6 +973,18 @@
           }
         }
       },
+      "SkiaSharp.HarfBuzz/2.88.3": {
+        "dependencies": {
+          "HarfBuzzSharp": "8.3.1.1",
+          "SkiaSharp": "2.88.9"
+        },
+        "runtime": {
+          "lib/net6.0/SkiaSharp.HarfBuzz.dll": {
+            "assemblyVersion": "2.88.0.0",
+            "fileVersion": "2.88.3.0"
+          }
+        }
+      },
       "SkiaSharp.NativeAssets.Linux/2.88.9": {
         "dependencies": {
           "SkiaSharp": "2.88.9"
@@ -1210,6 +1270,7 @@
         }
       },
       "System.Threading.Channels/7.0.0": {},
+      "System.ValueTuple/4.5.0": {},
       "Tmds.DBus.Protocol/0.21.2": {
         "dependencies": {
           "System.IO.Pipelines": "8.0.0"
@@ -1389,6 +1450,34 @@
       "sha512": "sha512-lQKvtaTDOXnoVJ20ibTuSIOf2i0uO0MPbDhd1jm238I+U/2ZnRENj0cktKZhtchBMtCUSRQ5v4xBCUbKNmyVMw==",
       "path": "humanizer.core/2.14.1",
       "hashPath": "humanizer.core.2.14.1.nupkg.sha512"
+    },
+    "LiveChartsCore/2.0.0-beta.700": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4Nr+6vjY+Fkc94vEwGkhZYmyxUDshIC1BAXd0dh7uMWP5Zjnv3BgDAYfjsNVH4+njXrNkyQ3ERIf8o1MC7y2DA==",
+      "path": "livechartscore/2.0.0-beta.700",
+      "hashPath": "livechartscore.2.0.0-beta.700.nupkg.sha512"
+    },
+    "LiveChartsCore.SkiaSharpView/2.0.0-beta.700": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yY5j3J8vILng4a2U7skTb7/TnYy6z0J10CB9bS2ScEsXUNA0nvvNR6Jx+ph9iTbqZZbgliiwwZw6lKdmoT3cYg==",
+      "path": "livechartscore.skiasharpview/2.0.0-beta.700",
+      "hashPath": "livechartscore.skiasharpview.2.0.0-beta.700.nupkg.sha512"
+    },
+    "LiveChartsCore.SkiaSharpView.Avalonia/2.0.0-beta.700": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ST+OquiA0iWN02p/JESJBQ7q5ZoZKiSEIcLQ0oXIQ9hgmjslPcZEucCH1n9R/PnMXkmrBgciAlXeSMUMjV5U7w==",
+      "path": "livechartscore.skiasharpview.avalonia/2.0.0-beta.700",
+      "hashPath": "livechartscore.skiasharpview.avalonia.2.0.0-beta.700.nupkg.sha512"
+    },
+    "Microcharts/0.9.5.9": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-oiaPjsC+l211tRXw17bxT7D1uPHLZG4wZq7w9h9w7LFX76s4ppLN9UGVkUQJ2vBammdFH0JXtbvEUVtbOq85UQ==",
+      "path": "microcharts/0.9.5.9",
+      "hashPath": "microcharts.0.9.5.9.nupkg.sha512"
     },
     "MicroCom.Runtime/0.11.0": {
       "type": "package",
@@ -1614,6 +1703,13 @@
       "path": "skiasharp/2.88.9",
       "hashPath": "skiasharp.2.88.9.nupkg.sha512"
     },
+    "SkiaSharp.HarfBuzz/2.88.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-hH6v4ltTb34eqn5tx1qLSAN7O+ppZCV5DnZw0FR7RwxXYqCeQYbBNgsaPyrZ1nkvtCDD1pH79taeO6SvqG+IAg==",
+      "path": "skiasharp.harfbuzz/2.88.3",
+      "hashPath": "skiasharp.harfbuzz.2.88.3.nupkg.sha512"
+    },
     "SkiaSharp.NativeAssets.Linux/2.88.9": {
       "type": "package",
       "serviceable": true,
@@ -1767,6 +1863,13 @@
       "sha512": "sha512-qmeeYNROMsONF6ndEZcIQ+VxR4Q/TX/7uIVLJqtwIWL7dDWeh0l1UIqgo4wYyjG//5lUNhwkLDSFl+pAWO6oiA==",
       "path": "system.threading.channels/7.0.0",
       "hashPath": "system.threading.channels.7.0.0.nupkg.sha512"
+    },
+    "System.ValueTuple/4.5.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-okurQJO6NRE/apDIP23ajJ0hpiNmJ+f0BwOlB/cSqTLQlw5upkf+5+96+iG2Jw40G1fCVCyPz/FhIABUjMR+RQ==",
+      "path": "system.valuetuple/4.5.0",
+      "hashPath": "system.valuetuple.4.5.0.nupkg.sha512"
     },
     "Tmds.DBus.Protocol/0.21.2": {
       "type": "package",

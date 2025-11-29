@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AlgebraRevisionApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ba742bf5ea61bdd004423bcadf79944034eacc9d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b24e261215f97d04828f37824876993a46fba91")]
 [assembly: System.Reflection.AssemblyProductAttribute("AlgebraRevisionApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AlgebraRevisionApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -100,6 +100,9 @@ public partial class HomeScreenWindow : Window
     {
         InitializeComponent();
 
+        // updates the streak data in the database everytime the homescreen is opened
+        Streak.StreakData();
+
         // prevents this window from being resized
         this.CanResize = false;
 
@@ -114,6 +117,8 @@ public partial class HomeScreenWindow : Window
 
         // variables to link the elements from the .axaml file to .axaml.cs file
         var welcomeMessage = this.FindControl<TextBlock>("nameWelcomeMessage");
+        var currentStreak = this.FindControl<TextBlock>("CurrentStreakNum");
+        var highestStreak = this.FindControl<TextBlock>("HighestStreakNum");
         var confidentNum = this.FindControl<TextBlock>("ConfidentNum");
         var stillLearningNum = this.FindControl<TextBlock>("StillLearningNum");
         var dontKnowNum = this.FindControl<TextBlock>("DontKnowNum");
@@ -129,10 +134,26 @@ public partial class HomeScreenWindow : Window
         var command = connection.CreateCommand();
 
         // retrieves the first name of the user that is currently logged into the app through the user's Id
+        // sets the name on the home screen to the retieved name
         command.CommandText = "SELECT firstName FROM Users WHERE Id = $Id";
         command.Parameters.AddWithValue("$Id", UserSession.Id);
-
         welcomeMessage.Text = $"Welcome {(string)command.ExecuteScalar()}!";
+
+        command.Parameters.Clear();
+
+        // retrieves the current streak from the Streak table
+        // sets the current streak on the homescreen to the retrieved value
+        command.CommandText = "SELECT CurrentStreak FROM Streak WHERE UserId = $userId";
+        command.Parameters.AddWithValue("$userId", UserSession.Id);
+        currentStreak.Text = Convert.ToString(command.ExecuteScalar());
+
+        command.Parameters.Clear();
+
+        // retrieves the highest streak from the Streak table
+        // sets the highest streak on the homescreen to the retrieved value
+        command.CommandText = "SELECT HighestStreak FROM Streak WHERE UserId = $userId";
+        command.Parameters.AddWithValue("$userId", UserSession.Id);
+        highestStreak.Text = Convert.ToString(command.ExecuteScalar());
 
         command.Parameters.Clear();
 

@@ -98,7 +98,7 @@ public partial class QuizCompletionBase : Window
 
         command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId AND Date = $date) AS date_record_exists";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
-        command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM"));
+        command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM/yyyy"));
 
         long date_record_exists = (long)command.ExecuteScalar();
 
@@ -109,7 +109,7 @@ public partial class QuizCompletionBase : Window
             // creates a new record in the UserMultipleChoiceQuizAccuracyPerDay table if a record for the date doesn't already exist when the user completes a quiz
             command.CommandText = "INSERT INTO UserMultipleChoiceQuizAccuracyPerDay (UserId, Date, NumOfQuestionsCorrect, NumOfQuestions) VALUES ($userId, $date, $numOfQuestionsCorrect, $numOfQuestions)";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
-            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM"));
+            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM/yyyy"));
             command.Parameters.AddWithValue("$numOfQuestionsCorrect", numberOfCorrect);
             command.Parameters.AddWithValue("$numOfQuestions", questionCount);
 
@@ -122,7 +122,7 @@ public partial class QuizCompletionBase : Window
             // updates the number of correct and total number of questions fields in the table
             command.CommandText = "UPDATE UserMultipleChoiceQuizAccuracyPerDay SET NumOfQuestionsCorrect = NumOfQuestionsCorrect + $numOfQuestionsCorrect, NumOfQuestions = NumOfQuestions + $numOfQuestions WHERE UserId = $userId AND Date = $date";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
-            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("yyyy/MM/dd"));
+            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM/yyyy"));
             command.Parameters.AddWithValue("$numOfQuestionsCorrect", numberOfCorrect);
             command.Parameters.AddWithValue("$numOfQuestions", questionCount);
 

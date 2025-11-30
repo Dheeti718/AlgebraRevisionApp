@@ -73,7 +73,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // 
+            // creates a new table to store the user's algebra multiple choice questions accuracy each day if it doesn't already exist
             command.CommandText =
             @"
                 CREATE TABLE IF NOT EXISTS UserMultipleChoiceQuizAccuracyPerDay (
@@ -83,6 +83,20 @@ class DatabaseSetup
                     NumOfQuestions INTEGER,
                     FOREIGN KEY (UserId) REFERENCES Users(Id),
                     PRIMARY KEY (UserId, Date)
+                );
+            ";
+            command.ExecuteNonQuery();
+
+            // creates a new table to store the user's data for current and highest streak if it doesn't already exist
+            command.CommandText =
+            @"
+                CREATE TABLE IF NOT EXISTS Streak (
+                    UserId INTEGER NOT NULL,
+                    CurrentStreak INTEGER,
+                    HighestStreak INTEGER,
+                    LastActiveDate TEXT NOT NULL,
+                    FOREIGN KEY (UserId) REFERENCES Users(Id),
+                    PRIMARY KEY (UserId)
                 );
             ";
             command.ExecuteNonQuery();

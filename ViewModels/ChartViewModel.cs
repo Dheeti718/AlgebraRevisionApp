@@ -22,7 +22,7 @@
 
         public LabelVisual Title {get; set;} = new LabelVisual
         {
-            Text = "Accuracy",
+            Text = "Algebra Questions Accuracy",
             TextSize = 18,
             Padding = new LiveChartsCore.Drawing.Padding(15),
             Paint = new SolidColorPaint(SKColors.DarkSlateGray),
@@ -52,7 +52,7 @@
 
             XAxes = new []
             {
-                new DateTimeAxis(TimeSpan.FromDays(1), date => date.ToString("dd MMM"))
+                new DateTimeAxis(TimeSpan.FromDays(1), date => date.ToString("dd MMM yy"))
                 {
                     LabelsRotation = 45
                 }

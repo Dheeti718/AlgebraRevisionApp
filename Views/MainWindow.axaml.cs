@@ -80,6 +80,15 @@ public partial class MainWindow : Window
                         command.Parameters.AddWithValue("$password", hashedUserInputPassword);
                         UserSession.Id = (long)command.ExecuteScalar();
 
+                        command.Parameters.Clear();
+
+                        command.CommandText = "INSERT OR IGNORE INTO Streak (UserId, CurrentStreak, HighestStreak) VALUES ($userId, $currentStreak, $highestStreak)";
+                        command.Parameters.AddWithValue("$userId", UserSession.Id);
+                        command.Parameters.AddWithValue("$currentStreak", 0);
+                        command.Parameters.AddWithValue("$highestStreak", 0);
+
+                        command.ExecuteNonQuery();
+
                         var window = new HomeScreenWindow();
                         window.Show();
                         this.Close();

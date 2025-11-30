@@ -85,7 +85,7 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" x:Name="CurrentStreak" Text="Current Streak" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="SemiLight"/>
-                        <TextBlock Grid.Column="1" x:Name="CurrentStreakNum" Text="25" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="#f4690b"/>
+                        <TextBlock Grid.Column="1" x:Name="CurrentStreakNum" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="#f4690b"/>
 
                     </Grid>
                 </Border>

@@ -57,7 +57,7 @@ namespace AlgebraRevisionApp
                     dataFromDatabase.Add(new GraphEntry
                     {
                         Date = DateTime.Parse(reader.GetString(0)).Date,
-                        AccuracyPercentage = (double)reader.GetInt32(1) / (double)reader.GetInt32(2) * 100
+                        AccuracyPercentage = Math.Round((double)reader.GetInt32(1) / (double)reader.GetInt32(2) * 100, 1)
                     });
                 }
 

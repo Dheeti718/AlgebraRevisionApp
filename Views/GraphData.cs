@@ -60,10 +60,10 @@ namespace AlgebraRevisionApp
                 dataFromDatabase.Add(new GraphEntry{Date = DateTime.Now, AccuracyPercentage = 0});
             }
 
+            Console.WriteLine("Data from database: " + dataFromDatabase);
+
             return dataFromDatabase;
-            
         }
-        
     }
 }
 

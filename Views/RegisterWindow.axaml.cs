@@ -12,6 +12,9 @@ public partial class RegisterWindow : Window
     public RegisterWindow()
     {
         InitializeComponent();
+
+        // prevents this window from being resized
+        this.CanResize = false;
     }
 
     public void RegisterClick(object sender, RoutedEventArgs args)
@@ -86,10 +89,9 @@ public partial class RegisterWindow : Window
         }
     }
     
-
+    // dispalys the login page when the login button is clicked
     private void LoginClicked(object? sender, RoutedEventArgs e)
     {
-        Console.WriteLine("Sign-up clicked");
         var window = new MainWindow();
         window.Show();
         this.Close();

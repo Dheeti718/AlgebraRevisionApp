@@ -20,10 +20,6 @@ namespace AlgebraRevisionApp
         public abstract string GenerateAnswer();
         public abstract string[] AnswerOptions();
 
-        // variable stores the answer selected by the user
-        // public Fraction optionSelected;
-
-
         // takes in four answer options as the inputs and randomly shuffles them 
         public string[] ShuffleOptions(string[] options)
         {

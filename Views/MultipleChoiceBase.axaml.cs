@@ -34,10 +34,10 @@ public partial class MultipleChoiceBase : Window
     {
         InitializeComponent();
 
-        QuestionType = questionType;
+        // prevents this window from being resized
+        this.CanResize = false;
 
-        //Console.WriteLine($"Value of QuestionCount: {NumOfQuestionsWindow.QuestionCount}");
-        //Console.WriteLine($"Value of questionNumberVar: {questionNumberVar}");
+        QuestionType = questionType;
 
         var questionNum = this.FindControl<TextBlock>("questionNum");
         questionNum.Text = Convert.ToString(questionNumberVar);

@@ -15,6 +15,7 @@ namespace AlgebraRevisionApp.Views;
 
 public partial class HomeScreenWindow : Window
 {
+    // variable initialisation
     public double totalProgressScore = 0;
     public int numberOfEasyFlashcards = 0;
     public int numberOfStillLearningFlashcards = 0;
@@ -99,21 +100,26 @@ public partial class HomeScreenWindow : Window
     {
         InitializeComponent();
 
+        // prevents this window from being resized
+        this.CanResize = false;
+
         DataContext = new ChartViewModel();
 
+        // variable initialisation 
         NumOfQuestionsWindow.QuestionCount = 0;
 
         MultipleChoiceBase.questionNumberVar = 1;
 
         MultipleChoiceBase.numberOfCorrect = 0;
 
+        // variables to link the elements from the .axaml file to .axaml.cs file
         var welcomeMessage = this.FindControl<TextBlock>("nameWelcomeMessage");
-
         var confidentNum = this.FindControl<TextBlock>("ConfidentNum");
         var stillLearningNum = this.FindControl<TextBlock>("StillLearningNum");
         var dontKnowNum = this.FindControl<TextBlock>("DontKnowNum");
         var flashcardsProgressBar = this.FindControl<ProgressBar>("FlashcardsProgressBar");
 
+        // creates the connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -186,35 +192,7 @@ public partial class HomeScreenWindow : Window
 
         command.Parameters.Clear();
 
-
-        // // inserts the Id of all the flashcards into the flashcardAndScore 2D array
-        // command.CommandText = "SELECT Id FROM Flashcards";
-        // using (var reader = command.ExecuteReader())
-        // {
-        //     int i = 0;
-        //     while (reader.Read() && i < count - 1)
-        //     {
-        //         flashcardAndScore[i, 1] = reader.GetInt64(0);
-        //         i++;
-        //     }
-        // }
-
-        // command.Parameters.Clear();
-
-        // // inserts the score of each flashcard in the UserFlashcard table into the flashcardAndScore 2D array respectively
-        // for (int i = 0; i < flashcardAndScore.GetLength(0); i++)
-        // {
-        //     command.Parameters.Clear();
-
-        //     command.CommandText = "SELECT Score FROM UserFlashcard WHERE UserId = $UserId AND FlashcardId = $FlashcardId";
-        //     command.Parameters.AddWithValue("$UserId", UserSession.Id);
-        //     command.Parameters.AddWithValue("$FlashcardId", flashcardAndScore[i, 0]);
-
-        //     flashcardAndScore[i, 1] = (long)command.ExecuteScalar();
-
-        //     // Console.WriteLine($"FlashcardId: {flashcardAndScore[i, 0]}, Score: {flashcardAndScore[i, 1]}");
-        // }
-
+        // adds the flashcard Id and score from the database into the 2D array one at a time
         command.CommandText = "SELECT FlashcardId, Score FROM UserFlashcard WHERE UserId = $UserId";
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
 
@@ -266,6 +244,7 @@ public partial class HomeScreenWindow : Window
             }
         }
 
+        // equation to calculate the number of flashcards in the 'don't know' category
         numberOfDontKnowFlashcards = numberOfDontKnowFlashcards - numberOfEasyFlashcards - numberOfStillLearningFlashcards;
 
         confidentNum.Text = numberOfEasyFlashcards.ToString();
@@ -281,6 +260,7 @@ public partial class HomeScreenWindow : Window
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
         using (var reader = command.ExecuteReader())
         {
+            // adds together the progress score of all the flashcards for the user in the UserFlashcard table
             int i = 0;
             while (reader.Read() && i < count)
             {
@@ -289,8 +269,10 @@ public partial class HomeScreenWindow : Window
             }
         }
 
+        // equation to calculate progress score
         totalProgressScore = (totalProgressScore / count) * 100;
 
+        // assigns the progress score value to the progress bar
         flashcardsProgressBar.Value = totalProgressScore;
 
         // clears the stack of flashcards before adding the flashcards again when the homescreen is reopened
@@ -303,7 +285,7 @@ public partial class HomeScreenWindow : Window
             StackOfFlashcards.Push(pair);
         }
 
-        // aplies merge sort to the stack of flashcards to place the flashcard with the highest score at the bottom and the flashcard with the lowest score at the top of the stack
+        // applies merge sort to the stack of flashcards to place the flashcard with the highest score at the bottom and the flashcard with the lowest score at the top of the stack
         StackOfFlashcards = MergeSort(StackOfFlashcards);
 
         Console.WriteLine($"StackOfFlashcards count: {StackOfFlashcards.Count}");

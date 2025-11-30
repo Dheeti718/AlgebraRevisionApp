@@ -20,6 +20,14 @@
         public Axis[] XAxes { get; }
         public Axis[] YAxes { get; }
 
+        public LabelVisual Title {get; set;} = new LabelVisual
+        {
+            Text = "Accuracy",
+            TextSize = 18,
+            Padding = new LiveChartsCore.Drawing.Padding(15),
+            Paint = new SolidColorPaint(SKColors.DarkSlateGray),
+        };
+
         public ChartViewModel()
         {
             var graphData = new GraphData().GetGraphData();
@@ -44,7 +52,7 @@
 
             XAxes = new []
             {
-                new DateTimeAxis(TimeSpan.FromDays(1), date => date.ToString("dd-MMM"))
+                new DateTimeAxis(TimeSpan.FromDays(1), date => date.ToString("dd MMM"))
                 {
                     LabelsRotation = 45
                 }

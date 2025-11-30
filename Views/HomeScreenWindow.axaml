@@ -181,6 +181,7 @@
         <Grid Grid.Row="1" Grid.RowSpan="4" Grid.Column="1" Margin="30, 0, 30, 40">
             <lvc:CartesianChart
                 Series="{Binding Series}"
+                Title="{Binding Title}"
                 XAxes="{Binding XAxes}"
                 YAxes="{Binding YAxes}"
                 ZoomMode="X">

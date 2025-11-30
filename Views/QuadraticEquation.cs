@@ -39,7 +39,7 @@ namespace AlgebraRevisionApp
 
             static string FormatQuadratic(int b, int c, string eq)
             {
-                // Handle 'b'
+                // handles 'b'
                 if (b > 0)
                 {
                     eq += " + " + ((b == 1) ? "𝒙" : b + "𝒙");
@@ -49,7 +49,7 @@ namespace AlgebraRevisionApp
                     eq += " - " + ((b == -1) ? "𝒙" : Math.Abs(b) + "𝒙");
                 }
 
-                // Handle 'c'
+                // handles 'c'
                 if (c > 0)
                 {
                     eq += " + " + c;

@@ -35,7 +35,8 @@ namespace AlgebraRevisionApp
             c = rnd.Next(1, 50);
 
             negativeOrPositive = rnd.Next(0, 2);
-
+            
+            // question formatting based on if the question is addition or subtraction
             if (negativeOrPositive == 0)
             {
                 return $"Find the value of 𝒙 in the linear equation: {m}𝒙 - {c} = {y}";

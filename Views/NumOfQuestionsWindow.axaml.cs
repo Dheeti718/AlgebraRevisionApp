@@ -15,14 +15,13 @@ public partial class NumOfQuestionsWindow : Window
     public NumOfQuestionsWindow()
     {
         InitializeComponent();
+
+        // prevents the pop up window from being resized
         this.CanResize = false;
     }
 
     private void OkButtonClick(object? sender, RoutedEventArgs e)
     {
-        // var numOfQuestionsBox = this.FindControl<TextBox>("NumOfQuestionsBox")?.Text;
-        // var validationMessage = this.FindControl<TextBlock>("ValidationMessage")?.Text;
-
         // validates the user's input into the text box and stores the user's response in a variable if valid
         // validates whether the input is an interger and if its greater than 0
         // closes the pop-up

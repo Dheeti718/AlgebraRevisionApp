@@ -9,21 +9,27 @@ using AppForMathsRevision.Views;
 
 namespace AlgebraRevisionApp.Views;
 
-// Algebra Homescreen page which opens up when the user clicks on the algebra section on the homescreen window
+// algebra homescreen page which opens up when the user clicks on the algebra section on the homescreen window
 
 public partial class AlgebraHomeScreen : Window
 {
+    // list of topics for multiple choice quiz section
     string[] topics = {"Linear Equation", "Quadratic Equation"};
     public AlgebraHomeScreen()
     {
         InitializeComponent();
 
+        // prevents this window from being resized
+        this.CanResize = false;
+
+        // variable initialisation
         NumOfQuestionsWindow.QuestionCount = 0;
 
         MultipleChoiceBase.questionNumberVar = 1;
 
         MultipleChoiceBase.numberOfCorrect = 0;
 
+        // establises connection to the database 
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -32,6 +38,7 @@ public partial class AlgebraHomeScreen : Window
 
         var command = connection.CreateCommand();
 
+        // for loop to check if a record for each topic for each user exists
         foreach (var topic in topics)
         {
             command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic) AS record_exists";
@@ -42,6 +49,8 @@ public partial class AlgebraHomeScreen : Window
 
             if (record_exists == 1)
             {
+                // assigns the value in the EMA_Latest field to the proficiency progress bar for each topic
+
                 command.CommandText = "SELECT EMA_Latest FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic";
 
                 if (topic == "Linear Equation")
@@ -55,6 +64,8 @@ public partial class AlgebraHomeScreen : Window
             }
             else
             {
+                // assigns '0' to the proficiency progress bar if the topic record doesn't exist
+
                 if (topic == "Linear Equation")
                 {
                     LinearEquationsProficiency.Value = 0;
@@ -69,6 +80,7 @@ public partial class AlgebraHomeScreen : Window
         }
     }
 
+    // returns back to the home screen when the home button is clicked
     private void HomeButtonClick(object? sender, RoutedEventArgs e)
     {
         var window = new HomeScreenWindow();
@@ -76,37 +88,48 @@ public partial class AlgebraHomeScreen : Window
         this.Close();
     }
 
+    // logout button
     private void LogoutClick(object? sender, RoutedEventArgs e)
     {
+        // resets the value in the variable that stores the Id of the current user logged in
         UserSession.Id = 0;
 
+        // opens the login page
         var window = new MainWindow();
         window.Show();
         this.Close();
     }
 
+    // function to display the window to enter the number of questions and then open the multiple choice quiz page
     private async void OpenPopUp(Window nameOfWindow)
     {
         // shows the pop-up to enter the number of questions the user would like to answer
 
         var numQuestionsWindow = new NumOfQuestionsWindow();
 
+        // requires an interger input to be valid
         int? numQuestions = await numQuestionsWindow.ShowDialog<int?>(this);
         
         if (numQuestions.HasValue)
         {
-            // opens the 'NameOfWindow' multiple choice screen when the button is clicked and closes the algebra homescreen
+            // opens the 'NameOfWindow' multiple choice screen when the button is clicked and the text block has a valid value
+            // closes the algebra homescreen
             
             nameOfWindow.Show();
             this.Close();
         }
         else
         {
+            // 
+
             var homeWindow = new AlgebraHomeScreen();
             homeWindow.Show();
-            Close(); // close the current window
+            this.Close();
         }
     }
+
+    // displays the pop-up to allow the user to enter the number of questions they would like to answer for a topic
+    // proceeds to open the respective multiple choice quiz screen
 
     private async void LinearEqMultipleChoiceClick(object? sender, RoutedEventArgs e)
     {

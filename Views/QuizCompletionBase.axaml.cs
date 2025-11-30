@@ -18,6 +18,9 @@ public partial class QuizCompletionBase : Window
     {
         InitializeComponent();
 
+        // prevents this window from being resized
+        this.CanResize = false;
+
         maxScore.Text = Convert.ToString(questionCount);
         userScore.Text = Convert.ToString(numberOfCorrect);
 

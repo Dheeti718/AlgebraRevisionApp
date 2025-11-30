@@ -10,6 +10,7 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace AlgebraRevisionApp
 {
+    // class to store the date and percentage as objects
     public class GraphEntry
     {
         public DateTime Date { get; set; }
@@ -18,10 +19,13 @@ namespace AlgebraRevisionApp
 
     public class GraphData
     {
+        // function to get the list of date and percentage objects
         public List<GraphEntry> GetGraphData()
         {
+            // creates a new list of objects composed of the date and percentage
             var dataFromDatabase = new List<GraphEntry>();
 
+            // establishes connection to the database
             string path = "./algebrarevisionapp.db";
 
             using var connection = new SqliteConnection($"Data Source={path}");
@@ -30,6 +34,7 @@ namespace AlgebraRevisionApp
 
             var command = connection.CreateCommand();
 
+            // checks if a record for the user exists in the UserMultipleChoiceQuizAccuracyPerDay table
             command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId) AS record_exists";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
 
@@ -37,6 +42,7 @@ namespace AlgebraRevisionApp
 
             command.Parameters.Clear();
 
+            // reads the data in the database if atleast one record for the user exists
             if (record_exists == 1)
             {
                 command.CommandText = "SELECT Date, NumOfQuestionsCorrect, NumOfQuestions FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId";
@@ -46,6 +52,8 @@ namespace AlgebraRevisionApp
 
                 while (reader.Read())
                 {
+                    // creates a new GraphEntry object consisting of the date and corresponding percentage from the database
+                    // adds this object to the new list of objects created
                     dataFromDatabase.Add(new GraphEntry
                     {
                         Date = DateTime.Parse(reader.GetString(0)).Date,
@@ -55,13 +63,13 @@ namespace AlgebraRevisionApp
 
                 command.Parameters.Clear();
             }
+            // creates a new GraphEntry object and assigns it the current date and percentage of 0 if a record doesn't exist for the user in the UserMultipleChoiceQuizAccuracyPerDay table
             else
             {
                 dataFromDatabase.Add(new GraphEntry{Date = DateTime.Now, AccuracyPercentage = 0});
             }
 
-            Console.WriteLine("Data from database: " + dataFromDatabase);
-
+            // returns the list of GraphEntry objects
             return dataFromDatabase;
         }
     }

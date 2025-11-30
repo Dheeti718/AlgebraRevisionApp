@@ -4753,6 +4753,7 @@
       "Avalonia.Themes.Fluent >= 11.3.2",
       "CommunityToolkit.Mvvm >= 8.2.1",
       "Fractions >= 8.3.2",
+      "LiveChartsCore >= 2.0.0-rc6.1",
       "LiveChartsCore.SkiaSharpView.Avalonia >= 2.0.0-rc6.1",
       "Microsoft.Data.Sqlite >= 9.0.10",
       "Microsoft.EntityFrameworkCore.Sqlite >= 9.0.10",
@@ -4829,6 +4830,10 @@
           "Fractions": {
             "target": "Package",
             "version": "[8.3.2, )"
+          },
+          "LiveChartsCore": {
+            "target": "Package",
+            "version": "[2.0.0-rc6.1, )"
           },
           "LiveChartsCore.SkiaSharpView.Avalonia": {
             "target": "Package",

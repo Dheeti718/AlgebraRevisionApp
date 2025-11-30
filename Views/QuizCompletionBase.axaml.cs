@@ -29,22 +29,22 @@ public partial class QuizCompletionBase : Window
 
         var command = connection.CreateCommand();
 
-        command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic) AS record_exists";
+        command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic) AS topic_record_exists";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
         command.Parameters.AddWithValue("$topic", MultipleChoiceBase.topic);
 
-        long record_exists = (long)command.ExecuteScalar();
+        long topic_record_exists = (long)command.ExecuteScalar();
 
         command.Parameters.Clear();
 
-        if (record_exists == 0)
+        if (topic_record_exists == 0)
         {
-            // creates a new record in the database if a record for the topic doesn't already exist when the user completes a quiz
-            command.CommandText = "INSERT INTO UserMultipleChoiceQuizProgress (UserId, Date, EMA_Previous, Topic, Percentage, Counter) VALUES ($userId, $date, $ema_previous, $topic, $percentage, $counter)";
+            // creates a new record in the UserMultipleChoiceQuizProgress table if a record for the topic doesn't already exist when the user completes a quiz
+            command.CommandText = "INSERT INTO UserMultipleChoiceQuizProgress (UserId, EMA_Previous, Topic, Percentage, Counter) VALUES ($userId, $ema_previous, $topic, $percentage, $counter)";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
             command.Parameters.AddWithValue("$topic", MultipleChoiceBase.topic);
             command.Parameters.AddWithValue("$ema_previous", 0);
-            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("r"));
+            //command.Parameters.AddWithValue("$date", DateTime.Now.ToString("r"));
             command.Parameters.AddWithValue("$percentage", percentage);
             command.Parameters.AddWithValue("$counter", 1);
 
@@ -92,8 +92,43 @@ public partial class QuizCompletionBase : Window
         }
 
         Console.WriteLine("Progress added to database");
-    }
 
+        command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId AND Date = $date) AS date_record_exists";
+        command.Parameters.AddWithValue("$userId", UserSession.Id);
+        command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM"));
+
+        long date_record_exists = (long)command.ExecuteScalar();
+
+        command.Parameters.Clear();
+
+        if (date_record_exists == 0)
+        {
+            // creates a new record in the UserMultipleChoiceQuizAccuracyPerDay table if a record for the date doesn't already exist when the user completes a quiz
+            command.CommandText = "INSERT INTO UserMultipleChoiceQuizAccuracyPerDay (UserId, Date, NumOfQuestionsCorrect, NumOfQuestions) VALUES ($userId, $date, $numOfQuestionsCorrect, $numOfQuestions)";
+            command.Parameters.AddWithValue("$userId", UserSession.Id);
+            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM"));
+            command.Parameters.AddWithValue("$numOfQuestionsCorrect", numberOfCorrect);
+            command.Parameters.AddWithValue("$numOfQuestions", questionCount);
+
+            command.ExecuteNonQuery();
+
+            command.Parameters.Clear();
+        }
+        else
+        {
+            // updates the number of correct and total number of questions fields in the table
+            command.CommandText = "UPDATE UserMultipleChoiceQuizAccuracyPerDay SET NumOfQuestionsCorrect = NumOfQuestionsCorrect + $numOfQuestionsCorrect, NumOfQuestions = NumOfQuestions + $numOfQuestions WHERE UserId = $userId AND Date = $date";
+            command.Parameters.AddWithValue("$userId", UserSession.Id);
+            command.Parameters.AddWithValue("$date", DateTime.Now.ToString("yyyy/MM/dd"));
+            command.Parameters.AddWithValue("$numOfQuestionsCorrect", numberOfCorrect);
+            command.Parameters.AddWithValue("$numOfQuestions", questionCount);
+
+            command.ExecuteNonQuery();
+
+            command.Parameters.Clear();
+        }
+    }
+    
     // returns to the Algebra homescreen when the home button is clicked
     private void HomeButtonClick(object? sender, RoutedEventArgs e)
     {

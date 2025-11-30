@@ -14,7 +14,7 @@ public static class Hash
         return Convert.ToBase64String(buffer);
     }
 
-    // function to hash plain text passwork entered by the user
+    // function to hash plain text password entered by the user along with the randomly generated salt  
     public static string ComputeSha256Hash(string rawData, string saltGenerated)
     {
         // creates a SHA256

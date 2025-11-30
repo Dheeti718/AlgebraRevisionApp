@@ -29,5 +29,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="LiveChartsCore" Version="2.0.0-rc6.1"/>
   </ItemGroup>
 </Project>

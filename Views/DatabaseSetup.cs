@@ -65,11 +65,24 @@ class DatabaseSetup
                     Topic TEXT,
                     EMA_Latest DOUBLE,
                     EMA_Previous DOUBLE,
-                    Date TEXT NOT NULL,
-                    Percentage DOUBLE,
                     Counter INT,
+                    Percentage DOUBLE,
                     FOREIGN KEY (UserId) REFERENCES Users(Id),
                     PRIMARY KEY (UserId, Topic)
+                );
+            ";
+            command.ExecuteNonQuery();
+
+            // 
+            command.CommandText =
+            @"
+                CREATE TABLE IF NOT EXISTS UserMultipleChoiceQuizAccuracyPerDay (
+                    UserId INTEGER NOT NULL,
+                    Date TEXT NOT NULL,
+                    NumOfQuestionsCorrect INTEGER,
+                    NumOfQuestions INTEGER,
+                    FOREIGN KEY (UserId) REFERENCES Users(Id),
+                    PRIMARY KEY (UserId, Date)
                 );
             ";
             command.ExecuteNonQuery();

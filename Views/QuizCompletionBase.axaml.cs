@@ -74,8 +74,12 @@ public partial class QuizCompletionBase : Window
 
             command.ExecuteNonQuery();
 
+            command.Parameters.Clear();
+
             // assigns the value in EMA_Latest to the EMA_Previous field
             command.CommandText = "SELECT EMA_Latest FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic";
+            command.Parameters.AddWithValue("$userId", UserSession.Id);
+            command.Parameters.AddWithValue("$topic", MultipleChoiceBase.topic);
 
             double emaPrevious = (double)command.ExecuteScalar();
 

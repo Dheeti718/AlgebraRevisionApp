@@ -118,7 +118,7 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" Text="Algebra Multiple Choice Questions" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 0"/>
-                    <ProgressBar Grid.Row="1" Height="20" Width="400" Minimum="0" Maximum="100" Value="14" Foreground="#f4690b" Background="#ffffff" CornerRadius="40" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 10" ShowProgressText="True"/>
+                    <ProgressBar Grid.Row="1" x:Name="MultipleChoiceQuestionsProgressBar" Height="20" Width="400" Minimum="0" Maximum="100" Foreground="#f4690b" Background="#ffffff" CornerRadius="40" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 10" ShowProgressText="True"/>
 
                 </Grid>
             </Button>

@@ -14,7 +14,7 @@ namespace AlgebraRevisionApp.Views;
 public partial class AlgebraHomeScreen : Window
 {
     // list of topics for multiple choice quiz section
-    string[] topics = {"Linear Equation", "Quadratic Equation"};
+    string[] topics = {"Linear Equation", "Quadratic Equation", "Expanding Double Brackets"};
     public AlgebraHomeScreen()
     {
         InitializeComponent();
@@ -61,6 +61,11 @@ public partial class AlgebraHomeScreen : Window
                 {
                     QuadraticEquationsProficiency.Value = (double)command.ExecuteScalar();
                 }
+                else if (topic == "Expanding Double Brackets")
+                {
+                    ExpDoubleBracketsProficiency.Value = (double)command.ExecuteScalar();
+                }
+
             }
             else
             {
@@ -73,6 +78,10 @@ public partial class AlgebraHomeScreen : Window
                 else if (topic == "Quadratic Equation")
                 {
                     QuadraticEquationsProficiency.Value = 0;
+                }
+                else if (topic == "Quadratic Equation")
+                {
+                    ExpDoubleBracketsProficiency.Value = 0;
                 }
             }
 
@@ -139,5 +148,10 @@ public partial class AlgebraHomeScreen : Window
     private async void QuadraticEqMultipleChoiceClick(object? sender, RoutedEventArgs e)
     {
         OpenPopUp(new QuadraticEqMultipleChoice());
+    }
+
+    private async void DoubleBracketsMultipleChoiceClick(object? sender, RoutedEventArgs e)
+    {
+        OpenPopUp(new ExpDoubleBracketsMultipleChoice());
     }
 }

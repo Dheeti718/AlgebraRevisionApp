@@ -16,7 +16,8 @@ namespace AlgebraRevisionApp.Views;
 public partial class HomeScreenWindow : Window
 {
     // variable initialisation
-    public double totalProgressScore = 0;
+    public double totalFlashcardsProgressScore = 0;
+    public double totalMCQProgressScore = 0;
     public int numberOfEasyFlashcards = 0;
     public int numberOfStillLearningFlashcards = 0;
     public int numberOfDontKnowFlashcards = 36;
@@ -122,6 +123,7 @@ public partial class HomeScreenWindow : Window
         var confidentNum = this.FindControl<TextBlock>("ConfidentNum");
         var stillLearningNum = this.FindControl<TextBlock>("StillLearningNum");
         var dontKnowNum = this.FindControl<TextBlock>("DontKnowNum");
+        var multipleChoiceQuestionProgressBar = this.FindControl<ProgressBar>("MultipleChoiceQuestionsProgressBar");
         var flashcardsProgressBar = this.FindControl<ProgressBar>("FlashcardsProgressBar");
 
         // creates the connection to the database
@@ -274,27 +276,55 @@ public partial class HomeScreenWindow : Window
 
         command.Parameters.Clear();
 
-        totalProgressScore = 0;
+        totalFlashcardsProgressScore = 0;
+        totalMCQProgressScore = 0;
+
+        // calculates progress for the MCQ section and displays it through the progress bar
+        command.CommandText = "SELECT EMA_Latest FROM UserMultipleChoiceQuizProgress WHERE UserId = $UserId";
+        command.Parameters.AddWithValue("$UserId", UserSession.Id);
+
+        int countMCQ = 0;
+
+        using (var reader = command.ExecuteReader())
+        {
+            // adds together all the Latest EMAs for the user in the UserMultipleChoiceQuizProgress table
+            while (reader.Read())
+            {
+                totalMCQProgressScore += Convert.ToDouble(reader.GetValue(0));
+                countMCQ++;
+            }
+        }
+
+        // equation to calculate overall MCQ progress score
+        totalMCQProgressScore = totalMCQProgressScore / countMCQ;
+
+        // assigns the MCQ progress score value to the MCQ progress bar
+        multipleChoiceQuestionProgressBar.Value = totalMCQProgressScore;
+
+        command.Parameters.Clear();
         
         // calculates progress for the flashcards section and displays it through the progress bar 
         command.CommandText = "SELECT ProgressScore FROM UserFlashcard WHERE UserId = $UserId";
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
+
+        int countFlashcards = 0;
+
         using (var reader = command.ExecuteReader())
         {
             // adds together the progress score of all the flashcards for the user in the UserFlashcard table
-            int i = 0;
-            while (reader.Read() && i < count)
+            while (reader.Read() && countFlashcards < count)
             {
-                totalProgressScore += Convert.ToDouble(reader.GetValue(0));
-                i++;
+                totalFlashcardsProgressScore += Convert.ToDouble(reader.GetValue(0));
+                countFlashcards++;
             }
         }
 
-        // equation to calculate progress score
-        totalProgressScore = (totalProgressScore / count) * 100;
+        // equation to calculate overall flashcard progress score
+        totalFlashcardsProgressScore = (totalFlashcardsProgressScore / countFlashcards) * 100;
 
-        // assigns the progress score value to the progress bar
-        flashcardsProgressBar.Value = totalProgressScore;
+        // assigns the flashcard progress score value to the flashcard progress bar
+        flashcardsProgressBar.Value = totalFlashcardsProgressScore;
+
 
         // clears the stack of flashcards before adding the flashcards again when the homescreen is reopened
         StackOfFlashcards.Clear();

@@ -128,15 +128,21 @@ public partial class MultipleChoiceBase : Window
                 check.IsVisible = true;
                 next.IsVisible = false;
             }
+            else if (QuestionType is ExpDoubleBrackets)
+            {
+                topic = "Expanding Double Brackets";
+                var window = new ExpDoubleBracketsMultipleChoice();
+                window.Show();
+                this.Close();
+                check.IsVisible = true;
+                next.IsVisible = false;
+            }
         }
         else
         {
             var window = new QuizCompletionBase();
             window.Show();
             this.Close();
-
-            //Console.WriteLine($"Value of QuestionCount: {NumOfQuestionsWindow.QuestionCount}");
-            //Console.WriteLine($"Value of questionNumberVar: {questionNumberVar}");
         }
     }
 

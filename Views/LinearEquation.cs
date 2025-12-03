@@ -12,6 +12,8 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int y, m, c, negativeOrPositive ;
 
+        string questionStarter = "Find the value of 𝒙 in the linear equation:";
+
         // function to generate a linear eqaution solving question and return the formatted question 
         public override string GenerateQuestion()
         {
@@ -39,7 +41,7 @@ namespace AlgebraRevisionApp
             // question formatting based on if the question is addition or subtraction
             if (negativeOrPositive == 0)
             {
-                return $"Find the value of 𝒙 in the linear equation: {m}𝒙 - {c} = {y}";
+                return $"{questionStarter} {m}𝒙 - {c} = {y}";
             }
             else
             {

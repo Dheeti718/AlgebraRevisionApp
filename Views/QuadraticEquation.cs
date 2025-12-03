@@ -12,6 +12,8 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int n, m, b, c;
 
+        string questionStarter = "Find the value(s) of 𝒙 in the linear equation: 𝒙²";
+
         // function to handle any of the below integers when 0
         public static int ValueNot0(int x)
         {
@@ -34,8 +36,6 @@ namespace AlgebraRevisionApp
 
             b = m + n;
             c = m * n;
-
-            string eq = "Find the value(s) of 𝒙 in the linear equation: 𝒙²";
 
             static string FormatQuadratic(int b, int c, string eq)
             {
@@ -64,7 +64,7 @@ namespace AlgebraRevisionApp
                 return eq;
             }
 
-            return FormatQuadratic(b, c, eq);
+            return FormatQuadratic(b, c, questionStarter);
             
         }
 

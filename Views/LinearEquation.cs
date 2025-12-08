@@ -12,7 +12,7 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int y, m, c, negativeOrPositive ;
 
-        string questionStarter = "Find the value of 𝒙 in the linear equation:";
+        string questionStarter = "Find the value of 𝒙 in the linear equation: ";
 
         // function to generate a linear eqaution solving question and return the formatted question 
         public override string GenerateQuestion()
@@ -69,7 +69,10 @@ namespace AlgebraRevisionApp
         // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
         public override string[] AnswerOptions()
         {
-            return [GenerateAnswer(), Convert.ToString(new Fraction(y, m) + c), Convert.ToString(new Fraction(m, y) + c), Convert.ToString(new Fraction(y, m) - c)];
+            return [GenerateAnswer(), 
+                    Convert.ToString(new Fraction(y, m) + c), 
+                    Convert.ToString(new Fraction(m, y) + c), 
+                    Convert.ToString(new Fraction(y, m) - c)];
         }
 
         // returns the question correctly formatted

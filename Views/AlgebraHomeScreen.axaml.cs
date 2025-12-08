@@ -14,7 +14,8 @@ namespace AlgebraRevisionApp.Views;
 public partial class AlgebraHomeScreen : Window
 {
     // list of topics for multiple choice quiz section
-    string[] topics = {"Linear Equation", "Quadratic Equation", "Expanding Double Brackets"};
+    List<string> topics = new List<string>();
+
     public AlgebraHomeScreen()
     {
         InitializeComponent();
@@ -28,6 +29,13 @@ public partial class AlgebraHomeScreen : Window
         MultipleChoiceBase.questionNumberVar = 1;
 
         MultipleChoiceBase.numberOfCorrect = 0;
+
+        // list operation to add the topic names to the list of topics
+        topics.Add("Linear Equation");
+        topics.Add("Quadratic Equation");
+        topics.Add("Expanding Double Brackets");
+        topics.Add("Expanding Single Bracket");
+        topics.Add("Factorise into Single Bracket");
 
         // establises connection to the database 
         string path = "./algebrarevisionapp.db";
@@ -65,7 +73,14 @@ public partial class AlgebraHomeScreen : Window
                 {
                     ExpDoubleBracketsProficiency.Value = (double)command.ExecuteScalar();
                 }
-
+                else if (topic == "Expanding Single Bracket")
+                {
+                    ExpSingleBracketProficiency.Value = (double)command.ExecuteScalar();
+                }
+                else if (topic == "Factorise into Single Bracket")
+                {
+                    FactIntoSingleBracketProficiency.Value = (double)command.ExecuteScalar();
+                }
             }
             else
             {
@@ -82,6 +97,14 @@ public partial class AlgebraHomeScreen : Window
                 else if (topic == "Quadratic Equation")
                 {
                     ExpDoubleBracketsProficiency.Value = 0;
+                }
+                else if (topic == "Expanding Single Bracket")
+                {
+                    ExpSingleBracketProficiency.Value = 0;
+                }
+                else if (topic == "Factorise into Single Bracket")
+                {
+                    FactIntoSingleBracketProficiency.Value = 0;
                 }
             }
 
@@ -153,5 +176,15 @@ public partial class AlgebraHomeScreen : Window
     private async void DoubleBracketsMultipleChoiceClick(object? sender, RoutedEventArgs e)
     {
         OpenPopUp(new ExpDoubleBracketsMultipleChoice());
+    }
+
+    private async void SingleBracketMultipleChoiceClick(object? sender, RoutedEventArgs e)
+    {
+        OpenPopUp(new ExpSingleBracketMultipleChoice());
+    }
+
+    private async void FactIntoSingleBracketMultipleChoiceClick(object? sender, RoutedEventArgs e)
+    {
+        OpenPopUp(new FactIntoSingleBracketMultipleChoice());
     }
 }

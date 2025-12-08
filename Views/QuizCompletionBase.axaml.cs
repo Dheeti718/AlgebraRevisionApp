@@ -47,7 +47,6 @@ public partial class QuizCompletionBase : Window
             command.Parameters.AddWithValue("$userId", UserSession.Id);
             command.Parameters.AddWithValue("$topic", MultipleChoiceBase.topic);
             command.Parameters.AddWithValue("$ema_previous", 0);
-            //command.Parameters.AddWithValue("$date", DateTime.Now.ToString("r"));
             command.Parameters.AddWithValue("$percentage", percentage);
             command.Parameters.AddWithValue("$counter", 1);
 

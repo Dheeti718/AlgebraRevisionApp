@@ -15,7 +15,7 @@ namespace AlgebraRevisionApp
 
         string operatorInAnswer;
 
-        string questionStarter = "Expand the double brackets:";
+        string questionStarter = "Expand the double brackets: ";
 
         // function to generate an expanding the double brackets question and return the formatted question 
         public override string GenerateQuestion()
@@ -154,7 +154,10 @@ namespace AlgebraRevisionApp
                 inverseOfOperatorInAnswer = "-";
             }
 
-            return [GenerateAnswer(), $"{q}𝒙² {operatorInAnswer} {Math.Abs(Math.Abs(r) + Math.Abs(a * d))}𝒙 - {s}", $"{q}𝒙² {inverseOfOperatorInAnswer} {Math.Abs(Math.Abs(r) - Math.Abs(a * d))}𝒙 + {s}", $"{q}𝒙² {inverseOfOperatorInAnswer} {Math.Abs(Math.Abs(r) + Math.Abs(b * c))}𝒙 - {s}"];
+            return [GenerateAnswer(), 
+                    $"{q}𝒙² {operatorInAnswer} {Math.Abs(Math.Abs(r) + Math.Abs(a * d))}𝒙 - {s}", 
+                    $"{q}𝒙² {inverseOfOperatorInAnswer} {Math.Abs(Math.Abs(r) - Math.Abs(a * d))}𝒙 + {s}", 
+                    $"{q}𝒙² {inverseOfOperatorInAnswer} {Math.Abs(Math.Abs(r) + Math.Abs(b * c))}𝒙 - {s}"];
         }
 
         // returns the question correctly formatted

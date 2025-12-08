@@ -106,37 +106,63 @@ public partial class MultipleChoiceBase : Window
 
     private void NextButtonClick(object? sender, RoutedEventArgs e)
     {
+
+        if (QuestionType is LinearEquation)
+        {
+            topic = "Linear Equation";
+        }
+        else if (QuestionType is QuadraticEquation)
+        {
+            topic = "Quadratic Equation";
+        }
+        else if (QuestionType is ExpDoubleBrackets)
+        {
+            topic = "Expanding Double Brackets";
+        }
+        else if (QuestionType is ExpSingleBracket)
+        {
+            topic = "Expanding Single Bracket";
+        }
+        else if (QuestionType is FactIntoSingleBracket)
+        {
+            topic = "Factorise into Single Bracket";
+        }
+
         questionNumberVar++;
 
         if (questionNumberVar <= NumOfQuestionsWindow.QuestionCount)
         {
+            MultipleChoiceBase window;
+
             if (QuestionType is LinearEquation)
             {
-                topic = "Linear Equation";
-                var window = new LinearEqMultipleChoice();
-                window.Show();
-                this.Close();
-                check.IsVisible = true;
-                next.IsVisible = false;
+                window = new LinearEqMultipleChoice();
             }
             else if (QuestionType is QuadraticEquation)
             {
-                topic = "Quadratic Equation";
-                var window = new QuadraticEqMultipleChoice();
-                window.Show();
-                this.Close();
-                check.IsVisible = true;
-                next.IsVisible = false;
+                window = new QuadraticEqMultipleChoice();
             }
             else if (QuestionType is ExpDoubleBrackets)
             {
-                topic = "Expanding Double Brackets";
-                var window = new ExpDoubleBracketsMultipleChoice();
-                window.Show();
-                this.Close();
-                check.IsVisible = true;
-                next.IsVisible = false;
+                window = new ExpDoubleBracketsMultipleChoice();
             }
+            else if (QuestionType is ExpSingleBracket)
+            {
+                window = new ExpSingleBracketMultipleChoice();
+            }
+            else if (QuestionType is FactIntoSingleBracket)
+            {
+                window = new FactIntoSingleBracketMultipleChoice();
+            }
+            else
+            {
+                window = new ExpSingleBracketMultipleChoice();
+            }
+
+            window.Show();
+            this.Close();
+            check.IsVisible = true;
+            next.IsVisible = false;
         }
         else
         {

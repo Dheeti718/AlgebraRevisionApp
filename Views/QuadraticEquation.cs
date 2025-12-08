@@ -88,7 +88,10 @@ namespace AlgebraRevisionApp
 
             divider = ValueNot0(divider);
 
-            return [GenerateAnswer(), $"{c / divider} or {divider / c}", $"{(0 - n) - rnd.Next(-10,10)} or {(0 - m) - rnd.Next(-10,10)}", $"{m - n} or {rnd.Next(-10, 10) - (n - m)}"];
+            return [GenerateAnswer(), 
+                    $"{c / divider} or {divider / c}", 
+                    $"{(0 - n) - rnd.Next(-10,10)} or {(0 - m) - rnd.Next(-10,10)}", 
+                    $"{m - n} or {rnd.Next(-10, 10) - (n - m)}"];
         }
 
         internal void Show()

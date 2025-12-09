@@ -30,43 +30,6 @@
             <Button x:Name="logout" Content="Log Out" FontSize="14" FontWeight="Regular" Width="100" Height="50" CornerRadius="40" Margin="0, 20, 20, 0" Background="#f4690b" Foreground="White" HorizontalAlignment="Right" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="LogoutClick"/>
         </StackPanel>
 
-        <!--
-        <StackPanel Grid.Row="1" Grid.Column="0">
-            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="60" Margin="40, 50, 0, 0" CornerRadius="40" Background="#fbceb0" Click="AlgebraClick">
-                <Grid>
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*"/>
-                        <ColumnDefinition Width="4*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.Column="0" Text="Algebra" FontSize="14" FontWeight="Regular" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    <ProgressBar Grid.Column="1" Height="20" Width="200" Minimum="0" Maximum="100" Value="14" Foreground="#f4690b" Background="#ffffff" CornerRadius="40" HorizontalAlignment="Center" VerticalAlignment="Center" ShowProgressText="True"/>
-                    <TextBlock Grid.Column="2" Text="→" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-                </Grid>
-            </Button>
-        </StackPanel>
-
-        <StackPanel Grid.Row="2" Grid.Column="0">
-            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="60" Margin="40, 20, 0, 0" CornerRadius="40" Background="#fbceb0" Click="FlashcardsClick">
-                <Grid>
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="2*"/>
-                        <ColumnDefinition Width="4*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.Column="0" Text="Flashcards" FontSize="14" FontWeight="Regular" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    <ProgressBar x:Name="FlashcardsProgressBar" Grid.Column="1" Height="20" Width="200" Minimum="0" Maximum="100" Foreground="#f4690b" Background="#ffffff" CornerRadius="40" HorizontalAlignment="Center" VerticalAlignment="Center" ShowProgressText="True"/>
-                    <TextBlock Grid.Column="2" Text="→" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-                </Grid>
-            </Button>
-        </StackPanel> -->
-
         <StackPanel Grid.Row="1" Grid.Column="0">
 
             <Grid>

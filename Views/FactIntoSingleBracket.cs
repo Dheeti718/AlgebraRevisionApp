@@ -68,6 +68,7 @@ namespace AlgebraRevisionApp
             d = rnd.Next(-10, 10);
             d = ValueNot0(d);
 
+            // randomly selects the question type to be displayed 
             switch (questionType)
             {
                 case 0:
@@ -85,7 +86,7 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // generates the correct answer to the question 
+        // generates the correct answer to the question based on the type of question randomly chosen
         public override string GenerateAnswer()
         {
             if (questionType == 0)

@@ -37,17 +37,17 @@
 
         <StackPanel Grid.Column="0" Grid.Row="2" Margin="20">
             
-            <Button x:Name="choice1" HorizontalAlignment="Left" Width="225" Height="100" Margin="225, 20, 0, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice1Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+            <Button x:Name="choice1" HorizontalAlignment="Left" Width="275" Height="100" Margin="175, 20, 0, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice1Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
 
-            <Button x:Name="choice3" HorizontalAlignment="Left" Width="225" Height="100" Margin="225, 20, 0, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice3Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+            <Button x:Name="choice3" HorizontalAlignment="Left" Width="275" Height="100" Margin="175, 20, 0, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice3Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
 
         </StackPanel>
 
         <StackPanel Grid.Column="1" Grid.Row="2" Margin="20">
             
-            <Button x:Name="choice2" HorizontalAlignment="Right" Width="225" Height="100" Margin="0, 20, 225, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice2Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+            <Button x:Name="choice2" HorizontalAlignment="Right" Width="275" Height="100" Margin="0, 20, 175, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice2Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
 
-            <Button x:Name="choice4" HorizontalAlignment="Right" Width="225" Height="100" Margin="0, 20, 225, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice4Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
+            <Button x:Name="choice4" HorizontalAlignment="Right" Width="275" Height="100" Margin="0, 20, 175, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#fbceb0" Click="Choice4Click" CornerRadius="15" FontSize="20" FontWeight="Medium"></Button>
 
         </StackPanel>
 

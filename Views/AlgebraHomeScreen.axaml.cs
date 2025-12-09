@@ -36,6 +36,7 @@ public partial class AlgebraHomeScreen : Window
         topics.Add("Expanding Double Brackets");
         topics.Add("Expanding Single Bracket");
         topics.Add("Factorise into Single Bracket");
+        topics.Add("Linear Simultaneous Equations");
 
         // establises connection to the database 
         string path = "./algebrarevisionapp.db";
@@ -81,6 +82,10 @@ public partial class AlgebraHomeScreen : Window
                 {
                     FactIntoSingleBracketProficiency.Value = (double)command.ExecuteScalar();
                 }
+                else if (topic == "Linear Simultaneous Equations")
+                {
+                    LinearSimultaneousEqProficiency.Value = (double)command.ExecuteScalar();
+                }
             }
             else
             {
@@ -106,6 +111,11 @@ public partial class AlgebraHomeScreen : Window
                 {
                     FactIntoSingleBracketProficiency.Value = 0;
                 }
+                else if (topic == "Linear Simultaneous Equations")
+                {
+                    LinearSimultaneousEqProficiency.Value = 0;
+                }
+                
             }
 
             command.Parameters.Clear();
@@ -186,5 +196,10 @@ public partial class AlgebraHomeScreen : Window
     private async void FactIntoSingleBracketMultipleChoiceClick(object? sender, RoutedEventArgs e)
     {
         OpenPopUp(new FactIntoSingleBracketMultipleChoice());
+    }
+
+    private async void LinearSimultaneousEqMultipleChoiceClick(object? sender, RoutedEventArgs e)
+    {
+        OpenPopUp(new LinearSimultaneousEqMultipleChoice());
     }
 }

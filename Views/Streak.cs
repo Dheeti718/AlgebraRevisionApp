@@ -18,8 +18,6 @@ public static class Streak
         connection.Open();
 
         var command = connection.CreateCommand();
-
-        var lastActiveDateFunc = SelectLastActiveDate();
         
         DateTime yesterday = DateTime.Today.AddDays(-1);
 
@@ -51,6 +49,8 @@ public static class Streak
         // streak record for the user exists in the Streak table
         else
         {
+            var lastActiveDateFunc = SelectLastActiveDate();
+
             // checks if a record for today exists in the UserMultipleChoiceQuizAccuracyPerDay table i.e the user has completed a multiple choice question today
             command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId AND Date = $date) AS day_record_exists";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
@@ -63,6 +63,7 @@ public static class Streak
             // record for today's date doesn't exist in the UserMultipleChoiceQuizAccuracyPerDay table
             if (day_record_exists == 0)
             {  
+                // checks if the last active date is before yesterday's date
                 if (lastActiveDateFunc.Date < yesterday.Date)
                 {
                     command.CommandText = "UPDATE Streak SET CurrentStreak = 0 WHERE UserId = $userId";

@@ -37,6 +37,7 @@ public partial class AlgebraHomeScreen : Window
         topics.Add("Expanding Single Bracket");
         topics.Add("Factorise into Single Bracket");
         topics.Add("Linear Simultaneous Equations");
+        topics.Add("Collecting Like Terms");
 
         // establises connection to the database 
         string path = "./algebrarevisionapp.db";
@@ -86,6 +87,10 @@ public partial class AlgebraHomeScreen : Window
                 {
                     LinearSimultaneousEqProficiency.Value = (double)command.ExecuteScalar();
                 }
+                else if (topic == "Collecting Like Terms")
+                {
+                    CollectingLikeTermsProficiency.Value = (double)command.ExecuteScalar();
+                }
             }
             else
             {
@@ -114,6 +119,10 @@ public partial class AlgebraHomeScreen : Window
                 else if (topic == "Linear Simultaneous Equations")
                 {
                     LinearSimultaneousEqProficiency.Value = 0;
+                }
+                else if (topic == "Collecting Like Terms")
+                {
+                    CollectingLikeTermsProficiency.Value = 0;
                 }
                 
             }
@@ -162,7 +171,7 @@ public partial class AlgebraHomeScreen : Window
         }
         else
         {
-            // 
+            // else displays the algebra homescreen 
 
             var homeWindow = new AlgebraHomeScreen();
             homeWindow.Show();
@@ -201,5 +210,10 @@ public partial class AlgebraHomeScreen : Window
     private async void LinearSimultaneousEqMultipleChoiceClick(object? sender, RoutedEventArgs e)
     {
         OpenPopUp(new LinearSimultaneousEqMultipleChoice());
+    }
+
+    private async void CollectingLikeTermsMultipleChoiceClick(object? sender, RoutedEventArgs e)
+    {
+        OpenPopUp(new CollectingLikeTermssMultipleChoice());
     }
 }

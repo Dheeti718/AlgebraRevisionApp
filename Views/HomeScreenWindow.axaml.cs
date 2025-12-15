@@ -51,6 +51,7 @@ public partial class HomeScreenWindow : Window
         {
             s1.Push(stack.Pop());
         }
+
         while (stack.Count > 0)
         {
             s2.Push(stack.Pop());
@@ -338,8 +339,6 @@ public partial class HomeScreenWindow : Window
 
         // applies merge sort to the stack of flashcards to place the flashcard with the highest score at the bottom and the flashcard with the lowest score at the top of the stack
         StackOfFlashcards = MergeSort(StackOfFlashcards);
-
-        Console.WriteLine($"StackOfFlashcards count: {StackOfFlashcards.Count}");
     }
 
     private void LogoutClick(object? sender, RoutedEventArgs e)

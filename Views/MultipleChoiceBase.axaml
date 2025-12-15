@@ -60,9 +60,9 @@
 
                 <TextBlock Grid.ColumnSpan="2" x:Name="feedback" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, 50" FontSize="18" FontWeight="SemiBold"></TextBlock>
 
-                <Button Grid.Column="1" Content="Check" x:Name="check" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="CheckButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
+                <Button Grid.Column="1" Content="Check" x:Name="check" Background="#f4690b" Foreground="White" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="CheckButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
 
-                <Button Grid.Column="1" Content="Next" x:Name="next" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="NextButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular" IsVisible="False"></Button>
+                <Button Grid.Column="1" Content="Next" x:Name="next" Background="#f4690b" Foreground="White" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="NextButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular" IsVisible="False"></Button>
             </Grid>
         </Border>
 

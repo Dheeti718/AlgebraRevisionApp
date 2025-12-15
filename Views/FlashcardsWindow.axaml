@@ -57,7 +57,7 @@
         </Border>
 
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
-            <TextBlock Text="How did you find this flashcard?" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 10"/>
+            <TextBlock Text="How well do you know this flashcard?" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 10"/>
         </StackPanel>
 
         <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0, 40, 0, 0">

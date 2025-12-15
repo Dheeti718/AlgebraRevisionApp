@@ -123,10 +123,13 @@ public partial class MultipleChoiceBase : Window
         {
             topic = "Factorise into Single Bracket";
         }
-
         else if (QuestionType is LinearSimultaneousEquations)
         {
             topic = "Linear Simultaneous Equations";
+        }
+        else if (QuestionType is CollectingLikeTerms)
+        {
+            topic = "Collecting Like Terms";
         }
 
         // increases the question number by one when the next button is clicked 
@@ -161,6 +164,10 @@ public partial class MultipleChoiceBase : Window
             else if (QuestionType is LinearSimultaneousEquations)
             {
                 window = new LinearSimultaneousEqMultipleChoice();
+            }
+            else if (QuestionType is CollectingLikeTerms)
+            {
+                window = new CollectingLikeTermssMultipleChoice();
             }
             else
             {

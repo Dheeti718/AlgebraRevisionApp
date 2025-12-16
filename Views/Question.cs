@@ -8,6 +8,8 @@ namespace AlgebraRevisionApp
 {
     abstract public class Question
     {
+        private static string equationOperator;
+
         // contains the wording and template for the question
         public abstract string questionTemplate { get; }
 
@@ -19,6 +21,20 @@ namespace AlgebraRevisionApp
         public abstract string GenerateQuestion();
         public abstract string GenerateAnswer();
         public abstract string[] AnswerOptions();
+
+        public static string negativeOrPositiveSign(int num)
+        {
+            if (num < 0)
+            {
+                equationOperator = "-";
+            }
+            else
+            {
+                equationOperator = "+";
+            }
+
+            return equationOperator;
+        }
 
         // takes in four answer options as the inputs and randomly shuffles them 
         public string[] ShuffleOptions(string[] options)

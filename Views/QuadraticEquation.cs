@@ -24,7 +24,7 @@ namespace AlgebraRevisionApp
             else return x;
         }
 
-        // function to generate a quadratic eqaution solving question and return the formatted question 
+        // function to generate a 'quadratic eqaution solving' question and return the formatted question 
         public override string GenerateQuestion()
         {
             // randomly generates the values for n and m
@@ -94,12 +94,10 @@ namespace AlgebraRevisionApp
                     $"{m - n} or {rnd.Next(-10, 10) - (n - m)}"];
         }
 
-        internal void Show()
-        {
-            throw new NotImplementedException();
-        }
-
-        //$"{n - m} or {m - n}", $"{0 - (n - m)} or {1 - (m - n)}"
+        // internal void Show()
+        // {
+        //     throw new NotImplementedException();
+        // }
 
         // returns the question correctly formatted
         public override string questionTemplate

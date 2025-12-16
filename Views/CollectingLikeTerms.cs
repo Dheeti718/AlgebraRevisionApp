@@ -17,8 +17,6 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int a, b, c, d, e, f, questionType;
 
-        public static string equationOperator;
-
         string questionStarter = "Simplify the expression: ";
 
         // function to generate a 'collect the like terms' question and return the formatted question 
@@ -29,20 +27,6 @@ namespace AlgebraRevisionApp
         // ax + by² + cy + dy² + ez
         // ax² + by² + cz + dx² + ez
 
-        static string negativeOrPositiveSign(int num)
-        {
-            if (num < 0)
-            {
-                equationOperator = "-";
-            }
-            else
-            {
-                equationOperator = "+";
-            }
-
-            return equationOperator;
-        }
-        
         public override string GenerateQuestion()
         {
             // function to handle any of the below integers when 0, 1 or -1

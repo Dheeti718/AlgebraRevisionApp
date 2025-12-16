@@ -18,6 +18,8 @@ namespace AlgebraRevisionApp
         string questionStarter = "Expand the double brackets: ";
 
         // function to generate an expanding the double brackets question and return the formatted question 
+        // type of question:
+        // (ax + b)(cx + d) => Ans: (a * c)x² + ((a * d) + (b * c))x + (b * d)
         public override string GenerateQuestion()
         {
             // function to handle any of the below integers when 0, 1 or -1
@@ -33,7 +35,7 @@ namespace AlgebraRevisionApp
 
             // randomly generates the values for a, b, c, d
             // example of an expression in terms of a, b, c, d
-            // (ax + b)(cx + d)
+            
 
             // variables for bracket 1
             a = rnd.Next(-10, 10);
@@ -85,10 +87,6 @@ namespace AlgebraRevisionApp
         // generates the correct answer to the question 
         public override string GenerateAnswer()
         {
-            // qx² + rx + s
-            // (ax - b)(cx - d)
-            // (ax + b)(cx + d)
-
             if (xCoefficient == 0)
             {
                 q = 1;

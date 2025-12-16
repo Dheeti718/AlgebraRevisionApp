@@ -13,8 +13,6 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int a, b, c, d, questionType;
 
-        public static string equationOperator;
-
         string questionStarter = "Factorise the equation: ";
 
         // function to generate a factorise the equation questions and return the formatted question 
@@ -24,20 +22,6 @@ namespace AlgebraRevisionApp
         // abx + acy + ad
         // abx² + acxy + adx
         // abx³ + acx²
-
-        static string negativeOrPositiveSign(int num)
-        {
-            if (num < 0)
-            {
-                equationOperator = "-";
-            }
-            else
-            {
-                equationOperator = "+";
-            }
-
-            return equationOperator;
-        }
         
         public override string GenerateQuestion()
         {

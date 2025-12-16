@@ -14,7 +14,10 @@ namespace AlgebraRevisionApp
 
         string questionStarter = "Find the value of 𝒙 in the linear equation: ";
 
-        // function to generate a linear eqaution solving question and return the formatted question 
+        // function to generate a 'linear eqaution solving' question and return the formatted question
+        // type of question:
+        // mx + c = y
+
         public override string GenerateQuestion()
         {
             // function to handle any of the below integers when 0, 1 or -1

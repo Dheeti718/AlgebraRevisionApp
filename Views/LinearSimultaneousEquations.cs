@@ -14,27 +14,11 @@ namespace AlgebraRevisionApp
         int a, b, c, d, e, f;
         Fraction x, y;
 
-        public static string equationOperator;
-
         string questionStarter = "Find 𝒙 and 𝒚: ";
 
         // function to generate an expanding the brackets question and return the formatted question 
         // type of question:
         // ax + by = c and dx + ey = f
-
-        static string negativeOrPositiveSign(int num)
-        {
-            if (num < 0)
-            {
-                equationOperator = "-";
-            }
-            else
-            {
-                equationOperator = "+";
-            }
-
-            return equationOperator;
-        }
         
         public override string GenerateQuestion()
         {

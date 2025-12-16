@@ -131,6 +131,10 @@ public partial class MultipleChoiceBase : Window
         {
             topic = "Collecting Like Terms";
         }
+        else if (QuestionType is RearrangeTheEquation)
+        {
+            topic = "Rearrange the Equation";
+        }
 
         // increases the question number by one when the next button is clicked 
         questionNumberVar++;
@@ -169,9 +173,13 @@ public partial class MultipleChoiceBase : Window
             {
                 window = new CollectingLikeTermssMultipleChoice();
             }
+            else if (QuestionType is RearrangeTheEquation)
+            {
+                window = new RearrangeTheEquationMultipleChoice();
+            }
             else
             {
-                window = new ExpSingleBracketMultipleChoice();
+                window = new LinearEqMultipleChoice();
             }
 
             window.Show();

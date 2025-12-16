@@ -1,0 +1,145 @@
+using System;
+using System.Linq.Expressions;
+using System.Reflection.Metadata.Ecma335;
+using System.Security.Cryptography.X509Certificates;
+using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Controls.Embedding.Offscreen;
+using Avalonia.Media;
+using Avalonia.Metadata;
+using Fractions;
+
+namespace AlgebraRevisionApp
+{
+    // RearrangeTheFormula class inherits from the Question parent class
+    public class RearrangeTheEquation : Question
+    {
+        Random rnd = new Random();
+        int a, b, c, d, e, f, questionType;
+
+        string questionStarter = "Make 𝒙 the subject: ";
+
+        // function to generate a 'rearrange the formula' question and return the formatted question 
+        // types of questions:
+        // ax + by + cz = d => Ans: x = (d - cz - by) / a
+        // ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
+        // ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
+        // ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
+        // √(ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+        
+        public override string GenerateQuestion()
+        {
+            // function to handle any of the below integers when 0, 1 or -1
+
+            static int ValueNot0(int x)
+            {
+                if (x == 0 || x == 1 || x == -1)
+                {
+                    return 2;
+                }
+                else return x;
+            }
+
+            questionType = rnd.Next(0, 5);
+
+            // randomly generates the values for a, b, c, d, e
+
+            a = rnd.Next(-20, 20);
+            a = ValueNot0(a);
+
+            b = rnd.Next(-20, 20);
+            b = ValueNot0(b);
+
+            c = rnd.Next(-20, 20);
+            c = ValueNot0(c);
+
+            d = rnd.Next(-20, 20);
+            d = ValueNot0(d);
+
+            e = rnd.Next(-20, 20);
+            e = ValueNot0(e);
+
+            // randomly selects the question type to be displayed 
+
+            switch (questionType)
+            {
+                case 0:
+                // ax + by + cz = d => Ans: x = (d - cz - by) / a
+                    return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 = {d}";
+                case 1:
+                // ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
+                    return $"{questionStarter} {a}𝒙² {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(d)} {Math.Abs(d)} = 0";
+                case 2:
+                // ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
+                    return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)} = {d}𝒙 {negativeOrPositiveSign(e)} {Math.Abs(e)}𝒛";
+                case 3:
+                // ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
+                    return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒙𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒚 = {d}";
+                case 4:
+                // √(ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+                    return $"{questionStarter} √({a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚) = {c}𝒛 {negativeOrPositiveSign(d)} {Math.Abs(d)}";
+                default:
+                // ax + by + cz = d => Ans: x = (d - cz - by) / a
+                    return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 = {d}";
+            } 
+        }
+
+        // generates the correct answer to the question based on the type of question randomly chosen
+        public override string GenerateAnswer()
+        {
+            // ax + by + cz = d => Ans: x = (d - cz - by) / a
+            if (questionType == 0)
+            {
+                return $"𝒙 = ({d} {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚) / {a}";
+            }
+            // ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
+            else if (questionType == 1)
+            {
+                return $"𝒙 = ±√({-1 * d} {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚 / {a})";
+            }
+            // ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
+            else if (questionType == 2)
+            {
+                return $"𝒙 = ({e}𝒛 {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}) / {a - d}";
+            }
+            // ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
+            else if (questionType == 3)
+            {
+                return $"𝒙 = ({d} {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}𝒚) / ({negativeOrPositiveSign(a)} {Math.Abs(a)} {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚)";
+            }
+            // √(ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+            else
+            {
+                return $"𝒙 = (({c}𝒛 {negativeOrPositiveSign(d)} {Math.Abs(d)})² {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚) / {a}";
+            }
+        }
+
+        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        public override string[] AnswerOptions()
+        {
+            return [GenerateAnswer(),
+                    $"𝒙 = ({-1 * d} {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚) / {-1 * a}",
+                    $"𝒙 = ±√({d} {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(b)} {Math.Abs(c)}𝒚 / {-1 * a})",
+                    $"𝒙 = ({d} {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒚) / ({negativeOrPositiveSign(a)} {Math.Abs(a)} {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚)",
+            ];
+        }
+
+        // returns the question correctly formatted
+        public override string questionTemplate
+        {
+            get { return GenerateQuestion(); }
+        }
+
+        // returns the correct answer
+        public override string correctOption
+        {
+            get { return GenerateAnswer(); }
+        }
+
+        // returns the 4 options for the answer
+        public override string[] answerOptions
+        {
+            get { return AnswerOptions(); }
+        }
+    }
+}

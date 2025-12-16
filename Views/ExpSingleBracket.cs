@@ -13,8 +13,6 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int a, b, c, d, questionType;
 
-        public static string equationOperator;
-
         string questionStarter = "Expand the brackets: ";
 
         // function to generate an expanding the brackets question and return the formatted question 
@@ -25,20 +23,6 @@ namespace AlgebraRevisionApp
         // ax(bx + cy + d)
         // ax²(bx + c)
 
-        static string negativeOrPositiveSign(int num)
-        {
-            if (num < 0)
-            {
-                equationOperator = "-";
-            }
-            else
-            {
-                equationOperator = "+";
-            }
-
-            return equationOperator;
-        }
-        
         public override string GenerateQuestion()
         {
             // function to handle any of the below integers when 0, 1 or -1

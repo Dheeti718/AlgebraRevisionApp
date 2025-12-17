@@ -3,7 +3,8 @@
         xmlns:vm="using:AlgebraRevisionApp.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        Width="1000" Height="600"
         x:Class="AlgebraRevisionApp.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
@@ -14,20 +15,25 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainWindowViewModel/>
     </Design.DataContext>
-
+    
+    <!-- main layout stack panel -->
     <StackPanel Margin="20">
 
+        <!-- displays the "Login" and "Welcome to Algebra Revision" messages -->
         <TextBlock Text="Login" Foreground="#f4690b" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 60, 0, 10" FontSize="24" FontWeight="Bold"/>
         <TextBlock Text="Welcome to Algebra Revision" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 30" FontSize="16"/>
-
+        
+        <!-- username and password input fields for user login -->
         <TextBox x:Name="usernameTextbox" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="300" Height="40" Margin="0, 10, 0, 8" VerticalContentAlignment="Center" CornerRadius="10" Watermark="Enter your username"/>
-
         <TextBox x:Name="passwordTextbox" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="300" Height="40" Margin="0, 5, 0, 10" VerticalContentAlignment="Center" CornerRadius="10" PasswordChar="●" Watermark="Enter your password"/>
 
+        <!-- login button to authenticate the user -->
         <Button Content="Login" Background="#f4690b" Foreground="#ffffff" HorizontalAlignment="Center" VerticalAlignment="Center" Width="300" Height="50" Margin="0, 20, 0, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="40" Click="LoginClick"></Button>
 
+        <!-- displays the "invalid input" message if necessary -->
         <TextBlock x:Name="message" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 20, 0, 0" Foreground="Red"></TextBlock>
 
+        <!-- button to navigate to the registration screen if the user does not have an account -->
         <Grid Margin="0, 6, 0, 20" ColumnDefinitions="8*,7*" VerticalAlignment="Bottom">
             <TextBlock Grid.Column="0" x:Name="register" Text="Don't have an account?" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0, 6, 2, 0"></TextBlock>
             <TextBlock Grid.Column="1" Text="Sign up here" Foreground="#f4690b" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2, 6, 0, 0" Cursor="Hand" PointerPressed="SignUpClicked"/>

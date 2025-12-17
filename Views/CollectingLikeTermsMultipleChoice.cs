@@ -12,7 +12,7 @@ using Tmds.DBus.Protocol;
 namespace AppForMathsRevision.Views;
 
 // ExpDoubleBrackets page which opens up when the user clicks on the expanding double brackets button on the algebra homescreen window
-// inherits from the MultipleChoiceBase class
+// Inherits from the MultipleChoiceBase class
 public partial class CollectingLikeTermssMultipleChoice : MultipleChoiceBase
 {
     public CollectingLikeTermssMultipleChoice() : base(new CollectingLikeTerms())

@@ -9,28 +9,35 @@ using AppForMathsRevision.Views;
 
 namespace AlgebraRevisionApp.Views;
 
-// algebra homescreen page which opens up when the user clicks on the algebra section on the homescreen window
+// -----------------------------------------------------------------------------------------------
+// Class Name: AlgebraHomeScreen
+// Inherits: Window
+// Description: This class represents the algebra home screen window in the application. It provides
+//              access to the various algebra topic quizzes. The window displays 8 topics, each represented by a button
+//              that opens the corresponding multiple choice quiz when clicked. Additionally, the window shows
+//              proficiency progress bars for each topic based on the user's performance in previous quizzes.
+// -----------------------------------------------------------------------------------------------
 
 public partial class AlgebraHomeScreen : Window
 {
-    // list of topics for multiple choice quiz section
+    // List of topics for multiple choice quiz section
     List<string> topics = new List<string>();
 
     public AlgebraHomeScreen()
     {
         InitializeComponent();
 
-        // prevents this window from being resized
+        // Prevents this window from being resized
         this.CanResize = false;
 
-        // variable initialisation
+        // Variable initialisation
         NumOfQuestionsWindow.QuestionCount = 0;
 
         MultipleChoiceBase.questionNumberVar = 1;
 
         MultipleChoiceBase.numberOfCorrect = 0;
 
-        // list operation to add the topic names to the list of topics
+        // List operation to add the 8 topic names to the list of topics
         topics.Add("Linear Equation");
         topics.Add("Quadratic Equation");
         topics.Add("Expanding Double Brackets");
@@ -40,7 +47,7 @@ public partial class AlgebraHomeScreen : Window
         topics.Add("Collecting Like Terms");
         topics.Add("Rearrange the Equation");
 
-        // establises connection to the database 
+        // Establises connection to the database 
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -49,7 +56,7 @@ public partial class AlgebraHomeScreen : Window
 
         var command = connection.CreateCommand();
 
-        // for loop to check if a record for each topic for each user exists
+        // Checks if a record for each topic for each user exists
         foreach (var topic in topics)
         {
             command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic) AS record_exists";
@@ -60,7 +67,7 @@ public partial class AlgebraHomeScreen : Window
 
             if (record_exists == 1)
             {
-                // assigns the value in the EMA_Latest field to the proficiency progress bar for each topic
+                // Assigns the value in the EMA_Latest field to the proficiency progress bar for each topic
 
                 command.CommandText = "SELECT EMA_Latest FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic";
 
@@ -99,7 +106,7 @@ public partial class AlgebraHomeScreen : Window
             }
             else
             {
-                // assigns '0' to the proficiency progress bar if the topic record doesn't exist
+                // Assigns '0' to the proficiency progress bar if the topic record doesn't exist
 
                 if (topic == "Linear Equation")
                 {
@@ -139,7 +146,7 @@ public partial class AlgebraHomeScreen : Window
         }
     }
 
-    // returns back to the home screen when the home button is clicked
+    // Returns back to the home screen when the home button is clicked
     private void HomeButtonClick(object? sender, RoutedEventArgs e)
     {
         var window = new HomeScreenWindow();
@@ -147,10 +154,10 @@ public partial class AlgebraHomeScreen : Window
         this.Close();
     }
 
-    // logout button
+    // Logout button
     private void LogoutClick(object? sender, RoutedEventArgs e)
     {
-        // resets the value in the variable that stores the Id of the current user logged in
+        // Resets the value in the variable that stores the Id of the current user logged in
         UserSession.Id = 0;
 
         // opens the login page
@@ -159,27 +166,34 @@ public partial class AlgebraHomeScreen : Window
         this.Close();
     }
 
-    // function to display the window to enter the number of questions and then open the multiple choice quiz page
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: OpenPopUp
+    // Inputs: Window nameOfWindow - the multiple choice quiz window to be opened
+    // Description: This function displays a pop-up window that prompts the user to enter the number of questions
+    //              they would like to answer for a specific algebra topic. If the user provides a valid integer input,
+    //              the corresponding multiple choice quiz window is opened, and the algebra home screen is closed. If the user does not provide a valid input,
+    //              an "invalid input" message is displayed.
+    // -----------------------------------------------------------------------------------------------
     private async void OpenPopUp(Window nameOfWindow)
     {
-        // shows the pop-up to enter the number of questions the user would like to answer
+        // Shows the pop-up to enter the number of questions the user would like to answer
 
         var numQuestionsWindow = new NumOfQuestionsWindow();
 
-        // requires an interger input to be valid
+        // Requires an interger input to be valid
         int? numQuestions = await numQuestionsWindow.ShowDialog<int?>(this);
         
         if (numQuestions.HasValue)
         {
-            // opens the 'NameOfWindow' multiple choice screen when the button is clicked and the text block has a valid value
-            // closes the algebra homescreen
+            // Opens the 'NameOfWindow' multiple choice screen when the button is clicked and the text block has a valid value
+            // Closes the algebra homescreen
             
             nameOfWindow.Show();
             this.Close();
         }
         else
         {
-            // else displays the algebra homescreen 
+            // Else continues to display the algebra homescreen and the pop-up
 
             var homeWindow = new AlgebraHomeScreen();
             homeWindow.Show();
@@ -187,8 +201,8 @@ public partial class AlgebraHomeScreen : Window
         }
     }
 
-    // displays the pop-up to allow the user to enter the number of questions they would like to answer for a topic
-    // proceeds to open the respective multiple choice quiz screen
+    // Displays the pop-up to allow the user to enter the number of questions they would like to answer for a topic
+    // Proceeds to open the respective multiple choice quiz screen
 
     private async void LinearEqMultipleChoiceClick(object? sender, RoutedEventArgs e)
     {

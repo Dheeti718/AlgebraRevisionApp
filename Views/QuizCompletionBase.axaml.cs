@@ -32,12 +32,14 @@ public partial class QuizCompletionBase : Window
 
         var command = connection.CreateCommand();
 
+        // checks if a record for the user and topic already exists in the UserMultipleChoiceQuizProgress table
         command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizProgress WHERE UserId = $userId AND Topic = $topic) AS topic_record_exists";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
         command.Parameters.AddWithValue("$topic", MultipleChoiceBase.topic);
 
         long topic_record_exists = (long)command.ExecuteScalar();
 
+        // clears parameters to prevent interference with future SQL commands
         command.Parameters.Clear();
 
         if (topic_record_exists == 0)
@@ -96,9 +98,8 @@ public partial class QuizCompletionBase : Window
 
             command.Parameters.Clear();
         }
-
-        Console.WriteLine("Progress added to database");
-
+        
+        // checks if a record for the user and date already exists in the UserMultipleChoiceQuizAccuracyPerDay table
         command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId AND Date = $date) AS date_record_exists";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
         command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM/yyyy"));

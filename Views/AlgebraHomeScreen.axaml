@@ -6,17 +6,20 @@
 
     <Grid>
 
+        <!-- Defines the rows for the layout -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Defines the columns for the layout -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- Displays the home and logout buttons in the top row -->
         <StackPanel Grid.Row="0" Grid.Column="0">
             <Button x:Name="home" Content="← Home" FontSize="14" FontWeight="Regular" Width="100" Height="50" CornerRadius="40" Margin="20, 20, 0, 0" Background="#f4690b" Foreground="White" HorizontalAlignment="Left" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="HomeButtonClick"/>
         </StackPanel>
@@ -25,13 +28,16 @@
             <Button x:Name="logout" Content="Log Out" FontSize="14" FontWeight="Regular" Width="100" Height="50" CornerRadius="40" Margin="0, 20, 20, 0" Background="#f4690b" Foreground="White" HorizontalAlignment="Right" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="LogoutClick"/>
         </StackPanel>
 
+        <!-- Displays the 8 buttons for the different algebra topics, in a 2 x 4 grid which the user can click to start a quiz -->
         <Grid Grid.Row="2" Grid.Column="0" Margin="0, 50, 0, 50">
 
+            <!-- defines the columns for the buttons -->
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Defines the rows for the buttons -->
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="*"/>
@@ -39,6 +45,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
+            <!-- Displays the 8 topic buttons -->
             <Button Grid.Column="0" Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Center" Width="200" Height="80" Margin="20, 0, 12, 0" CornerRadius="10" Background="#fbceb0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="LinearEqMultipleChoiceClick"> <TextBlock Text="Linear Equations" TextWrapping="Wrap" TextAlignment="Center"/> </Button>
 
             <Button Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="200" Height="80" Margin="12, 0, 0, 0" CornerRadius="10" Background="#fbceb0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="QuadraticEqMultipleChoiceClick"> <TextBlock Text="Quadratic Equations" TextWrapping="Wrap" TextAlignment="Center"/> </Button>
@@ -57,21 +64,29 @@
             
         </Grid>
 
+        <!-- Displays the proficiency progress bars in the right side column inside a border with a shadow -->
         <Border Grid.Row="1" Grid.Column="1" Grid.RowSpan="2" Width="450" Height="450" CornerRadius="20" BoxShadow="0 0 10 2 LightGray" Margin="0, 0, 20, 0">
             <Grid>
-            
+
+                <!-- Defines the rows for the layout -->
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 
+                <!-- Displays the title for the proficiency section -->
                 <Grid Grid.Row="0">
                     <TextBlock Text="Proficiency in each topic" FontSize="20" FontWeight="Bold" Margin="30, 30, 0, 0" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>
                 </Grid>
 
+                <!-- Displays the progress bars within a scroll viewer to allow for scrolling if needed -->
                 <Border Grid.Row="1" Width="400" Height="350" Margin="30, 0, 0, 0">
                     <ScrollViewer>
+
+                        <!-- Displays each topic with its corresponding progress bar -->
                         <StackPanel>
+
+                            <!-- Displays the linear equations title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -84,6 +99,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the quadratic equations title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -96,6 +112,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the expanding double brackets title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -108,6 +125,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the expanding single bracket title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -120,6 +138,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the factorising into single bracket title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -132,6 +151,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the linear simultaneous equations title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -144,6 +164,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the collecting like terms title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -156,6 +177,7 @@
                                 </Grid>
                             </Border>
 
+                            <!-- Displays the rearrange the equation title and proficiency progress bar -->
                             <Border Width="400" Height="100">
                                 <Grid>
                                     <Grid.RowDefinitions>
@@ -171,8 +193,6 @@
                         </StackPanel>
                     </ScrollViewer>
                 </Border>
-
-
             </Grid>
         </Border>
     </Grid>

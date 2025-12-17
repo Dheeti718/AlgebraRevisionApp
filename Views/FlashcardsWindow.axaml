@@ -6,6 +6,7 @@
 
     <Grid Background="White" ShowGridLines="False">
 
+        <!-- defines the rows for the layout -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -14,52 +15,51 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
+        <!-- defines the columns for the layout -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- displays the back to home button in the top row -->
         <Border Grid.Row="0" Grid.ColumnSpan="2">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-
-                <!-- <TextBlock Grid.ColumnSpan="2" Text="number" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 20, 0, 0" FontSize="16"></TextBlock> -->
-
                 <Button Grid.Column="0" Content="← Home" HorizontalAlignment="Left" Width="100" Height="50" Margin="20, 20, 20, 0" Background="#f4690b" Foreground="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="HomeButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
-                
             </Grid>
         </Border>
 
+        <!-- displays the flashcard in the second row -->
         <Border Grid.Row="1" Grid.ColumnSpan="2" x:Name="Flashcard" Cursor="Hand" PointerPressed="OnCardClicked" Background="#fff" BorderBrush="#ffffff" BorderThickness="2" BoxShadow="0 0 20 5 LightGray" CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 0, 0, 10" Width="550" Height="350">
-            <!-- <Border.RenderTransform>
-                <RotateTransform Angle="0" CenterX="250" CenterY="150"/>
-            </Border.RenderTransform> --> 
-            
             <Grid>
                 <Grid>
+
+                    <!-- defines the rows for the front of the flashcard -->
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10*"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
+                    <!-- text block to displays the flashcard question -->
                     <TextBlock Grid.Row="0" x:Name="FrontText" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20, 20, 20, 20" TextWrapping="Wrap"/>
                     
+                    <!-- displays the "tap to flip" instruction with an orange background -->
                     <Border Grid.Row="1" x:Name="TapToFlip" Background="#f4690b"  CornerRadius="0, 0, 10, 10">
                         <TextBlock Text="Tap to reveal the answer" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#ffffff"/>
                     </Border>
+
                 </Grid>
                 
+                <!-- image box to display the flashcard answer -->
                 <Image x:Name="BackImage" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20, 20, 20, 20" IsVisible="False"/>
             </Grid>
         </Border>
 
+        <!-- displays the self-assessment question -->
         <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
             <TextBlock Text="How well do you know this flashcard?" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 10"/>
         </StackPanel>
 
+        <!-- displays the 3 self-assessment buttons -->
         <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0, 40, 0, 0">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -68,21 +68,25 @@
                     <ColumnDefinition Width="8*" />
                 </Grid.ColumnDefinitions>
 
+                <!-- displays the easy button with a thumbs up image within it -->
                 <Button Grid.Column="0" x:Name="easy" HorizontalAlignment="Right" Width="60" Height="60" Margin="0, 0, 20, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="EasyButtonClick" CornerRadius="40" FontSize="12" FontWeight="SemiBold" BorderBrush="Green" BorderThickness="3" Background="#ffffff" Foreground="#000000">
                     <Image Source="avares://AlgebraRevisionApp/Assets/ThumbsUp.png" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
+
+                <!-- displays the moderate button with a neutral thumbs image within it -->
                 <Button Grid.Column="1" Content="Moderate" x:Name="moderate" HorizontalAlignment="Center" Width="60" Height="60" Margin="0, 0, 0, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="ModerateButtonClick" CornerRadius="40" FontSize="12" FontWeight="SemiBold" BorderBrush="Orange" BorderThickness="3" Background="#ffffff" Foreground="#000000">
                     <Image Source="avares://AlgebraRevisionApp/Assets/ThumbsNeutral.png" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
+
+                <!-- displays the difficult button with a thumbs down image within it -->
                 <Button Grid.Column="2" Content="Difficult" x:Name="difficult" HorizontalAlignment="Left" Width="60" Height="60" Margin="20, 0, 0, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="DifficultButtonClick" CornerRadius="40" FontSize="12" FontWeight="SemiBold" BorderBrush="Red" BorderThickness="3" Background="#ffffff" Foreground="#000000">
                     <Image Source="avares://AlgebraRevisionApp/Assets/ThumbsDown.png" Width="40" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Button>
 
             </Grid>
-
-            <!-- <TextBlock Text="correct or not self assessment" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 0" FontSize="22" FontWeight="Bold"></TextBlock> -->
         </StackPanel>
 
+        <!-- displays the next button to go to the next flashcard -->
         <StackPanel Grid.Row="4" Grid.Column="1">
             <Button Content="Next" x:Name="next" HorizontalAlignment="Right" Width="100" Height="50" Margin="0, 0, 20, 20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="NextButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
         </StackPanel>

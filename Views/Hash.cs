@@ -4,7 +4,15 @@ using System.Security.Cryptography;
 
 public static class Hash
 {
-    // function to generate a unique salt for each user
+    //-------------------------------------------------------------------------------
+    // Function Name: CreateSalt
+    // Inputs: none
+    // Output: string - a unique salt encoded in Base64 format
+    // Description: This function generates a unique salt using a cryptographic
+    //              random number generator. The salt is 10 bytes long and is
+    //              returned as a Base64 encoded string.
+    //-------------------------------------------------------------------------------
+
     public static string CreateSalt()
     {
         var rng = new RNGCryptoServiceProvider();
@@ -14,7 +22,16 @@ public static class Hash
         return Convert.ToBase64String(buffer);
     }
 
-    // function to hash plain text password entered by the user along with the randomly generated salt  
+    //-------------------------------------------------------------------------------
+    // Function Name: ComputeSha256Hash
+    // Inputs: string rawData - the plain text password entered by the user
+    //         string saltGenerated - the unique salt generated for the user
+    // Output: string - the hashed password combined with the salt
+    // Description: This function takes the plain text password and the unique salt as inputs,
+    //              combines them, and computes the SHA256 hash of the combined string. 
+    //              It returns the resulting hash as a hexadecimal string.
+    //-------------------------------------------------------------------------------
+
     public static string ComputeSha256Hash(string rawData, string saltGenerated)
     {
         // creates a SHA256

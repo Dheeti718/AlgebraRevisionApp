@@ -9,9 +9,19 @@ using Avalonia.Media;
 using Avalonia.Metadata;
 using Fractions;
 
+// NEED TO FINISH THE COMMENTS HERE FROM HERE DOWNWARDS AND FOR OTHER FILES TOO
+
 namespace AlgebraRevisionApp
 {
-    // FactSingleBracket class inherits from the Question parent class
+
+    // -----------------------------------------------------------------------------------------------
+    // Class Name: CollectingLikeTerms
+    // Inherits: Question
+    // Description: This class generates 'collect the like terms' questions for the multiple choice quiz
+    //              It randomly creates different questions, calculates the correct answer, and generates
+    //              a set of answer options including common mistakes.
+    // -----------------------------------------------------------------------------------------------
+
     public class CollectingLikeTerms : Question
     {
         Random rnd = new Random();
@@ -19,17 +29,33 @@ namespace AlgebraRevisionApp
 
         string questionStarter = "Simplify the expression: ";
 
-        // function to generate a 'collect the like terms' question and return the formatted question 
-        // types of questions:
-        // ax + by + cx + dy
-        // ax + by + cz + dx + ey + fz
-        // ax + bx² + cy + dx + ey
-        // ax + by² + cy + dy² + ez
-        // ax² + by² + cz + dx² + ez
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateQuestion
+        // Abstract: Overrides the GenerateQuestion method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted question string
+        // Description: This function randomly generates a 'collect the like terms' question by
+        //              selecting random coefficients and a question type. It constructs the
+        //              question string based on the selected type and returns it.
+        //              Below are the types of questions generated:
+        //              ax + by + cx + dy
+        //              ax + by + cz + dx + ey + fz
+        //              ax + bx² + cy + dx + ey
+        //              ax + by² + cy + dy² + ez
+        //              ax² + by² + cz + dx² + ez
+        // -------------------------------------------------------------------------------
 
         public override string GenerateQuestion()
         {
-            // function to handle any of the below integers when 0, 1 or -1
+
+            // --------------------------------------------------------------------------------
+            // Function Name: ValueNot0
+            // Inputs: int x - the randomly generated integer
+            // Output: int - the adjusted integer ensuring it is not 0, 1, or -1
+            // Description: This function checks if the input integer is 0, 1, or
+            //              -1. If it is, the function returns 2 to avoid trivial cases
+            //              in the generated questions. Otherwise, it returns the original integer.
+            // --------------------------------------------------------------------------------
 
             static int ValueNot0(int x)
             {
@@ -42,7 +68,7 @@ namespace AlgebraRevisionApp
 
             questionType = rnd.Next(0, 5);
 
-            // randomly generates the values for a, b, c, d, e, f
+            // Randomly generates the values for a, b, c, d, e, f
 
             a = rnd.Next(-20, 20);
             a = ValueNot0(a);
@@ -62,7 +88,7 @@ namespace AlgebraRevisionApp
             f = rnd.Next(-20, 20);
             f = ValueNot0(d);
 
-            // randomly selects the question type to be displayed 
+            // Randomly selects the question type to be displayed 
 
             switch (questionType)
             {
@@ -87,7 +113,16 @@ namespace AlgebraRevisionApp
             } 
         }
 
-        // generates the correct answer to the question based on the type of question randomly chosen
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateAnswer
+        // Abstract: Overrides the GenerateAnswer method from the Question base class
+        // Inputs: none
+        // Output: string - the correct answer string
+        // Description: This function calculates the correct answer for the generated
+        //              'collect the like terms' question based on the selected question type. 
+        //              It sums the coefficients of like terms and formats the answer string accordingly.
+        // -------------------------------------------------------------------------------
+
         public override string GenerateAnswer()
         {
             // ax + by + cx + dy
@@ -117,7 +152,7 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // Creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
         public override string[] AnswerOptions()
         {
             return [GenerateAnswer(),
@@ -127,19 +162,19 @@ namespace AlgebraRevisionApp
             ];
         }
 
-        // returns the question correctly formatted
+        // Returns the question correctly formatted
         public override string questionTemplate
         {
             get { return GenerateQuestion(); }
         }
 
-        // returns the correct answer
+        // Returns the correct answer
         public override string correctOption
         {
             get { return GenerateAnswer(); }
         }
 
-        // returns the 4 options for the answer
+        // Returns the 4 options for the answer in the form of an array
         public override string[] answerOptions
         {
             get { return AnswerOptions(); }

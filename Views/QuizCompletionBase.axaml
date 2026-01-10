@@ -5,7 +5,7 @@
         Title="Quiz Completion Screen">
 
     <Grid>
-        <!-- defines the rows for the layout -->
+        <!-- Defines the rows for the layout -->
         <Grid.RowDefinitions>
             <RowDefinition Height="5*"/>
             <RowDefinition Height="*"/>
@@ -13,11 +13,11 @@
             <RowDefinition Height="5*"/>
         </Grid.RowDefinitions>
 
-        <!-- displays the "Well Done!" and "Your Score:" messages -->
+        <!-- Displays the "Well Done!" and "Your Score:" messages -->
         <TextBlock Grid.Row="0" Text="Well Done!" Foreground="#f4690b" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 60, 0, 10" FontSize="46" FontWeight="Bold"></TextBlock>
         <TextBlock Grid.Row="1" Text="Your Score:" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" Margin="0, 10, 0, 30"></TextBlock>
 
-        <!-- defines the grid for displaying the user's score and the maximum score -->
+        <!-- Defines the grid for displaying the user's score and the maximum score -->
         <Grid Grid.Row="2" VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="15*"/>
@@ -25,13 +25,13 @@
                 <ColumnDefinition Width="15*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- displays the user's score and the maximum score -->
+            <!-- Displays the user's score and the maximum score -->
             <TextBlock Grid.Column="0" x:Name="userScore" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0, 0, 6, 0" FontSize="32" FontWeight="Bold"></TextBlock>
             <TextBlock Grid.Column="1" x:Name="slash" Text="/" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="32" FontWeight="Bold"></TextBlock>
             <TextBlock Grid.Column="2" x:Name="maxScore" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6, 0, 0, 0" FontSize="32" FontWeight="Bold"></TextBlock>
         </Grid>
 
-        <!-- home button to navigate back to the algebra screen -->
+        <!-- Home button to navigate back to the algebra screen -->
         <Button Grid.Row="3" Content="← Back to Algebra" HorizontalAlignment="Center" VerticalAlignment="Top" Width="160" Height="50" Margin="0, 40, 0, 0" Background="#f4690b" Foreground="White" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="HomeButtonClick" CornerRadius="40" FontSize="14" FontWeight="Regular"></Button>
 
     </Grid>

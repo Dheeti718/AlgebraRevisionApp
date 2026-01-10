@@ -8,6 +8,14 @@ using System.Threading.Tasks;
 
 namespace Views;
 
+// -----------------------------------------------------------------------------------------------
+// Class Name: NumOfQuestionsWindow
+// Inherits: Window
+// Description: This class represents a pop-up window that prompts the user to enter
+//              the number of questions they wish to answer in a quiz. It includes
+//              input validation to ensure the entered value is a positive integer.
+// -----------------------------------------------------------------------------------------------
+
 public partial class NumOfQuestionsWindow : Window
 {
     public static int QuestionCount;
@@ -16,15 +24,17 @@ public partial class NumOfQuestionsWindow : Window
     {
         InitializeComponent();
 
-        // prevents the pop up window from being resized
+        // Prevents the pop up window from being resized
         this.CanResize = false;
     }
 
+    // Validates the user's input when the OK button is clicked and closes the pop-up
+
     private void OkButtonClick(object? sender, RoutedEventArgs e)
     {
-        // validates the user's input into the text box and stores the user's response in a variable if valid
-        // validates whether the input is an interger and if its greater than 0
-        // closes the pop-up
+        // Validates the user's input in the text box and stores the user's response in a variable if valid
+        // Validates whether the input is an integer and if it's greater than 0
+        // Closes the pop-up
 
         if (int.TryParse(NumOfQuestionsBox.Text, out int num) && num > 0)
         {
@@ -38,13 +48,19 @@ public partial class NumOfQuestionsWindow : Window
         }
     }
 
-    // closes the pop-up when the cancel button is clicked and returns to the homepage  
+    // Closes the pop-up when the Cancel button is clicked and returns to the homepage
     private void CancelButtonClick(object? sender, RoutedEventArgs e)
     {
         Close(null);
     }
 
-    // static helper method to make it easy to call anywhere and use with any of the windows
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: ShowDialogAsync
+    // Inputs: Window parent - the parent window from which the pop-up is opened
+    // Description: This static method displays the NumOfQuestionsWindow as a dialog from the specified parent window.
+    //              It returns the number of questions entered by the user if valid, or null if the dialog is cancelled.
+    // -----------------------------------------------------------------------------------------------
+    
     public static async Task<int?> ShowDialogAsync(Window parent)
     {
         var dialog = new NumOfQuestionsWindow();

@@ -11,7 +11,15 @@ using Fractions;
 
 namespace AlgebraRevisionApp
 {
-    // RearrangeTheFormula class inherits from the Question parent class
+
+    // -----------------------------------------------------------------------------------------------
+    // Class Name: RearrangeTheEquation
+    // Inherits: Question
+    // Description: This class generates 'rearrange the equation' type questions.
+    //              It randomly creates different forms of equations and provides
+    //              the correct rearranged answer along with common mistake options.
+    // -----------------------------------------------------------------------------------------------
+
     public class RearrangeTheEquation : Question
     {
         Random rnd = new Random();
@@ -19,17 +27,32 @@ namespace AlgebraRevisionApp
 
         string questionStarter = "Make 𝒙 the subject: ";
 
-        // function to generate a 'rearrange the formula' question and return the formatted question 
-        // types of questions:
-        // ax + by + cz = d => Ans: x = (d - cz - by) / a
-        // ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
-        // ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
-        // ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
-        // √(ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateQuestion
+        // Abstract: Overrides the GenerateQuestion method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted question string
+        // Description: This function randomly generates a 'rearrange the equation' question by
+        //              selecting random coefficients and a question type. It constructs the
+        //              question string based on the selected type and returns it.
+        //              Types of questions:
+        //              Ax + by + cz = d => Ans: x = (d - cz - by) / a
+        //              Ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
+        //              Ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
+        //              Ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
+        //              √(Ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+        // -------------------------------------------------------------------------------
         
         public override string GenerateQuestion()
         {
-            // function to handle any of the below integers when 0, 1 or -1
+            // --------------------------------------------------------------------------------
+            // Function Name: ValueNot0
+            // Inputs: int x - the randomly generated integer
+            // Output: int - the adjusted integer ensuring it is not 0, 1, or -1
+            // Description: This function checks if the input integer is 0, 1, or
+            //              -1. If it is, the function returns 2 to avoid trivial cases
+            //              in the generated questions. Otherwise, it returns the original integer.
+            // --------------------------------------------------------------------------------
 
             static int ValueNot0(int x)
             {
@@ -42,7 +65,7 @@ namespace AlgebraRevisionApp
 
             questionType = rnd.Next(0, 5);
 
-            // randomly generates the values for a, b, c, d, e
+            // Randomly generates the values for a, b, c, d, e
 
             a = rnd.Next(-20, 20);
             a = ValueNot0(a);
@@ -59,62 +82,80 @@ namespace AlgebraRevisionApp
             e = rnd.Next(-20, 20);
             e = ValueNot0(e);
 
-            // randomly selects the question type to be displayed 
+            // Randomly selects the question type to be displayed 
 
             switch (questionType)
             {
                 case 0:
-                // ax + by + cz = d => Ans: x = (d - cz - by) / a
+                // Ax + by + cz = d => Ans: x = (d - cz - by) / a
                     return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 = {d}";
                 case 1:
-                // ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
+                // Ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
                     return $"{questionStarter} {a}𝒙² {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(d)} {Math.Abs(d)} = 0";
                 case 2:
-                // ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
+                // Ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
                     return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)} = {d}𝒙 {negativeOrPositiveSign(e)} {Math.Abs(e)}𝒛";
                 case 3:
-                // ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
+                // Ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
                     return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒙𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒚 = {d}";
                 case 4:
-                // √(ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+                // √(Ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
                     return $"{questionStarter} √({a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚) = {c}𝒛 {negativeOrPositiveSign(d)} {Math.Abs(d)}";
                 default:
-                // ax + by + cz = d => Ans: x = (d - cz - by) / a
+                // Ax + by + cz = d => Ans: x = (d - cz - by) / a
                     return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(c)} {Math.Abs(c)}𝒛 = {d}";
             } 
         }
 
-        // generates the correct answer to the question based on the type of question randomly chosen
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateAnswer
+        // Abstract: Overrides the GenerateAnswer method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted answer string
+        // Description: This function calculates the correct answer for the
+        //              'rearrange the equation' question based on the randomly
+        //              generated coefficients and question type.
+        // -------------------------------------------------------------------------------
         public override string GenerateAnswer()
         {
-            // ax + by + cz = d => Ans: x = (d - cz - by) / a
+            // Ax + by + cz = d => Ans: x = (d - cz - by) / a
             if (questionType == 0)
             {
                 return $"𝒙 = ({d} {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚) / {a}";
             }
-            // ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
+            // Ax² + by + cz + d = 0 => Ans: x = ±√((-d - cz - by) / a)
             else if (questionType == 1)
             {
                 return $"𝒙 = ±√({-1 * d} {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}𝒛 {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚 / {a})";
             }
-            // ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
+            // Ax + by + c = dx + ez => Ans: x = (ez - by - c) / (a - d)
             else if (questionType == 2)
             {
                 return $"𝒙 = ({e}𝒛 {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}) / {a - d}";
             }
-            // ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
+            // Ax + bxy + cy = d => Ans: x = (d - cy) / (a + by)
             else if (questionType == 3)
             {
                 return $"𝒙 = ({d} {negativeOrPositiveSign(-1 * c)} {Math.Abs(c)}𝒚) / ({negativeOrPositiveSign(a)} {Math.Abs(a)} {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚)";
             }
-            // √(ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
+            // √(Ax + by) = cz + d => Ans: x = ((cz + d)² - by) / a
             else
             {
                 return $"𝒙 = (({c}𝒛 {negativeOrPositiveSign(d)} {Math.Abs(d)})² {negativeOrPositiveSign(-1 * b)} {Math.Abs(b)}𝒚) / {a}";
             }
         }
 
-        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // -------------------------------------------------------------------------------
+        // Function Name: AnswerOptions
+        // Abstract: Overrides the AnswerOptions method from the Question base class
+        // Inputs: none
+        // Output: string[] - array of formatted answer option strings
+        // Description: This function generates an array of answer options for the
+        //              'rearrange the equation' question. It includes the correct answer
+        //              and three common mistake options based on typical errors made
+        //              when rearranging equations.
+        // -------------------------------------------------------------------------------
+        
         public override string[] AnswerOptions()
         {
             return [GenerateAnswer(),
@@ -124,19 +165,19 @@ namespace AlgebraRevisionApp
             ];
         }
 
-        // returns the question correctly formatted
+        // Returns the question correctly formatted
         public override string questionTemplate
         {
             get { return GenerateQuestion(); }
         }
 
-        // returns the correct answer
+        // Returns the correct answer
         public override string correctOption
         {
             get { return GenerateAnswer(); }
         }
 
-        // returns the 4 options for the answer
+        // Returns the 4 options for the answer
         public override string[] answerOptions
         {
             get { return AnswerOptions(); }

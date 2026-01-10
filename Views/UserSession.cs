@@ -1,5 +1,8 @@
-// stores the id of the user that is currently logged into the app
-// public to allow this id to be used throughout the project
+// -----------------------------------------------------------------------------------------------
+// Class Name: UserSession
+// Description: This static class holds the Id of the currently logged-in user.
+// -----------------------------------------------------------------------------------------------
+
 public static class UserSession
 {
     public static long Id { get; set; }

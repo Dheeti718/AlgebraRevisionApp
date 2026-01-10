@@ -6,11 +6,27 @@ using System.IO;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using System.Globalization;
 
+// -----------------------------------------------------------------------------------------------
+// Class Name: Streak
+// Description: This static class manages the user's streak data in the application.
+//              It includes methods to initialize and update the streak based on user activity,
+//              as well as to check and update the highest streak achieved.
+// -----------------------------------------------------------------------------------------------
+
 public static class Streak
 {
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: StreakData
+    // Inputs: none
+    // Outputs: none
+    // Description: This function initializes and updates the user's streak data.
+    //              It checks if a streak record exists for the user, creates one if not,
+    //              and updates the current streak based on the user's activity.
+    // -----------------------------------------------------------------------------------------------
+
     public static void StreakData()
     {
-        // establishes connection to the database
+        // Establishes connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -21,7 +37,7 @@ public static class Streak
         
         DateTime yesterday = DateTime.Today.AddDays(-1);
 
-        // checks if a record for the user exists in the Streak table
+        // Checks if a record for the user exists in the Streak table
         command.CommandText = "SELECT exists(SELECT 1 FROM Streak WHERE UserId = $userId) AS record_exists";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
 
@@ -29,13 +45,13 @@ public static class Streak
 
         command.Parameters.Clear();
 
-        // streak record for the user doesn't exist in the Streak table
+        // Streak record for the user doesn't exist in the Streak table
         if (streak_record_exists == 0)
         {
             string yesterdayString = yesterday.ToString("dd/MM/yyyy");
                     
-            // creates a new record in the Streak table if a record doesn't exist for the current user
-            // inserts the initial values into the record
+            // Creates a new record in the Streak table if a record doesn't exist for the current user
+            // Inserts the initial values into the record
             command.CommandText = "INSERT INTO Streak (UserId, CurrentStreak, HighestStreak, LastActiveDate) VALUES ($userId, $currentStreak, $highestStreak, $lastActiveDate)";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
             command.Parameters.AddWithValue("$currentStreak", 0);
@@ -46,12 +62,12 @@ public static class Streak
 
             command.Parameters.Clear();
         }
-        // streak record for the user exists in the Streak table
+        // Streak record for the user exists in the Streak table
         else
         {
             var lastActiveDateFunc = SelectLastActiveDate();
 
-            // checks if a record for today exists in the UserMultipleChoiceQuizAccuracyPerDay table i.e the user has completed a multiple choice question today
+            // Checks if a record for today exists in the UserMultipleChoiceQuizAccuracyPerDay table i.e the user has completed a multiple choice question today
             command.CommandText = "SELECT exists(SELECT 1 FROM UserMultipleChoiceQuizAccuracyPerDay WHERE UserId = $userId AND Date = $date) AS day_record_exists";
             command.Parameters.AddWithValue("$userId", UserSession.Id);
             command.Parameters.AddWithValue("$date", DateTime.Now.ToString("dd/MM/yyyy"));
@@ -60,10 +76,10 @@ public static class Streak
 
             command.Parameters.Clear();
 
-            // record for today's date doesn't exist in the UserMultipleChoiceQuizAccuracyPerDay table
+            // Record for today's date doesn't exist in the UserMultipleChoiceQuizAccuracyPerDay table
             if (day_record_exists == 0)
             {  
-                // checks if the last active date is before yesterday's date
+                // Checks if the last active date is before yesterday's date
                 if (lastActiveDateFunc.Date < yesterday.Date)
                 {
                     command.CommandText = "UPDATE Streak SET CurrentStreak = 0 WHERE UserId = $userId";
@@ -74,13 +90,13 @@ public static class Streak
                     command.Parameters.Clear();
                 }
             }
-            // record for today's date exists in the UserMultipleChoiceQuizAccuracyPerDay table
+            // Record for today's date exists in the UserMultipleChoiceQuizAccuracyPerDay table
             else
             {
-                // checks if last active date is yesterday's date
+                // Checks if last active date is yesterday's date
                 if (lastActiveDateFunc.Date == yesterday.Date)
                 {
-                    // increases the current streak by 1
+                    // Increases the current streak by 1
                     command.CommandText = "UPDATE Streak SET CurrentStreak = CurrentStreak + 1, LastActiveDate = $todaysDate WHERE UserId = $userId";
                     command.Parameters.AddWithValue("$userId", UserSession.Id);
                     command.Parameters.AddWithValue("$todaysDate", DateTime.Now.ToString("dd/MM/yyyy"));
@@ -89,10 +105,10 @@ public static class Streak
 
                     command.Parameters.Clear();
                 }
-                // checks if the last active date is older than yesterday's date 
+                // Checks if the last active date is older than yesterday's date 
                 else if (lastActiveDateFunc.Date < yesterday.Date)
                 {
-                    // sets current streak to 1
+                    // Sets current streak to 1
                     command.CommandText = "UPDATE Streak SET CurrentStreak = 1 WHERE UserId = $userId";
                     command.Parameters.AddWithValue("$userId", UserSession.Id);
 
@@ -106,11 +122,17 @@ public static class Streak
         CurrentAndHighestStreak();
     }
 
-    // function to select the last active date from the database
-    // correctly formats the date and returns it
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: SelectLastActiveDate
+    // Inputs: none
+    // Output: DateTime - the last active date of the user
+    // Description: This function retrieves the last active date of the user from the Streak table in the database.
+    //              It formats the date string into a DateTime object and returns it.
+    // -----------------------------------------------------------------------------------------------
+
     public static DateTime SelectLastActiveDate()
     {
-        // establishes connection to the database
+        // Establishes connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -119,7 +141,7 @@ public static class Streak
 
         var cmd = connection.CreateCommand();
 
-        // selects the date in the LastActiveDate field for the current user
+        // Selects the date in the LastActiveDate field for the current user
         cmd.CommandText = "SELECT LastActiveDate FROM Streak WHERE UserId = $userId";
         cmd.Parameters.AddWithValue("$userId", UserSession.Id);
 
@@ -127,7 +149,7 @@ public static class Streak
 
         cmd.Parameters.Clear();
 
-        // converts the date string into a DateTime with the format dd/MM/yyyy
+        // Converts the date string into a DateTime with the format dd/MM/yyyy
         DateTime userLastActiveDate = DateTime.ParseExact(
             lastActiveDate,
             "dd/MM/yyyy",
@@ -137,11 +159,17 @@ public static class Streak
         return userLastActiveDate;
     }
 
-    // function to check if the current streak is less than the highest streak in the streak table
-    // updates the highest streak with the current streak if current streak is greater than the highest streak
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: CurrentAndHighestStreak
+    // Inputs: none
+    // Outputs: none
+    // Description: This function checks if the user's current streak is greater than their highest streak.
+    //              If it is, the function updates the highest streak in the database to match the current streak.
+    // -----------------------------------------------------------------------------------------------
+
     public static void CurrentAndHighestStreak()
     {
-        // establishes connection to the database
+        // Establishes connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -150,7 +178,7 @@ public static class Streak
 
         var userCmd = connection.CreateCommand();
 
-        // selects the highest streak from the streak database 
+        // Selects the highest streak from the streak database 
         userCmd.CommandText = "SELECT HighestStreak FROM Streak WHERE UserId = $userId";
         userCmd.Parameters.AddWithValue("$userId", UserSession.Id);
                 
@@ -158,7 +186,7 @@ public static class Streak
 
         userCmd.Parameters.Clear();
 
-        // selects the current streak from the streak database
+        // Selects the current streak from the streak database
         userCmd.CommandText = "SELECT CurrentStreak FROM Streak WHERE UserId = $userId";
         userCmd.Parameters.AddWithValue("$userId", UserSession.Id);
                 

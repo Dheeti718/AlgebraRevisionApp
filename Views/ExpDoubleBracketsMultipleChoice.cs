@@ -11,8 +11,13 @@ using Tmds.DBus.Protocol;
 
 namespace AppForMathsRevision.Views;
 
-// ExpDoubleBrackets page which opens up when the user clicks on the expanding double brackets button on the algebra homescreen window
-// inherits from the MultipleChoiceBase class
+// -----------------------------------------------------------------------------------------------
+// Class Name: ExpDoubleBracketsMultipleChoice
+// Inherits: MultipleChoiceBase
+// Description: This class represents the multiple choice quiz window for the 'expanding double brackets' topic.
+//              It initializes the quiz by creating an instance of the ExpDoubleBrackets question type
+//              and passing it to the MultipleChoiceBase constructor.
+// -----------------------------------------------------------------------------------------------
 public partial class ExpDoubleBracketsMultipleChoice : MultipleChoiceBase
 {
     public ExpDoubleBracketsMultipleChoice() : base(new ExpDoubleBrackets())

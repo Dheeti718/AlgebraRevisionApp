@@ -11,8 +11,14 @@ using Tmds.DBus.Protocol;
 
 namespace AppForMathsRevision.Views;
 
-// LinearEq page which opens up when the user clicks on the linear equation button on the algebra homescreen window
-// inherits from the MultipleChoiceBase class
+// -----------------------------------------------------------------------------------------------
+// Class Name: RearrangeTheEquationMultipleChoice
+// Inherits: MultipleChoiceBase
+// Description: This class represents the multiple choice quiz window for the 'rearranging equations' topic.
+//              It initializes the quiz by creating an instance of the RearrangeTheEquation question type
+//              and passing it to the MultipleChoiceBase constructor.
+// -----------------------------------------------------------------------------------------------
+
 public partial class RearrangeTheEquationMultipleChoice : MultipleChoiceBase
 {
     public RearrangeTheEquationMultipleChoice() : base(new RearrangeTheEquation())

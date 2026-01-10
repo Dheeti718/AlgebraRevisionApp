@@ -11,8 +11,13 @@ using Tmds.DBus.Protocol;
 
 namespace AppForMathsRevision.Views;
 
-// QuadraticEq page which opens up when the user clicks on the linear equation button on the algebra homescreen window
-// inherits from the MultipleChoiceBase class
+// -----------------------------------------------------------------------------------------------
+// Class Name: QuadraticEqMultipleChoice
+// Inherits: MultipleChoiceBase
+// Description: This class represents the multiple choice quiz window for the 'quadratic equations' topic.
+//              It initializes the quiz by creating an instance of the QuadraticEquation question type
+//              and passing it to the MultipleChoiceBase constructor.
+// -----------------------------------------------------------------------------------------------
 
 public partial class QuadraticEqMultipleChoice : MultipleChoiceBase
 {

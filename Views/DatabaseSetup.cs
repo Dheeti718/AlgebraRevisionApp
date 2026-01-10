@@ -6,14 +6,14 @@ class DatabaseSetup
 {
     public static void Initialize()
     {
-        // path to the database store in bin/Debug/net9.0
+        // Path to the database store in bin/Debug/net9.0
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
         {
             connection.Open();
 
-            // creates a new table with 5 fields to store the users's details if it doesn't already exist 
+            // Creates a new table with 5 fields to store the users's details if it doesn't already exist 
             var command = connection.CreateCommand();
             command.CommandText =
             @"
@@ -28,7 +28,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // creates a new table with 3 fields to store flashcards if it doesn't already exist 
+            // Creates a new table with 3 fields to store flashcards if it doesn't already exist 
             command.CommandText =
             @"
                 CREATE TABLE IF NOT EXISTS Flashcard (
@@ -39,7 +39,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // creates a new table with these fields to store flashcards-user relationship if it doesn't already exist 
+            // Creates a new table with these fields to store flashcards-user relationship if it doesn't already exist 
             command.CommandText =
             @"
                 CREATE TABLE IF NOT EXISTS UserFlashcard (
@@ -57,7 +57,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // creates a new table with these fields to store the user's progress for the multiple choice quiz if it doesn't already exist 
+            // Creates a new table with these fields to store the user's progress for the multiple choice quiz if it doesn't already exist 
             command.CommandText =
             @"
                 CREATE TABLE IF NOT EXISTS UserMultipleChoiceQuizProgress (
@@ -73,7 +73,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // creates a new table to store the user's algebra multiple choice questions accuracy each day if it doesn't already exist
+            // Creates a new table to store the user's algebra multiple choice questions accuracy each day if it doesn't already exist
             command.CommandText =
             @"
                 CREATE TABLE IF NOT EXISTS UserMultipleChoiceQuizAccuracyPerDay (
@@ -87,7 +87,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // creates a new table to store the user's data for current and highest streak if it doesn't already exist
+            // Creates a new table to store the user's data for current and highest streak if it doesn't already exist
             command.CommandText =
             @"
                 CREATE TABLE IF NOT EXISTS Streak (
@@ -101,7 +101,7 @@ class DatabaseSetup
             ";
             command.ExecuteNonQuery();
 
-            // inserts the flashcard questions and flashcard answers into the Flashcard table
+            // Inserts the flashcard questions and flashcard answers into the Flashcard table
             command.CommandText =
             @"
                 INSERT OR IGNORE INTO Flashcard (FlashcardQuestion, FlashcardAnswer)
@@ -146,7 +146,5 @@ class DatabaseSetup
             command.ExecuteNonQuery();
 
         }
-
-        Console.WriteLine("Database ready");
     }
 }

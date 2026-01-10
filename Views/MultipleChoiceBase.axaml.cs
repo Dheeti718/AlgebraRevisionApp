@@ -11,30 +11,41 @@ using AlgebraRevisionApp.Views;
 using Views;
 using AppForMathsRevision.Views;
 
-
 namespace AlgebraRevisionApp.Views;
 
-// LinearEq page which opens up when the user clicks on the algebra section on the homescreen window
+// -----------------------------------------------------------------------------------------------
+// Class Name: MultipleChoiceBase
+// Inherits: Window
+// Description: This class serves as the base for multiple choice quiz windows. It handles the display of questions,
+//              answer options, user interactions, and navigation between questions.
+// -----------------------------------------------------------------------------------------------
 
 public partial class MultipleChoiceBase : Window
 {
     string optionSelected;
 
-    // variable to store the question number
+    // Variable to store the question number
     public static int questionNumberVar = 1;
 
     public static int numberOfCorrect;
 
-    // stores the name of the topic the user has decided to take a quiz for 
+    // Stores the name of the topic the user has decided to take a quiz for 
     public static string topic;
 
     Question QuestionType;
+
+    // --------------------------------------------------------------------------------
+    // Constructor Name: MultipleChoiceBase
+    // Inputs: Question questionType - an instance of the specific question type for the quiz
+    // Description: This constructor initializes the multiple choice quiz window, sets up the question and answer options,
+    //              and prepares the UI elements for user interaction.
+    // --------------------------------------------------------------------------------
 
     public MultipleChoiceBase(Question questionType)
     {
         InitializeComponent();
 
-        // prevents this window from being resized
+        // Prevents this window from being resized
         this.CanResize = false;
 
         QuestionType = questionType;
@@ -42,16 +53,16 @@ public partial class MultipleChoiceBase : Window
         var questionNum = this.FindControl<TextBlock>("questionNum");
         questionNum.Text = Convert.ToString(questionNumberVar);
 
-        // fills the space text block space created with a question correctly formatted
+        // Fills the space text block space created with a question correctly formatted
 
         var questionBlock = this.FindControl<TextBlock>("question");
         questionBlock.Text = QuestionType.GenerateQuestion();
 
-        // shuffles the array of answer options  
+        // Shuffles the array of answer options  
 
         string[] options = QuestionType.ShuffleOptions(QuestionType.AnswerOptions());
 
-        // inputs each answer option generated into the separate buttons displayed on the screen
+        // Inputs each answer option generated into the separate buttons displayed on the screen
 
         var choice1 = this.FindControl<Button>("choice1");
         choice1.Content = options[0];
@@ -66,13 +77,16 @@ public partial class MultipleChoiceBase : Window
         choice4.Content = options[3];
     }
 
-    // opens the algebra home screen when the home button on the screen is clicked 
+    // Home button click to go back to the algebra home screen
+
     private void HomeButtonClick(object? sender, RoutedEventArgs e)
     {
         var window = new AlgebraHomeScreen();
         window.Show();
         this.Close();
     }
+
+    // Check button click to check if the answer selected is correct or not
 
     private void CheckButtonClick(object? sender, RoutedEventArgs e)
     {
@@ -99,6 +113,9 @@ public partial class MultipleChoiceBase : Window
             next.IsVisible = true;
         }
     }
+
+    // Next button click to go to the next question or to the quiz completion screen if all questions have been answered
+    // Increases the question number by one when clicked
 
     private void NextButtonClick(object? sender, RoutedEventArgs e)
     {
@@ -136,11 +153,12 @@ public partial class MultipleChoiceBase : Window
             topic = "Rearrange the Equation";
         }
 
-        // increases the question number by one when the next button is clicked 
+        // Increases the question number by one when the next button is clicked 
         questionNumberVar++;
 
-        // checks if the current question number is less than or equal to the number of questions inputed by the user before starting the quiz
-        // displays another question based on the current topic if the question number is less than or equal to the number of questions inputed by the user before starting the quiz
+        // Checks if the current question number is less than or equal to the number of questions inputed by the user before starting the quiz
+        // Displays another question based on the current topic if the question number is less than or equal to the number of questions inputed by the user before starting the quiz
+
         if (questionNumberVar <= NumOfQuestionsWindow.QuestionCount)
         {
             MultipleChoiceBase window;
@@ -187,7 +205,7 @@ public partial class MultipleChoiceBase : Window
             check.IsVisible = true;
             next.IsVisible = false;
         }
-        // displays the quiz completion screen otherwise
+        // Displays the quiz completion screen otherwise
         else
         {
             var window = new QuizCompletionBase();
@@ -196,7 +214,13 @@ public partial class MultipleChoiceBase : Window
         }
     }
 
-    // sets the background colour of the button based on which button is clicked and resets the colour of the other buttons
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: SelectedButton
+    // Inputs: Button selected - the button that was clicked
+    // Description: This function updates the visual appearance of the answer option buttons.
+    //              It highlights the selected button and resets the others to their default state.
+    // -----------------------------------------------------------------------------------------------
+
     private void SelectedButton(Button selected)
     {
         choice1.Background = choice2.Background = choice3.Background = choice4.Background = new SolidColorBrush(Color.Parse("#fbceb0"));
@@ -206,7 +230,7 @@ public partial class MultipleChoiceBase : Window
         selected.Foreground = Brushes.White;
     }
 
-    // inputs the contents of the button selected into a variable to allow the user's answer to be checked 
+    // Inputs the contents of the button selected into a variable to allow the user's answer to be checked 
     private void Choice1Click(object? sender, RoutedEventArgs e)
     {
         SelectedButton(choice1);

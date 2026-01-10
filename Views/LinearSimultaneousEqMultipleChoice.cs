@@ -11,8 +11,14 @@ using Tmds.DBus.Protocol;
 
 namespace AppForMathsRevision.Views;
 
-// ExpDoubleBrackets page which opens up when the user clicks on the expanding double brackets button on the algebra homescreen window
-// inherits from the MultipleChoiceBase class
+// -----------------------------------------------------------------------------------------------
+// Class Name: LinearSimultaneousEqMultipleChoice
+// Inherits: MultipleChoiceBase
+// Description: This class represents the multiple choice quiz window for the 'linear simultaneous equations' topic.
+//              It initializes the quiz by creating an instance of the LinearSimultaneousEquations question type
+//              and passing it to the MultipleChoiceBase constructor.
+// -----------------------------------------------------------------------------------------------
+
 public partial class LinearSimultaneousEqMultipleChoice : MultipleChoiceBase
 {
     public LinearSimultaneousEqMultipleChoice() : base(new LinearSimultaneousEquations())

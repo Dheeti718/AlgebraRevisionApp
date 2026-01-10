@@ -9,8 +9,6 @@ using Avalonia.Media;
 using Avalonia.Metadata;
 using Fractions;
 
-// NEED TO FINISH THE COMMENTS HERE FROM HERE DOWNWARDS AND FOR OTHER FILES TOO
-
 namespace AlgebraRevisionApp
 {
 
@@ -152,7 +150,17 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // Creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // -------------------------------------------------------------------------------
+        // Function Name: AnswerOptions
+        // Abstract: Overrides the AnswerOptions method from the Question base class
+        // Inputs: none
+        // Output: string[] - an array of answer options
+        // Description: This function generates an array of answer options for the
+        //              'collect the like terms' question. It includes the correct answer
+        //              and three wrong answers based on typical errors students could
+        //              make when collecting like terms.
+        // -------------------------------------------------------------------------------
+
         public override string[] AnswerOptions()
         {
             return [GenerateAnswer(),
@@ -161,7 +169,7 @@ namespace AlgebraRevisionApp
                     $"{a + e}𝒙 {negativeOrPositiveSign(b + c)} {Math.Abs(b + c)}𝒚² {negativeOrPositiveSign(c)} {Math.Abs(d + f)}𝒚 {negativeOrPositiveSign(d + f)} {Math.Abs(a)}𝒛",
             ];
         }
-
+        
         // Returns the question correctly formatted
         public override string questionTemplate
         {

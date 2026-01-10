@@ -11,8 +11,13 @@ using Tmds.DBus.Protocol;
 
 namespace AppForMathsRevision.Views;
 
-// LinearEq page which opens up when the user clicks on the linear equation button on the algebra homescreen window
-// inherits from the MultipleChoiceBase class
+// -----------------------------------------------------------------------------------------------
+// Class Name: LinearEqMultipleChoice
+// Inherits: MultipleChoiceBase
+// Description: This class represents the multiple choice quiz window for the 'linear equations' topic.
+//              It initializes the quiz by creating an instance of the LinearEquation question type
+//              and passing it to the MultipleChoiceBase constructor.
+// -----------------------------------------------------------------------------------------------
 public partial class LinearEqMultipleChoice : MultipleChoiceBase
 {
     public LinearEqMultipleChoice() : base(new LinearEquation())

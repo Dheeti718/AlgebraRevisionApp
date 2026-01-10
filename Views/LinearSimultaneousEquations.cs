@@ -7,7 +7,14 @@ using Fractions;
 
 namespace AlgebraRevisionApp
 {
-    // SimultaneousEquations class inherits from the Question parent class
+
+    // -----------------------------------------------------------------------------------------------
+    // Class Name: LinearSimultaneousEquations
+    // Inherits: Question
+    // Description: This class generates questions, answers, and answer options for the topic of
+    //              'linear simultaneous equations' for the multiple choice quiz.
+    // -----------------------------------------------------------------------------------------------
+
     public class LinearSimultaneousEquations : Question
     {
         Random rnd = new Random();
@@ -19,10 +26,29 @@ namespace AlgebraRevisionApp
         // function to generate an expanding the brackets question and return the formatted question 
         // type of question:
         // ax + by = c and dx + ey = f
+
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateQuestion
+        // Abstract: Overrides the GenerateQuestion method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted question string
+        // Description: This function randomly generates a 'linear simultaneous equations' question by
+        //              selecting random coefficients. It constructs the question string and returns it.
+        //              Types of questions:
+        //              ax + by = c
+        //              dx + ey = f
+        // -------------------------------------------------------------------------------
         
         public override string GenerateQuestion()
         {
-            // function to handle any of the below integers when 0, 1 or -1
+            // --------------------------------------------------------------------------------
+            // Function Name: ValueNot0
+            // Inputs: int x - the randomly generated integer
+            // Output: int - the adjusted integer ensuring it is not 0, 1, or -1
+            // Description: This function checks if the input integer is 0, 1, or
+            //              -1. If it is, the function returns 2 to avoid trivial cases
+            //              in the generated questions. Otherwise, it returns the original integer.
+            // --------------------------------------------------------------------------------
 
             static int ValueNot0(int x)
             {
@@ -56,7 +82,15 @@ namespace AlgebraRevisionApp
             return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 = {c} and {d}𝒙 {negativeOrPositiveSign(e)} {Math.Abs(e)}𝒚 = {f}";
         }
 
-        // generates the correct answer to the question 
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateAnswer
+        // Abstract: Overrides the GenerateAnswer method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted answer string
+        // Description: This function calculates the correct values of x and y for the generated
+        //              linear simultaneous equations question and returns them as a formatted string.
+        // -------------------------------------------------------------------------------
+
         public override string GenerateAnswer()
         {
             // correctly solves the x value 
@@ -68,7 +102,15 @@ namespace AlgebraRevisionApp
             return $"𝒙 = {x}, 𝒚 = {y}";
         }
 
-        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // -------------------------------------------------------------------------------
+        // Function Name: AnswerOptions
+        // Abstract: Overrides the AnswerOptions method from the Question base class
+        // Inputs: none
+        // Output: string[] - an array of formatted answer option strings
+        // Description: This function generates multiple choice answer options for the
+        //              'linear simultaneous equations' question, including the correct answer.
+        // -------------------------------------------------------------------------------
+        
         public override string[] AnswerOptions()
         {
             return [GenerateAnswer(),

@@ -160,7 +160,7 @@ public partial class AlgebraHomeScreen : Window
         // Resets the value in the variable that stores the Id of the current user logged in
         UserSession.Id = 0;
 
-        // opens the login page
+        // Opens the login page
         var window = new MainWindow();
         window.Show();
         this.Close();
@@ -193,7 +193,7 @@ public partial class AlgebraHomeScreen : Window
         }
         else
         {
-            // Else continues to display the algebra homescreen and the pop-up
+            // Otherwise continues to display the algebra homescreen and the pop-up
 
             var homeWindow = new AlgebraHomeScreen();
             homeWindow.Show();

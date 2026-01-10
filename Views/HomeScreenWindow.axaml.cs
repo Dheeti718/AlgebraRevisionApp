@@ -11,42 +11,56 @@ using LiveChartsCore;
 
 namespace AlgebraRevisionApp.Views;
 
-// Homescreen page which opens up when the user logins to their account
+// -----------------------------------------------------------------------------------------------
+// Class Name: HomeScreenWindow
+// Inherits: Window
+// Description: This class represents the home screen window of the application. It displays user information such
+//              as their name, current streak, highest streak, and flashcard proficiency. It also provides
+//              navigation to the algebra home screen and flashcards sections.
+// -----------------------------------------------------------------------------------------------
 
 public partial class HomeScreenWindow : Window
 {
-    // variable initialisation
+    // Variable initialisation
     public double totalFlashcardsProgressScore = 0;
     public double totalMCQProgressScore = 0;
     public int numberOfEasyFlashcards = 0;
     public int numberOfStillLearningFlashcards = 0;
     public int numberOfDontKnowFlashcards = 36;
 
-    // array to store FlashcardId and score, retrieved from the UserFlashcard table
+    // Array to store FlashcardId and score, retrieved from the UserFlashcard table
     public static long[,] flashcardAndScore = new long[36, 2];
 
-    // public static long[,] flashcardAndScoreSorted = new long[36, 2];
+    // List to store the Ids of all flashcards in the Flashcard table
+    public List<int> listOfFlashcardsId = new List<int>();
 
-    List<int> listOfFlashcardsId = new List<int>();
-
+    // Stack to store FlashcardId and score pairs after sorting has been completed using merge sort
     public static Stack<long[]> StackOfFlashcards = new Stack<long[]>();
 
+    // -----------------------------------------------------------------------------------------------
+    // Function Name: MergeSort
+    // Returns: Stack<long[]>
+    // Description: This function implements the merge sort algorithm to sort a stack of long arrays.
+    //              Each long array contains two elements: FlashcardId and Score. The function sorts the stack based on the Score with
+    //              the highest score at the bottom and the lowest score at the top.
+    //              It recursively divides the stack into smaller stacks, sorts them, and then merges them back together in sorted order.
+    // -----------------------------------------------------------------------------------------------
     static Stack<long[]> MergeSort(Stack<long[]> stack)
     {
-        // stops the recusion if the stack has 1 or fewer elements 
+        // Stops the recusion if the stack has 1 or fewer elements 
         if (stack.Count <= 1)
         {
             return stack;
         }
 
-        // each new stack stores half of the original stack
+        // Each new stack stores half of the original stack
         Stack<long[]> s1 = new Stack<long[]>();
         Stack<long[]> s2 = new Stack<long[]>();
 
-        // finds the number of items in half of the stack
+        // Finds the number of items in half of the stack
         int half = stack.Count / 2;
         
-        // pushes half of the stack into s1 and half into s2 in order to split the stack
+        // Pushes half of the stack into s1 and half into s2 in order to split the stack
         for (int i = 0; i < half; i++)
         {
             s1.Push(stack.Pop());
@@ -57,13 +71,11 @@ public partial class HomeScreenWindow : Window
             s2.Push(stack.Pop());
         }
 
-        // recursion to split the elements in the stack so that each sub-stack has only 1 element
+        // Recursion to split the elements in the stack so that each sub-stack has only 1 element
         s1 = MergeSort(s1);
         s2 = MergeSort(s2);
 
-        //s1 = new Stack<long[]>(s1.Reverse());
-        //s2 = new Stack<long[]>(s2.Reverse());
-
+        // Merges the 2 stacks back together in sorted order
         List<long[]> tempList = new List<long[]>();
         while (s1.Count > 0 && s2.Count > 0)
         {
@@ -77,7 +89,7 @@ public partial class HomeScreenWindow : Window
             }
         }
 
-        // merges any remaining elements into the stack once the main comparision and merge has been completed
+        // Merges any remaining elements into the stack once the main comparision and merge has been completed
         while (s1.Count > 0)
         {
             tempList.Add(s1.Pop());
@@ -88,7 +100,7 @@ public partial class HomeScreenWindow : Window
             tempList.Add(s2.Pop());
         }
 
-        // for loop to add the sorted items from the list into the stack starting with the flashcard with the highest score at the bottom to the lowest score at the top
+        // For loop to add the sorted items from the list into the stack starting with the flashcard with the highest score at the bottom to the lowest score at the top
         Stack<long[]> mergedStack = new Stack<long[]>();
         for (int i = tempList.Count - 1; i >= 0 ; i--)
         {
@@ -102,22 +114,22 @@ public partial class HomeScreenWindow : Window
     {
         InitializeComponent();
 
-        // updates the streak data in the database everytime the homescreen is opened
+        // Updates the streak data in the database everytime the homescreen is opened
         Streak.StreakData();
 
-        // prevents this window from being resized
+        // Prevents this window from being resized
         this.CanResize = false;
 
         DataContext = new ChartViewModel();
 
-        // variable initialisation 
+        // Variable initialisation 
         NumOfQuestionsWindow.QuestionCount = 0;
 
         MultipleChoiceBase.questionNumberVar = 1;
 
         MultipleChoiceBase.numberOfCorrect = 0;
 
-        // variables to link the elements from the .axaml file to .axaml.cs file
+        // Variables to link the elements from the .axaml file to .axaml.cs file
         var welcomeMessage = this.FindControl<TextBlock>("nameWelcomeMessage");
         var currentStreak = this.FindControl<TextBlock>("CurrentStreakNum");
         var highestStreak = this.FindControl<TextBlock>("HighestStreakNum");
@@ -127,7 +139,7 @@ public partial class HomeScreenWindow : Window
         var multipleChoiceQuestionProgressBar = this.FindControl<ProgressBar>("MultipleChoiceQuestionsProgressBar");
         var flashcardsProgressBar = this.FindControl<ProgressBar>("FlashcardsProgressBar");
 
-        // creates the connection to the database
+        // Creates the connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -136,31 +148,31 @@ public partial class HomeScreenWindow : Window
 
         var command = connection.CreateCommand();
 
-        // retrieves the first name of the user that is currently logged into the app through the user's Id
-        // sets the name on the home screen to the retieved name
+        // Retrieves the first name of the user that is currently logged into the app through the user's Id
+        // Sets the name on the home screen to the retieved name
         command.CommandText = "SELECT firstName FROM Users WHERE Id = $Id";
         command.Parameters.AddWithValue("$Id", UserSession.Id);
         welcomeMessage.Text = $"Welcome {(string)command.ExecuteScalar()}!";
 
         command.Parameters.Clear();
 
-        // retrieves the current streak from the Streak table
-        // sets the current streak on the homescreen to the retrieved value
+        // Retrieves the current streak from the Streak table
+        // Sets the current streak on the homescreen to the retrieved value
         command.CommandText = "SELECT CurrentStreak FROM Streak WHERE UserId = $userId";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
         currentStreak.Text = Convert.ToString(command.ExecuteScalar());
 
         command.Parameters.Clear();
 
-        // retrieves the highest streak from the Streak table
-        // sets the highest streak on the homescreen to the retrieved value
+        // Retrieves the highest streak from the Streak table
+        // Sets the highest streak on the homescreen to the retrieved value
         command.CommandText = "SELECT HighestStreak FROM Streak WHERE UserId = $userId";
         command.Parameters.AddWithValue("$userId", UserSession.Id);
         highestStreak.Text = Convert.ToString(command.ExecuteScalar());
 
         command.Parameters.Clear();
 
-        // adds the Id of each flashcard from the Flashcard table into a list
+        // Adds the Id of each flashcard from the Flashcard table into a list
         command.CommandText = "SELECT COUNT(*) FROM Flashcard";
         long count = Convert.ToInt64(command.ExecuteScalar());
 
@@ -170,7 +182,7 @@ public partial class HomeScreenWindow : Window
         {
             command.Parameters.Clear();
 
-            // pushes id of flashcard onto the list
+            // Pushes id of flashcard onto the list
             command.CommandText = "SELECT Id FROM Flashcard WHERE Id = $Id";
             command.Parameters.AddWithValue("$Id", i + 1);
             object? result = command.ExecuteScalar();
@@ -179,7 +191,7 @@ public partial class HomeScreenWindow : Window
             command.Parameters.Clear();
         }
 
-        // inserts a new flashcard-user record into the UserFlashcard table and sets the 4 variables to 0 (if it doesn't already exist)
+        // Inserts a new flashcard-user record into the UserFlashcard table and sets the 4 variables to 0 (if it doesn't already exist)
         using (var insertCommand = connection.CreateCommand())
         {
             insertCommand.Connection = connection;
@@ -188,14 +200,14 @@ public partial class HomeScreenWindow : Window
             {
                 insertCommand.Parameters.Clear();
 
-                // checks if it already exists
+                // Checks if it already exists
                 insertCommand.CommandText = "SELECT COUNT(*) FROM UserFlashcard WHERE UserId = $UserId AND FlashcardId = $FlashcardId";
                 insertCommand.Parameters.AddWithValue("$UserId", UserSession.Id);
                 insertCommand.Parameters.AddWithValue("$FlashcardId", flashcardId);
 
                 var exists = (long)insertCommand.ExecuteScalar();
 
-                // inserts only if it doesn't exist
+                // Inserts only if it doesn't exist
                 if (exists == 0)
                 {
                     insertCommand.Parameters.Clear();
@@ -216,7 +228,7 @@ public partial class HomeScreenWindow : Window
 
         command.Parameters.Clear();
 
-        // adds the flashcard Id and score from the database into the 2D array one at a time
+        // Adds the flashcard Id and score from the database into the 2D array one at a time
         command.CommandText = "SELECT FlashcardId, Score FROM UserFlashcard WHERE UserId = $UserId";
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
 
@@ -233,7 +245,7 @@ public partial class HomeScreenWindow : Window
 
         command.Parameters.Clear();
 
-        // checks the number of times each flashcard has been categorised as easy and increases the count in the 'confident' category
+        // Checks the number of times each flashcard has been categorised as easy and increases the count in the 'confident' category
         if (count > 0)
         {
             command.CommandText = "SELECT Easy FROM UserFlashcard WHERE UserId = $UserId";
@@ -252,7 +264,7 @@ public partial class HomeScreenWindow : Window
 
             command.Parameters.Clear();
 
-            // checks if the flashcard has a score of atleast 1 and increases the number of flashcards in the 'still learning category'
+            // Checks if the flashcard has a score of at least 1 and increases the number of flashcards in the 'still learning category'
             command.CommandText = "SELECT Score FROM UserFlashcard WHERE UserId = $UserId";
             command.Parameters.AddWithValue("$UserId", UserSession.Id);
 
@@ -268,7 +280,7 @@ public partial class HomeScreenWindow : Window
             }
         }
 
-        // equation to calculate the number of flashcards in the 'don't know' category
+        // Equation to calculate the number of flashcards in the 'don't know' category
         numberOfDontKnowFlashcards = numberOfDontKnowFlashcards - numberOfEasyFlashcards - numberOfStillLearningFlashcards;
 
         confidentNum.Text = numberOfEasyFlashcards.ToString();
@@ -280,7 +292,7 @@ public partial class HomeScreenWindow : Window
         totalFlashcardsProgressScore = 0;
         totalMCQProgressScore = 0;
 
-        // calculates progress for the MCQ section and displays it through the progress bar
+        // Calculates progress for the MCQ section and displays it through the progress bar
         command.CommandText = "SELECT EMA_Latest FROM UserMultipleChoiceQuizProgress WHERE UserId = $UserId";
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
 
@@ -288,7 +300,7 @@ public partial class HomeScreenWindow : Window
 
         using (var reader = command.ExecuteReader())
         {
-            // adds together all the Latest EMAs for the user in the UserMultipleChoiceQuizProgress table
+            // Adds together all the Latest EMAs for the user in the UserMultipleChoiceQuizProgress table
             while (reader.Read())
             {
                 totalMCQProgressScore += Convert.ToDouble(reader.GetValue(0));
@@ -296,15 +308,15 @@ public partial class HomeScreenWindow : Window
             }
         }
 
-        // equation to calculate overall MCQ progress score
+        // Equation to calculate overall MCQ progress score
         totalMCQProgressScore = totalMCQProgressScore / countMCQ;
 
-        // assigns the MCQ progress score value to the MCQ progress bar
+        // Assigns the MCQ progress score value to the MCQ progress bar
         multipleChoiceQuestionProgressBar.Value = totalMCQProgressScore;
 
         command.Parameters.Clear();
         
-        // calculates progress for the flashcards section and displays it through the progress bar 
+        // Calculates progress for the flashcards section and displays it through the progress bar 
         command.CommandText = "SELECT ProgressScore FROM UserFlashcard WHERE UserId = $UserId";
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
 
@@ -312,7 +324,7 @@ public partial class HomeScreenWindow : Window
 
         using (var reader = command.ExecuteReader())
         {
-            // adds together the progress score of all the flashcards for the user in the UserFlashcard table
+            // Adds together the progress score of all the flashcards for the user in the UserFlashcard table
             while (reader.Read() && countFlashcards < count)
             {
                 totalFlashcardsProgressScore += Convert.ToDouble(reader.GetValue(0));
@@ -320,31 +332,30 @@ public partial class HomeScreenWindow : Window
             }
         }
 
-        // equation to calculate overall flashcard progress score
+        // Equation to calculate overall flashcard progress score
         totalFlashcardsProgressScore = (totalFlashcardsProgressScore / countFlashcards) * 100;
 
-        // assigns the flashcard progress score value to the flashcard progress bar
+        // Assigns the flashcard progress score value to the flashcard progress bar
         flashcardsProgressBar.Value = totalFlashcardsProgressScore;
 
 
-        // clears the stack of flashcards before adding the flashcards again when the homescreen is reopened
+        // Clears the stack of flashcards before adding the flashcards again when the homescreen is reopened
         StackOfFlashcards.Clear();
 
-        // populates the stack with the flashCardAndScore arrays
+        // Populates the stack with the flashCardAndScore arrays
         for (int i = 0; i < flashcardAndScore.GetLength(0); i++)
         {
             long[] pair = new long[] { flashcardAndScore[i, 0], flashcardAndScore[i, 1] };
             StackOfFlashcards.Push(pair);
         }
 
-        // applies merge sort to the stack of flashcards to place the flashcard with the highest score at the bottom and the flashcard with the lowest score at the top of the stack
+        // Applies merge sort to the stack of flashcards to place the flashcard with the highest score at the bottom and the flashcard with the lowest score at the top of the stack
         StackOfFlashcards = MergeSort(StackOfFlashcards);
     }
 
+    // Opens the login page when the user clicks the logout button
     private void LogoutClick(object? sender, RoutedEventArgs e)
     {
-        // opens the login page when the user clicks the logout button
-
         UserSession.Id = 0;
 
         var window = new MainWindow();
@@ -352,17 +363,17 @@ public partial class HomeScreenWindow : Window
         this.Close();
     }
 
+    // Opens the algebra homescreen when the button is clicked and closes the homescreen
     private void AlgebraClick(object? sender, RoutedEventArgs e)
     {
-        // opens the algebra homescreen when the button is clicked and closes the homescreen
         var window = new AlgebraHomeScreen();
         window.Show();
         this.Close();
     }
 
+    // Opens the flashcards when the button is clicked and closes the homescreen
     private void FlashcardsClick(object? sender, RoutedEventArgs e)
     {
-        // opens the flashcards when the button is clicked and closes the homescreen
         var window = new FlashcardsWindow();
         window.Show();
         this.Close();

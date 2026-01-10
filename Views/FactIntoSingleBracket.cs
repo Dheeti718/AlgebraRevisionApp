@@ -7,7 +7,15 @@ using Fractions;
 
 namespace AlgebraRevisionApp
 {
-    // FactSingleBracket class inherits from the Question parent class
+
+    // -----------------------------------------------------------------------------------------------
+    // Class Name: FactIntoSingleBracket
+    // Inherits: Question
+    // Description: This class generates 'factorising into single bracket' questions for the multiple choice
+    //              It randomly creates different questions, calculates the correct answer, and generates
+    //              a set of answer options including common mistakes.
+    // -----------------------------------------------------------------------------------------------
+
     public class FactIntoSingleBracket : Question
     {
         Random rnd = new Random();
@@ -16,16 +24,33 @@ namespace AlgebraRevisionApp
         string questionStarter = "Factorise the equation: ";
 
         // function to generate a factorise the equation questions and return the formatted question 
-        // types of questions:
-        // abx + ac
-        // abx² + acx
-        // abx + acy + ad
-        // abx² + acxy + adx
-        // abx³ + acx²
+        
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateQuestion
+        // Abstract: Overrides the GenerateQuestion method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted question string
+        // Description: This function randomly generates a 'factorising into single bracket' question by
+        //              selecting random coefficients and a question type. It constructs the
+        //              question string based on the selected type and returns it.
+        //              Types of questions:
+        //              abx + ac
+        //              abx² + acx
+        //              abx + acy + ad
+        //              abx² + acxy + adx
+        //              abx³ + acx²
+        // -------------------------------------------------------------------------------
         
         public override string GenerateQuestion()
         {
-            // function to handle any of the below integers when 0, 1 or -1
+            // --------------------------------------------------------------------------------
+            // Function Name: ValueNot0
+            // Inputs: int x - the randomly generated integer
+            // Output: int - the adjusted integer ensuring it is not 0, 1, or -1
+            // Description: This function checks if the input integer is 0, 1, or
+            //              -1. If it is, the function returns 2 to avoid trivial cases
+            //              in the generated questions. Otherwise, it returns the original integer.
+            // --------------------------------------------------------------------------------
 
             static int ValueNot0(int x)
             {
@@ -38,7 +63,7 @@ namespace AlgebraRevisionApp
 
             questionType = rnd.Next(0, 5);
 
-            // randomly generates the values for a, b, c, d
+            // Randomly generates the values for a, b, c, d
 
             a = rnd.Next(-10, 10);
             a = ValueNot0(a);
@@ -52,7 +77,7 @@ namespace AlgebraRevisionApp
             d = rnd.Next(-10, 10);
             d = ValueNot0(d);
 
-            // randomly selects the question type to be displayed 
+            // Randomly selects the question type to be displayed 
             switch (questionType)
             {
                 case 0:
@@ -70,7 +95,16 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // generates the correct answer to the question based on the type of question randomly chosen
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateAnswer
+        // Abstract: Overrides the GenerateAnswer method from the Question base class
+        // Inputs: none
+        // Output: string - the correct answer string
+        // Description: This function calculates the correct answer for the
+        //              'factorising into single bracket' question based on the randomly
+        //              generated coefficients and question type.
+        // -------------------------------------------------------------------------------
+        
         public override string GenerateAnswer()
         {
             if (questionType == 0)
@@ -95,7 +129,16 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // -------------------------------------------------------------------------------
+        // Function Name: AnswerOptions
+        // Abstract: Overrides the AnswerOptions method from the Question base class
+        // Inputs: none
+        // Output: string[] - an array of answer options
+        // Description: This function generates a set of answer options for the
+        //              'factorising into single bracket' question. It includes the correct answer
+        //              and three wrong answers.
+        // -------------------------------------------------------------------------------
+
         public override string[] AnswerOptions()
         {
             return [GenerateAnswer(),
@@ -104,19 +147,19 @@ namespace AlgebraRevisionApp
                     $"{d}({c}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 {negativeOrPositiveSign(a)} {Math.Abs(a)})"];
         }
 
-        // returns the question correctly formatted
+        // Returns the question correctly formatted
         public override string questionTemplate
         {
             get { return GenerateQuestion(); }
         }
 
-        // returns the correct answer
+        // Returns the correct answer
         public override string correctOption
         {
             get { return GenerateAnswer(); }
         }
 
-        // returns the 4 options for the answer
+        // Returns the 4 options for the answer
         public override string[] answerOptions
         {
             get { return AnswerOptions(); }

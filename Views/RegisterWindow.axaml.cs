@@ -5,6 +5,14 @@ using Microsoft.Data.Sqlite;
 
 namespace AlgebraRevisionApp.Views;
 
+// -----------------------------------------------------------------------------------------------
+// Class Name: RegisterWindow
+// Inherits: Window
+// Description: This class represents the registration window where users can create a new account.
+//              It handles user input, validates the data, and stores the new user information
+//              securely in the database.
+// -----------------------------------------------------------------------------------------------
+
 public partial class RegisterWindow : Window
 {
     private string uniqueSalt;
@@ -13,9 +21,11 @@ public partial class RegisterWindow : Window
     {
         InitializeComponent();
 
-        // prevents this window from being resized
+        // Prevents this window from being resized
         this.CanResize = false;
     }
+
+    // Button click to register the user by adding their details to the database when they click on the register button
 
     public void RegisterClick(object sender, RoutedEventArgs args)
     {
@@ -28,6 +38,8 @@ public partial class RegisterWindow : Window
 
         if (sender is Button button)
         {
+            // Validates that none of the textboxes are empty and that the password meets the criteria
+
             if (string.IsNullOrWhiteSpace(firstNameText) || string.IsNullOrWhiteSpace(lastNameText) || string.IsNullOrWhiteSpace(usernameText) || string.IsNullOrWhiteSpace(passwordText))
             {
                 messageBlock.Text = "Invalid input";
@@ -48,7 +60,7 @@ public partial class RegisterWindow : Window
                 {
                     connection.Open();
 
-                    // checks whether the details entered by the user already exist in the database or not
+                    // Checks whether the details entered by the user already exist in the database or not
 
                     var command = connection.CreateCommand();
                     command.CommandText = "SELECT COUNT(*) FROM Users WHERE Username = $username";
@@ -57,7 +69,7 @@ public partial class RegisterWindow : Window
 
                     long count = (long)command.ExecuteScalar();
 
-                    // inserts the details entered by the user into the database if it doesn't already exist
+                    // Inserts the details entered by the user into the database if it doesn't already exist
 
                     if (count == 0)
                     {
@@ -89,7 +101,8 @@ public partial class RegisterWindow : Window
         }
     }
     
-    // dispalys the login page when the login button is clicked
+    // Displays the login page when the login button is clicked
+    
     private void LoginClicked(object? sender, RoutedEventArgs e)
     {
         var window = new MainWindow();

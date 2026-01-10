@@ -1,5 +1,5 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+﻿<Window xmlns="https://Github.com/avaloniaui"
+        xmlns:x="http://Schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:AlgebraRevisionApp.ViewModels"
         x:Class="AlgebraRevisionApp.Views.HomeScreenWindow"
         x:DataType="vm:ChartViewModel"
@@ -9,7 +9,7 @@
         
     <Grid Background="White" ShowGridLines="False">
 
-        <!-- defines the rows for the layout -->
+        <!-- Defines the rows for the layout -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -18,60 +18,60 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- defines the columns for the layout -->
+        <!-- Defines the columns for the layout -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- displays the welcome message on the left side in the top row -->
+        <!-- Displays the welcome message on the left side in the top row -->
         <StackPanel Grid.Row="0" Grid.Column="0">
             <TextBlock x:Name="nameWelcomeMessage" FontSize="24" FontWeight="Bold" Margin="40, 40, 0, 20"/>
         </StackPanel>
 
-        <!-- displays the logout button on the right side in the top row -->
+        <!-- Displays the logout button on the right side in the top row -->
         <StackPanel Grid.Row="0" Grid.Column="1">
             <Button x:Name="logout" Content="Log Out" FontSize="14" FontWeight="Regular" Width="100" Height="50" CornerRadius="40" Margin="0, 20, 20, 0" Background="#f4690b" Foreground="White" HorizontalAlignment="Right" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="LogoutClick"/>
         </StackPanel>
 
-        <!-- displays the current and highest streak boxes in the second row -->
+        <!-- Displays the current and highest streak boxes in the second row -->
         <StackPanel Grid.Row="1" Grid.Column="0">
 
             <Grid>
 
-                <!-- defines the columns within the second row for the layout -->
+                <!-- Defines the columns within the second row for the layout -->
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- displays the current streak border -->
+                <!-- Displays the current streak border -->
                 <Border Grid.Column="0" x:Name="CurrentStreakBox" Background="#fff" BorderBrush="#ffffffff" BorderThickness="2" BoxShadow="0 0 10 2 LightGray" CornerRadius="20" HorizontalAlignment="Left" VerticalAlignment="Center" Width="215" Height="65" Margin="40, 10, 0, 0">
                     <Grid>
 
-                        <!-- defines the columns within the current streak border for the "Current Streak" text and current streak number -->
+                        <!-- Defines the columns within the current streak border for the "Current Streak" text and current streak number -->
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="7*"/>
                             <ColumnDefinition Width="4*"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- displays the "Current Streak" text and current streak number -->
+                        <!-- Displays the "Current Streak" text and current streak number -->
                         <TextBlock Grid.Column="0" x:Name="CurrentStreak" Text="Current Streak" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="SemiLight"/>
                         <TextBlock Grid.Column="1" x:Name="CurrentStreakNum" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="#f4690b"/>
 
                     </Grid>
                 </Border>
 
-                <!-- displays the highest streak border -->
+                <!-- Displays the highest streak border -->
                 <Border Grid.Column="1" x:Name="HighestStreakBox" Background="#fff" BorderBrush="#ffffffff" BorderThickness="2" BoxShadow="0 0 10 2 LightGray" CornerRadius="20" HorizontalAlignment="Right" VerticalAlignment="Center" Width="215" Height="65" Margin="0, 10, 0, 0">
                     <Grid>
-                        <!-- defines the columns within the highest streak border for the "Highest Streak" text and highest streak number -->
+                        <!-- Defines the columns within the highest streak border for the "Highest Streak" text and highest streak number -->
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="7*"/>
                             <ColumnDefinition Width="4*"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- displays the "Highest Streak" text and highest streak number -->
+                        <!-- Displays the "Highest Streak" text and highest streak number -->
                         <TextBlock Grid.Column="0" x:Name="HighestStreak" Text="Highest Streak" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="SemiLight"/>
                         <TextBlock Grid.Column="1" x:Name="HighestStreakNum" Text="25" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="28" FontWeight="Bold" Foreground="#f4690b"/>
 
@@ -82,18 +82,18 @@
 
         </StackPanel>
 
-        <!-- displays the multiple choice questions button -->
+        <!-- Displays the multiple choice questions button -->
         <StackPanel Grid.Row="2" Grid.Column="0">
             <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="95" Margin="40, 30, 0, 0" CornerRadius="10" Background="#fbceb0" Click="AlgebraClick">
                 <Grid>
 
-                    <!-- defines the rows within the multiple choice questions button for the text and progress bar -->
+                    <!-- Defines the rows within the multiple choice questions button for the text and progress bar -->
                     <Grid.RowDefinitions>
                         <RowDefinition Height="2*"/>
                         <RowDefinition Height="4*"/>
                     </Grid.RowDefinitions>
 
-                    <!-- displays the text and user progress bar -->
+                    <!-- Displays the text and user progress bar -->
                     <TextBlock Grid.Row="0" Text="Algebra Multiple Choice Questions" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 0"/>
                     <ProgressBar Grid.Row="1" x:Name="MultipleChoiceQuestionsProgressBar" Height="20" Width="400" Minimum="0" Maximum="100" Foreground="#f4690b" Background="#ffffff" CornerRadius="40" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 10" ShowProgressText="True"/>
 
@@ -101,18 +101,18 @@
             </Button>
         </StackPanel>
 
-        <!-- displays the flashcards button -->
+        <!-- Displays the flashcards button -->
         <StackPanel Grid.Row="3" Grid.Column="0">
             <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="95" Margin="40, 30, 0, 0" CornerRadius="10" Background="#fbceb0" Click="FlashcardsClick">
                 <Grid>
 
-                    <!-- defines the rows within the flashcards button for the text and progress bar -->
+                    <!-- Defines the rows within the flashcards button for the text and progress bar -->
                     <Grid.RowDefinitions>
                         <RowDefinition Height="2*"/>
                         <RowDefinition Height="4*"/>
                     </Grid.RowDefinitions>
 
-                    <!-- displays the text and user progress bar -->
+                    <!-- Displays the text and user progress bar -->
                     <TextBlock Grid.Row="0" Text="Key Formulae Flashcards" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 0"/>
                     <ProgressBar Grid.Row="1" x:Name="FlashcardsProgressBar" Height="20" Width="400" Minimum="0" Maximum="100" Foreground="#f4690b" Background="#ffffff" CornerRadius="40" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20, 15, 0, 10" ShowProgressText="True"/>
 
@@ -120,26 +120,26 @@
             </Button>
         </StackPanel>
 
-        <!-- displays the number of flashcards in each category at the bottom of the screen on the left side -->
+        <!-- Displays the number of flashcards in each category at the bottom of the screen on the left side -->
         <Grid Grid.Row="4" Grid.Column="0" Background="White" ShowGridLines="False" Margin="40, 10, 0, 40">
 
-            <!-- defines the 2 rows -->
+            <!-- Defines the 2 rows -->
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- defines 3 columns each corresponding to a flashcard category -->
+            <!-- Defines 3 columns each corresponding to a flashcard category -->
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- displays the "Flashcards" title -->
+            <!-- Displays the "Flashcards" title -->
             <TextBlock Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Text="Flashcards" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0, 10, 0, 20"/>
 
-            <!-- displays the number of "Confident" flashcards -->
+            <!-- Displays the number of "Confident" flashcards -->
             <Border Grid.Column="0" Grid.Row="1" x:Name="FlashcardBorder1" Background="#fff" BorderBrush="#ffffffff" BorderThickness="2" BoxShadow="0 0 10 2 LightGray" CornerRadius="20" HorizontalAlignment="Left" VerticalAlignment="Center" Width="135" Height="100">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <TextBlock x:Name="Confident" Text="Confident" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiLight" Foreground="#969696" Margin="0, 20, 0, 0"/>
@@ -147,7 +147,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- displays the number of "Still Learning" flashcards -->
+            <!-- Displays the number of "Still Learning" flashcards -->
             <Border Grid.Column="1" Grid.Row="1" x:Name="FlashcardBorder2" Background="#fff" BorderBrush="#ffffffff" BorderThickness="2" BoxShadow="0 0 10 2 LightGray" CornerRadius="20" HorizontalAlignment="Center" VerticalAlignment="Center" Width="135" Height="100">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <TextBlock x:Name="StillLearning" Text="Still Learning" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiLight" Foreground="#969696" Margin="0, 20, 0, 0"/>
@@ -155,7 +155,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- displays the number of "Don't Know" flashcards --> 
+            <!-- Displays the number of "Don't Know" flashcards -->
             <Border Grid.Column="2" Grid.Row="1" x:Name="FlashcardBorder3" Background="#fff" BorderBrush="#ffffffff" BorderThickness="2" BoxShadow="0 0 10 2 LightGray" CornerRadius="20" HorizontalAlignment="Right" VerticalAlignment="Center" Width="135" Height="100">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <TextBlock x:Name="DontKnow" Text="Don't Know" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiLight" Foreground="#969696" Margin="0, 20, 0, 0"/>
@@ -165,11 +165,11 @@
 
         </Grid>
 
-        <!-- displays the accuracy per day in the multiple choice section chart on the right side spanning rows 1 to 4 -->
+        <!-- Displays the accuracy per day in the multiple choice section chart on the right side spanning rows 1 to 4 -->
         <Grid Grid.Row="1" Grid.RowSpan="4" Grid.Column="1" Margin="30, 0, 30, 40">
         
-            <!-- uses LiveCharts2 Cartesian Chart to display accuracy per day -->
-            <!-- binds the values from the ViewModel -->
+            <!-- Uses LiveCharts2 Cartesian Chart to display accuracy per day -->
+            <!-- Binds the values from the ViewModel -->
             <lvc:CartesianChart
                 Series="{Binding Series}"
                 Title="{Binding Title}"

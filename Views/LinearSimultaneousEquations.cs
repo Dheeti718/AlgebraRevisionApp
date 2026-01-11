@@ -16,13 +16,29 @@ namespace AlgebraRevisionApp
 
         string questionStarter = "Find 𝒙 and 𝒚: ";
 
-        // function to generate an expanding the brackets question and return the formatted question 
-        // type of question:
-        // ax + by = c and dx + ey = f
+        // --------------------------------------------------------------------------------
+        // Function Name: GenerateQuestion
+        // Abstract: Overrides the GenerateQuestion method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted question string
+        // Description: This function randomly generates a 'linear simultaneous equations' question by
+        //              selecting random coefficients. It constructs the question string based on the
+        //              selected type and returns it.
+        //              Types of questions generated:
+        //              ax + by = c
+        //              dx + ey = f
+        // --------------------------------------------------------------------------------
         
         public override string GenerateQuestion()
         {
-            // function to handle any of the below integers when 0, 1 or -1
+            // --------------------------------------------------------------------------------
+            // Function Name: ValueNot0
+            // Inputs: int x - the randomly generated integer
+            // Output: int - the adjusted integer ensuring it is not 0, 1, or -1
+            // Description: This function checks if the input integer is 0, 1, or
+            //              -1. If it is, the function returns 2 to avoid trivial cases
+            //              in the generated questions. Otherwise, it returns the original integer.
+            // --------------------------------------------------------------------------------
 
             static int ValueNot0(int x)
             {
@@ -33,7 +49,7 @@ namespace AlgebraRevisionApp
                 else return x;
             }
 
-            // randomly generates the values for a, b, c, d, e, f
+            // Randomly generates the values for a, b, c, d, e, f
 
             a = rnd.Next(-10, 10);
             a = ValueNot0(a);
@@ -56,7 +72,16 @@ namespace AlgebraRevisionApp
             return $"{questionStarter} {a}𝒙 {negativeOrPositiveSign(b)} {Math.Abs(b)}𝒚 = {c} and {d}𝒙 {negativeOrPositiveSign(e)} {Math.Abs(e)}𝒚 = {f}";
         }
 
-        // generates the correct answer to the question 
+        // --------------------------------------------------------------------------------
+        // Function Name: GenerateAnswer
+        // Abstract: Overrides the GenerateAnswer method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted answer string
+        // Description: This function calculates the correct values of 𝒙 and
+        //              𝒚 for the generated simultaneous equations using the
+        //              elimination method. It returns the answer as a formatted string.
+        // --------------------------------------------------------------------------------
+
         public override string GenerateAnswer()
         {
             // correctly solves the x value 
@@ -68,7 +93,15 @@ namespace AlgebraRevisionApp
             return $"𝒙 = {x}, 𝒚 = {y}";
         }
 
-        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // --------------------------------------------------------------------------------
+        // Function Name: AnswerOptions
+        // Abstract: Overrides the AnswerOptions method from the Question base class
+        // Inputs: none
+        // Output: string[] - an array of answer options
+        // Description: This function generates an array of answer options
+        //              including the correct answer and three common mistakes.
+        // --------------------------------------------------------------------------------
+
         public override string[] AnswerOptions()
         {
             return [GenerateAnswer(),
@@ -77,19 +110,19 @@ namespace AlgebraRevisionApp
                     $"𝒙 = {x + rnd.Next(-10, 10)}, 𝒚 = {y + rnd.Next(-10, 10)}"];
         }
 
-        // returns the question correctly formatted
+        // Returns the question correctly formatted
         public override string questionTemplate
         {
             get { return GenerateQuestion(); }
         }
 
-        // returns the correct answer
+        // Returns the correct answer
         public override string correctOption
         {
             get { return GenerateAnswer(); }
         }
 
-        // returns the 4 options for the answer
+        // Returns the 4 options for the answer
         public override string[] answerOptions
         {
             get { return AnswerOptions(); }

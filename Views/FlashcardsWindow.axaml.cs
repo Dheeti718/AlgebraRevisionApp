@@ -36,17 +36,17 @@ public partial class FlashcardsWindow : Window
     public long difficultDb;
     public long idOfTopElement;
 
-    // function to retrieve the next flashcard and display it when the next button is clicked
+    // Function to retrieve the next flashcard and display it when the next button is clicked
     private void NewFlashcard()
     {
-        // variable initialisation 
+        // Variable initialisation 
         score = 0;
         easyDb = 0;
         moderateDb = 0;
         difficultDb = 0;
         idOfTopElement++;
 
-        // establishes connection to the database
+        // Establishes connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -55,19 +55,30 @@ public partial class FlashcardsWindow : Window
 
         var command = connection.CreateCommand();
 
-        // pop the id of the flashcard from the stack to be used
-        idOfTopElement = HomeScreenWindow.StackOfFlashcards.Pop()[0];
+        if (HomeScreenWindow.StackOfFlashcards.Count != 0)
+        {
+            // Pop the id of the flashcard from the stack to be used
+            idOfTopElement = HomeScreenWindow.StackOfFlashcards.Pop()[0];
+        }
+        else 
+        {
+            // Closes the flashcards window when there are no more flashcards left to show
+            var window = new HomeScreenWindow();
+            window.Show();
+            this.Close();
+
+        }
 
         command.Parameters.Clear();
 
-        // reads the data from the UserFlashcard table and assigns the values to the variables created 
+        // Reads the data from the UserFlashcard table and assigns the values to the variables created 
         command.CommandText = "SELECT Score, Easy, Moderate, Difficult FROM UserFlashcard WHERE UserId = $UserId AND FlashcardId = $FlashcardId";
         command.Parameters.AddWithValue("$UserId", UserSession.Id);
         command.Parameters.AddWithValue("$FlashcardId", idOfTopElement);
 
         using (var reader = command.ExecuteReader())
         {
-            // reads each field in the record one by one
+            // Reads each field in the record one by one
             while (reader.Read())
             {
                 score = reader.GetInt64(0);
@@ -79,39 +90,39 @@ public partial class FlashcardsWindow : Window
 
         command.Parameters.Clear();
 
-        // retrieves the flashcard question from the Flashcard table based on the first FlashcardId on the stack
+        // Retrieves the flashcard question from the Flashcard table based on the first FlashcardId on the stack
         command.CommandText = "SELECT FlashcardQuestion FROM Flashcard WHERE Id = $idOfTopElement";
         command.Parameters.AddWithValue("$idOfTopElement", idOfTopElement);
 
-        // displays 'No question found' if the record is not found
+        // Displays 'No question found' if the record is not found
         FrontText.Text = command.ExecuteScalar()?.ToString() ?? "No question found";
 
         command.Parameters.Clear();
         
-        // retrieves the flashcard answer (path to the image) from the Flashcard table based on the first FlashcardId on the stack
+        // Retrieves the flashcard answer (path to the image) from the Flashcard table based on the first FlashcardId on the stack
         command.CommandText = "SELECT FlashcardAnswer FROM Flashcard WHERE Id = $idOfTopElement";
         command.Parameters.AddWithValue("$idOfTopElement", idOfTopElement);
 
-        // stores the path to the flashcard answer in a variable
+        // Stores the path to the flashcard answer in a variable
         string relativeImagePath = (string)command.ExecuteScalar();
         string projectRoot = AppDomain.CurrentDomain.BaseDirectory;
         string absolutePath = Path.Combine(projectRoot, relativeImagePath);
 
-        // exception handling - checks whether the path exists
+        // Exception handling - checks whether the path exists
         if (File.Exists(absolutePath))
         {
-            // displays the image of the flashcard answer on the reverse side of the flashcard 
+            // Displays the image of the flashcard answer on the reverse side of the flashcard 
             BackImage.Source = new Bitmap(absolutePath);
         }
         else
         {
-            // returns a message if the path doesn't exist
+            // Returns a message if the path doesn't exist
             Console.WriteLine($"Image not found at: {absolutePath}");
         }
 
         command.Parameters.Clear();
 
-        // disables the next button until one of the self-assessment buttons is clicked 
+        // Disables the next button until one of the self-assessment buttons is clicked 
         next.IsEnabled = false;
 
     }
@@ -119,10 +130,10 @@ public partial class FlashcardsWindow : Window
     {
         InitializeComponent();
 
-        // prevents this window from being resized
+        // Prevents this window from being resized
         this.CanResize = false;
 
-        // establishes connection to the database
+        // Establishes connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -134,8 +145,8 @@ public partial class FlashcardsWindow : Window
         NewFlashcard();
     }
 
-    // sets the background colour of the button based on which button is clicked
-    // inputs the contents of the button selected into a variable to allow checking of the answer
+    // Sets the background colour of the button based on which button is clicked
+    // Inputs the contents of the button selected into a variable to allow checking of the answer
 
     private void HomeButtonClick(object? sender, RoutedEventArgs e)
     {
@@ -144,10 +155,10 @@ public partial class FlashcardsWindow : Window
         this.Close();
     }
 
-    // moves to the next flashcard when the next button is clicked 
+    // Moves to the next flashcard when the next button is clicked 
     private void NextButtonClick(object? sender, RoutedEventArgs e)
     {
-        // establishes connection to the database
+        // Establishes connection to the database
         string path = "./algebrarevisionapp.db";
 
         using var connection = new SqliteConnection($"Data Source={path}");
@@ -158,7 +169,7 @@ public partial class FlashcardsWindow : Window
 
         command.Parameters.Clear();
 
-        // updates the score and the easy, moderate, difficult fields in the UserFlashcard table based on the user's self assessment of the flashcard
+        // Updates the score and the easy, moderate, difficult fields in the UserFlashcard table based on the user's self assessment of the flashcard
 
         if (easyIsClicked == true)
         {
@@ -172,12 +183,12 @@ public partial class FlashcardsWindow : Window
 
             command.Parameters.Clear();
 
-            // checks if the value of the progress score in the UserFlashcard is less than 1 if the easy button is clicked
+            // Checks if the value of the progress score in the UserFlashcard is less than 1 if the easy button is clicked
             command.CommandText = "SELECT ProgressScore FROM UserFlashcard WHERE UserId = $UserId AND FlashcardId = $FlashcardId";
             command.Parameters.AddWithValue("$UserId", UserSession.Id);
             command.Parameters.AddWithValue("$FlashcardId", idOfTopElement);
 
-            // increases the value of the progress score by 0.1 in the UserFlashcard table if progress score is less than 1 
+            // Increases the value of the progress score by 0.1 in the UserFlashcard table if progress score is less than 1 
             if ((double)command.ExecuteScalar() < 1)
             {
                 command.Parameters.Clear();
@@ -219,10 +230,10 @@ public partial class FlashcardsWindow : Window
 
         command.ExecuteNonQuery();
 
-        // displayes the next flashcard
+        // Displays the next flashcard
         NewFlashcard();
 
-        // resets the easy, moderate and difficult self assessment buttons
+        // Resets the easy, moderate and difficult self assessment buttons
         easyIsClicked = false;
         easy.Background = Brushes.White;
         easy.Foreground = Brushes.Black;
@@ -235,7 +246,7 @@ public partial class FlashcardsWindow : Window
         difficult.Background = Brushes.White;
         difficult.Foreground = Brushes.Black;
 
-        // flips the card back to the question when the next button is clicked
+        // Flips the card back to the question when the next button is clicked
         if (isFlipped == true)
         {
             FrontText.IsVisible = isFlipped;
@@ -244,8 +255,8 @@ public partial class FlashcardsWindow : Window
             isFlipped = false;
         }
     }
-    
-    // handles the background and foreground colour of the easy button when clicked
+
+    // Handles the background and foreground colour of the easy button when clicked
     private void EasyButtonClick(object? sender, RoutedEventArgs e)
     {
         if (moderateIsClicked == true)
@@ -265,11 +276,11 @@ public partial class FlashcardsWindow : Window
         easy.Background = Brushes.Green;
         easy.Foreground = Brushes.White;
 
-        // enables the next button when this button is clicked
+        // Enables the next button when this button is clicked
         next.IsEnabled = true;
     }
 
-    // handles the background and foreground colour of the moderate button when clicked
+    // Handles the background and foreground colour of the moderate button when clicked
     private void ModerateButtonClick(object? sender, RoutedEventArgs e)
     {
         if (easyIsClicked == true)
@@ -289,11 +300,11 @@ public partial class FlashcardsWindow : Window
         moderate.Background = Brushes.Orange;
         moderate.Foreground = Brushes.White;
 
-        // enables the next button when this button is clicked
+        // Enables the next button when this button is clicked
         next.IsEnabled = true;
     }
 
-    // handles the background and foreground colour of the difficult button when clicked
+    // Handles the background and foreground colour of the difficult button when clicked
     private void DifficultButtonClick(object? sender, RoutedEventArgs e)
     {
         if (easyIsClicked == true)
@@ -313,11 +324,11 @@ public partial class FlashcardsWindow : Window
         difficult.Background = Brushes.Red;
         difficult.Foreground = Brushes.White;
 
-        // enables the next button when this button is clicked
+        // Enables the next button when this button is clicked
         next.IsEnabled = true;
     }
 
-    // flips the flashcard around when it is clicked
+    // Flips the flashcard around when it is clicked
     private void OnCardClicked(object? sender, RoutedEventArgs e)
     {
         isFlipped = !isFlipped;

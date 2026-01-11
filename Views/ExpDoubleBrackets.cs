@@ -7,7 +7,15 @@ using Fractions;
 
 namespace AlgebraRevisionApp
 {
-    // ExpDoubleBrackets class inherits from the Question parent class
+
+    // -----------------------------------------------------------------------------------------------
+    // Class Name: ExpDoubleBrackets
+    // Inherits: Question
+    // Description: This class generates 'expand the double brackets' questions for the multiple choice quiz
+    //              It randomly creates different questions, calculates the correct answer, and generates
+    //              a set of answer options including common mistakes.
+    // -----------------------------------------------------------------------------------------------
+
     public class ExpDoubleBrackets : Question
     {
         Random rnd = new Random();
@@ -17,12 +25,29 @@ namespace AlgebraRevisionApp
 
         string questionStarter = "Expand the double brackets: ";
 
-        // function to generate an expanding the double brackets question and return the formatted question 
-        // type of question:
-        // (ax + b)(cx + d) => Ans: (a * c)x² + ((a * d) + (b * c))x + (b * d)
+        // -------------------------------------------------------------------------------
+        // Function Name: GenerateQuestion
+        // Abstract: Overrides the GenerateQuestion method from the Question base class
+        // Inputs: none
+        // Output: string - the formatted question string
+        // Description: This function randomly generates an 'expand the double brackets' question by
+        //              selecting random coefficients and a question type. It constructs the
+        //              question string based on the selected type and returns it.
+        //              Types of questions generated:
+        //              (ax + b)(cx + d) => Ans: (a * c)x² + ((a * d) + (b * c))x + (b * d)
+        // -------------------------------------------------------------------------------
+
         public override string GenerateQuestion()
         {
-            // function to handle any of the below integers when 0, 1 or -1
+            
+            // --------------------------------------------------------------------------------
+            // Function Name: ValueNot0
+            // Inputs: int x - the randomly generated integer
+            // Output: int - the adjusted integer ensuring it is not 0, 1, or -1
+            // Description: This function checks if the input integer is 0, 1, or
+            //              -1. If it is, the function returns 2 to avoid trivial cases
+            //              in the generated questions. Otherwise, it returns the original integer.
+            // --------------------------------------------------------------------------------
 
             static int ValueNot0(int x)
             {
@@ -33,23 +58,22 @@ namespace AlgebraRevisionApp
                 else return x;
             }
 
-            // randomly generates the values for a, b, c, d
-            // example of an expression in terms of a, b, c, d
+            // Randomly generates the values for a, b, c, d
+            // Example of an expression in terms of a, b, c, d
             
-
-            // variables for bracket 1
+            // Variables for bracket 1
             a = rnd.Next(-10, 10);
             a = ValueNot0(a);
             b = rnd.Next(1, 20);
 
-            // variables for bracket 2
+            // Variables for bracket 2
             c = rnd.Next(-10, 10);
             c = ValueNot0(c);
             d = rnd.Next(1, 20);
 
             negativeOrPositive = rnd.Next(0, 2);
 
-            // decides whether or not to include the coefficient of x
+            // Decides whether or not to include the coefficient of x
             // 0 = 0 coefficient of x so a = 1, c = 1
             // 1 = 1 coefficient of x so c = 1
             // 2 = 1 coefficient of x so a = 1
@@ -59,7 +83,7 @@ namespace AlgebraRevisionApp
             string equationOperator;
 
 
-            // question formatting based on randomisation of operator
+            // Question formatting based on randomisation of operator
             if (negativeOrPositive == 0)
             {
                 equationOperator = "-";
@@ -84,7 +108,7 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // generates the correct answer to the question 
+        // Generates the correct answer to the question 
         public override string GenerateAnswer()
         {
             if (xCoefficient == 0)
@@ -138,7 +162,7 @@ namespace AlgebraRevisionApp
             }
         }
 
-        // creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
+        // Creates an array of the answer option containing the correct answer and 3 other answers generated through replicating common mistakes
         public override string[] AnswerOptions()
         {
             string inverseOfOperatorInAnswer;
@@ -158,19 +182,19 @@ namespace AlgebraRevisionApp
                     $"{q}𝒙² {inverseOfOperatorInAnswer} {Math.Abs(Math.Abs(r) + Math.Abs(b * c))}𝒙 - {s}"];
         }
 
-        // returns the question correctly formatted
+        // Returns the question correctly formatted
         public override string questionTemplate
         {
             get { return GenerateQuestion(); }
         }
 
-        // returns the correct answer
+        // Returns the correct answer
         public override string correctOption
         {
             get { return GenerateAnswer(); }
         }
 
-        // returns the 4 options for the answer
+        // Returns the 4 options for the answer
         public override string[] answerOptions
         {
             get { return AnswerOptions(); }

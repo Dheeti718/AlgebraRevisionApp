@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "30OMhzr2p+E=",
+  "dgSpecHash": "/18X/aCs4VY=",
   "success": true,
-  "projectFilePath": "c:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj",
+  "projectFilePath": "C:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\lahor\\.nuget\\packages\\avalonia\\11.3.2\\avalonia.11.3.2.nupkg.sha512",
     "C:\\Users\\lahor\\.nuget\\packages\\avalonia.angle.windows.natives\\2.1.25547.20250602\\avalonia.angle.windows.natives.2.1.25547.20250602.nupkg.sha512",

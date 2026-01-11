@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj": {}
+    "C:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj": {}
   },
   "projects": {
-    "c:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj": {
+    "C:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj",
+        "projectUniqueName": "C:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj",
         "projectName": "AlgebraRevisionApp",
-        "projectPath": "c:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj",
+        "projectPath": "C:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\AlgebraRevisionApp.csproj",
         "packagesPath": "C:\\Users\\lahor\\.nuget\\packages\\",
-        "outputPath": "c:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\obj\\",
+        "outputPath": "C:\\My-Stuff\\GitHub-Clones\\AlgebraRevisionApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\lahor\\AppData\\Roaming\\NuGet\\NuGet.Config"

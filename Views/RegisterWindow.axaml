@@ -18,11 +18,11 @@
 
     <StackPanel Margin="20">
 
-        <!-- displays the "Register" and "Welcome to Algebra Revision" messages -->
+        <!-- Displays the "Register" and "Welcome to Algebra Revision" messages -->
         <TextBlock Text="Register" Foreground="#f4690b" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 20, 0, 10" FontSize="24" FontWeight="Bold"/>
         <TextBlock Text="Welcome to Algebra Revision" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 10, 0, 30" FontSize="16"/>
 
-        <!-- input fields for user registration -->
+        <!-- Input fields for user registration -->
         <TextBox x:Name="firstNameTextbox" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="300" Height="40" Margin="0, 10, 0, 8" VerticalContentAlignment="Center" CornerRadius="10" Watermark="Enter your first name"/>
         <TextBox x:Name="lastNameTextbox" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="300" Height="40" Margin="0, 5, 0, 8" VerticalContentAlignment="Center" CornerRadius="10" Watermark="Enter your last name"/>
         <TextBox x:Name="usernameTextbox" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Width="300" Height="40" Margin="0, 5, 0, 8" VerticalContentAlignment="Center" CornerRadius="10" Watermark="Create a username"/>
@@ -31,10 +31,10 @@
 
         <Button Content="Register" Background="#f4690b" Foreground="#ffffff" HorizontalAlignment="Center" VerticalAlignment="Center" Width="300" Height="50" Margin="0, 20, 0, 0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CornerRadius="40" Click="RegisterClick"></Button>
 
-        <!-- displays the "invalid details" message -->
+        <!-- Displays the "invalid details" message -->
         <TextBlock x:Name="message" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 20, 0, 0" Foreground="Red"></TextBlock>
 
-        <!-- button to navigate back to the login screen if the user already has an account -->
+        <!-- Button to navigate back to the login screen if the user already has an account -->
         <Grid Margin="0, 6, 0, 20" ColumnDefinitions="6*,5*" VerticalAlignment="Bottom">
             <TextBlock Grid.Column="0" x:Name="login" Text="Already have an account?" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0, 6, 2, 0"></TextBlock>
             <TextBlock Grid.Column="1" Text="Login here" Foreground="#f4690b" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2, 6, 0, 0" Cursor="Hand" PointerPressed="LoginClicked"/>

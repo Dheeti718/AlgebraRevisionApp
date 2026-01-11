@@ -10,14 +10,14 @@ namespace AlgebraRevisionApp
     {
         private static string equationOperator;
 
-        // contains the wording and template for the question
+        // Contains the wording and template for the question
         public abstract string questionTemplate { get; }
 
-        // array of 4 options for the answer
+        // Array of 4 options for the answer
         public abstract string[] answerOptions { get; }
         public abstract string correctOption { get; }
 
-        // abstract functions to allow the child classes to override it
+        // Abstract functions to allow the child classes to override it
         public abstract string GenerateQuestion();
         public abstract string GenerateAnswer();
         public abstract string[] AnswerOptions();
@@ -36,7 +36,7 @@ namespace AlgebraRevisionApp
             return equationOperator;
         }
 
-        // takes in four answer options as the inputs and randomly shuffles them 
+        // Takes in four answer options as the inputs and randomly shuffles them 
         public string[] ShuffleOptions(string[] options)
         {
             // Fisher-Yates shuffle
@@ -54,7 +54,7 @@ namespace AlgebraRevisionApp
             return options;
         }
 
-        // compares the options selected by the user, compares it to the correct answer and returns a boolean
+        // Compares the options selected by the user, compares it to the correct answer and returns a boolean
         public bool CheckAnswer(string optionSelectedByUser, string correctAnswerToQuestion)
         {
             if (optionSelectedByUser == correctAnswerToQuestion)

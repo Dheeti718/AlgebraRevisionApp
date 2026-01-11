@@ -5,6 +5,15 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 namespace AlgebraRevisionApp.Views;
 
+// -----------------------------------------------------------------------------------------------
+// Class Name: MainWindow
+// Inherits: Window
+// Description: This class represents the main window of the application, which serves as the login
+//              screen. It handles user authentication by verifying the provided username and password
+//              against the stored credentials in the database. If the login is successful, it opens
+//              the HomeScreenWindow. It also provides a link to the registration window for new users.
+// -----------------------------------------------------------------------------------------------
+
 public partial class MainWindow : Window
 {
     private string hashedUserInputPassword;
@@ -12,9 +21,11 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        // prevents this window from being resized
+        // Prevents this window from being resized
         this.CanResize = false;
     }
+
+    // Button click to authenticate user login
 
     public void LoginClick(object sender, RoutedEventArgs args)
     {
@@ -24,14 +35,14 @@ public partial class MainWindow : Window
 
         if (sender is Button button)
         {
-            // checks if the textboxes aren't empty
+            // Checks if the textboxes aren't empty
             if (usernameText == null || passwordText == null)
             {
                 messageBlock.Text = "Invalid input";
             }
             else
             {
-                // establishes connection to the database
+                // Establishes connection to the database
                 string path = "./algebrarevisionapp.db";
 
                 using var connection = new SqliteConnection($"Data Source={path}");
@@ -40,7 +51,7 @@ public partial class MainWindow : Window
 
                 var command = connection.CreateCommand();
 
-                // checks if a record with the username inputted by the user exists
+                // Checks if a record with the username inputted by the user exists
                 command.CommandText = "SELECT COUNT(*) FROM Users WHERE Username = $username";
                 command.Parameters.AddWithValue("$username", usernameText);
 
@@ -50,7 +61,7 @@ public partial class MainWindow : Window
 
                 if (count > 0)
                 {
-                    // retrieves the unique salt from the database 
+                    // Retrieves the unique salt from the database 
                     command.CommandText = "SELECT UniqueSalt FROM Users WHERE Username = $username";
                     command.Parameters.AddWithValue("$username", usernameText);
 
@@ -58,10 +69,10 @@ public partial class MainWindow : Window
 
                     command.Parameters.Clear();
 
-                    // hash function to hash the string inputted by the user along with the salt
+                    // Hash function to hash the string inputted by the user along with the salt
                     hashedUserInputPassword = Hash.ComputeSha256Hash(passwordText, userSalt);
 
-                    // retrieves the password stored in the password field in the database for the user
+                    // Retrieves the password stored in the password field in the database for the user
                     command.CommandText = "SELECT Password FROM Users WHERE Username = $username";
                     command.Parameters.AddWithValue("$username", usernameText);
 
@@ -69,12 +80,12 @@ public partial class MainWindow : Window
 
                     command.Parameters.Clear();
                     
-                    // checks if the hashed string inputted by the user along with the salt matches the hashed password stored in the database
+                    // Checks if the hashed string inputted by the user along with the salt matches the hashed password stored in the database
                     if (hashedUserInputPassword == passwordFromDatabase)
                     {
                         messageBlock.Text = "Login Successful";
 
-                        // retrieves from the database and assigns the Id of the user to UserSession.Id 
+                        // Retrieves from the database and assigns the Id of the user to UserSession.Id 
                         command.CommandText = "SELECT Id FROM Users WHERE Username = $username AND Password = $password";
                         command.Parameters.AddWithValue("$username", usernameText);
                         command.Parameters.AddWithValue("$password", hashedUserInputPassword);
@@ -107,7 +118,7 @@ public partial class MainWindow : Window
         }
     }
 
-    // opens the user registration page when the sign up button is clicked
+    // Button which opens the user registration page when clicked
     private void SignUpClicked(object? sender, RoutedEventArgs e)
     {
         var window = new RegisterWindow();

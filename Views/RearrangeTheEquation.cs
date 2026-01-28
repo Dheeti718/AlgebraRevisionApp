@@ -55,7 +55,7 @@ namespace AlgebraRevisionApp
             //              -1. If it is, the function returns 2 to avoid trivial cases
             //              in the generated questions. Otherwise, it returns the original integer.
             // --------------------------------------------------------------------------------
-
+            
             static int ValueNot0(int x)
             {
                 if (x == 0 || x == 1 || x == -1)

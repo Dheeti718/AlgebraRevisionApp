@@ -20,7 +20,7 @@ namespace AlgebraRevisionApp
         Random rnd = new Random();
         int n, m, b, c;
 
-        string questionStarter = "Find the value(s) of 𝒙 in the linear equation: 𝒙²";
+        string questionStarter = "Find the value(s) of 𝒙 in the quadratic equation: 𝒙²";
 
         // --------------------------------------------------------------------------------
         // Function Name: ValueNot0

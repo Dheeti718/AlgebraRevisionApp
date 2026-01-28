@@ -17,7 +17,9 @@ namespace AlgebraRevisionApp
     public class LinearEquation : Question
     {
         Random rnd = new Random();
-        int y, m, c, negativeOrPositive ;
+        int y, m, c, negativeOrPositive;
+
+        Fraction ans;
 
         string questionStarter = "Find the value of 𝒙 in the linear equation: ";
 
@@ -78,7 +80,6 @@ namespace AlgebraRevisionApp
         // Generates the correct answer to the question 
         public override string GenerateAnswer()
         {
-            Fraction ans;
 
             if (negativeOrPositive == 0)
             {

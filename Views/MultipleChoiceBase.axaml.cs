@@ -11,7 +11,6 @@ using AlgebraRevisionApp.Views;
 using Views;
 using AppForMathsRevision.Views;
 
-
 namespace AlgebraRevisionApp.Views;
 
 // -----------------------------------------------------------------------------------------------
@@ -34,7 +33,7 @@ public partial class MultipleChoiceBase : Window
     // Stores the name of the topic the user has decided to take a quiz for 
     public static string topic;
 
-    Question QuestionType;
+    Question questionType;
 
     // -----------------------------------------------------------------------------------------------
     // Method Name: MultipleChoiceBase
@@ -43,14 +42,14 @@ public partial class MultipleChoiceBase : Window
     //              answer options, and prepares the page for user interaction.
     // -----------------------------------------------------------------------------------------------
 
-    public MultipleChoiceBase(Question questionType)
+    public MultipleChoiceBase(Question QuestionType)
     {
         InitializeComponent();
 
         // Prevents this window from being resized
         this.CanResize = false;
 
-        QuestionType = questionType;
+        questionType = QuestionType;
 
         var questionNum = this.FindControl<TextBlock>("questionNum");
         questionNum.Text = Convert.ToString(questionNumberVar);
@@ -61,7 +60,7 @@ public partial class MultipleChoiceBase : Window
 
         // Shuffles the array of answer options  
 
-        string[] options = QuestionType.ShuffleOptions(QuestionType.AnswerOptions());
+        string[] options = questionType.ShuffleOptions(questionType.AnswerOptions());
 
         // Inputs each answer option generated into the separate buttons displayed on the screen
         var choice1 = this.FindControl<Button>("choice1");
@@ -97,7 +96,7 @@ public partial class MultipleChoiceBase : Window
             choice3.IsEnabled = false;
             choice4.IsEnabled = false;
 
-            if (optionSelected == QuestionType.correctOption)
+            if (optionSelected == questionType.correctOption)
             {
                 feedback.Text = "Well done!";
                 feedback.Foreground = Brushes.ForestGreen;
@@ -106,7 +105,7 @@ public partial class MultipleChoiceBase : Window
             }
             else
             {
-                feedback.Text = $"The correct answer is {QuestionType.correctOption}";
+                feedback.Text = $"The correct answer is {questionType.correctOption}";
                 feedback.Foreground = Brushes.IndianRed;
             }
             check.IsVisible = false;
@@ -121,35 +120,35 @@ public partial class MultipleChoiceBase : Window
     {
         // Sets the topic variable based on the type of question being answered
 
-        if (QuestionType is LinearEquation)
+        if (questionType is LinearEquation)
         {
             topic = "Linear Equation";
         }
-        else if (QuestionType is QuadraticEquation)
+        else if (questionType is QuadraticEquation)
         {
             topic = "Quadratic Equation";
         }
-        else if (QuestionType is ExpDoubleBrackets)
+        else if (questionType is ExpDoubleBrackets)
         {
             topic = "Expanding Double Brackets";
         }
-        else if (QuestionType is ExpSingleBracket)
+        else if (questionType is ExpSingleBracket)
         {
             topic = "Expanding Single Bracket";
         }
-        else if (QuestionType is FactIntoSingleBracket)
+        else if (questionType is FactIntoSingleBracket)
         {
             topic = "Factorise into Single Bracket";
         }
-        else if (QuestionType is LinearSimultaneousEquations)
+        else if (questionType is LinearSimultaneousEquations)
         {
             topic = "Linear Simultaneous Equations";
         }
-        else if (QuestionType is CollectingLikeTerms)
+        else if (questionType is CollectingLikeTerms)
         {
             topic = "Collecting Like Terms";
         }
-        else if (QuestionType is RearrangeTheEquation)
+        else if (questionType is RearrangeTheEquation)
         {
             topic = "Rearrange the Equation";
         }
@@ -164,35 +163,35 @@ public partial class MultipleChoiceBase : Window
         {
             MultipleChoiceBase window;
 
-            if (QuestionType is LinearEquation)
+            if (questionType is LinearEquation)
             {
                 window = new LinearEqMultipleChoice();
             }
-            else if (QuestionType is QuadraticEquation)
+            else if (questionType is QuadraticEquation)
             {
                 window = new QuadraticEqMultipleChoice();
             }
-            else if (QuestionType is ExpDoubleBrackets)
+            else if (questionType is ExpDoubleBrackets)
             {
                 window = new ExpDoubleBracketsMultipleChoice();
             }
-            else if (QuestionType is ExpSingleBracket)
+            else if (questionType is ExpSingleBracket)
             {
                 window = new ExpSingleBracketMultipleChoice();
             }
-            else if (QuestionType is FactIntoSingleBracket)
+            else if (questionType is FactIntoSingleBracket)
             {
                 window = new FactIntoSingleBracketMultipleChoice();
             }
-            else if (QuestionType is LinearSimultaneousEquations)
+            else if (questionType is LinearSimultaneousEquations)
             {
                 window = new LinearSimultaneousEqMultipleChoice();
             }
-            else if (QuestionType is CollectingLikeTerms)
+            else if (questionType is CollectingLikeTerms)
             {
                 window = new CollectingLikeTermssMultipleChoice();
             }
-            else if (QuestionType is RearrangeTheEquation)
+            else if (questionType is RearrangeTheEquation)
             {
                 window = new RearrangeTheEquationMultipleChoice();
             }

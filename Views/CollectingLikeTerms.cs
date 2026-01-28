@@ -9,8 +9,6 @@ using Avalonia.Media;
 using Avalonia.Metadata;
 using Fractions;
 
-// NEED TO FINISH THE COMMENTS HERE FROM HERE DOWNWARDS AND FOR OTHER FILES TOO
-
 namespace AlgebraRevisionApp
 {
 
